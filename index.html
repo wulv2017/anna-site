@@ -78,6 +78,8 @@
   .card .icon { font-size: 30px; margin-bottom: 14px; }
   .card h3 { font-size: 18px; margin-bottom: 8px; }
   .card p { color: var(--muted); font-size: 14px; }
+  a.card-link { display: block; color: inherit; text-decoration: none; }
+  .card-cta { display: inline-block; margin-top: 14px; color: var(--accent); font-size: 13px; font-weight: 600; }
 
   .tags { display: flex; flex-wrap: wrap; gap: 10px; }
   .tag {
@@ -122,11 +124,12 @@
   <section id="skills">
     <h2 class="section-title">我正在关注</h2>
     <div class="grid">
-      <div class="card">
+      <a class="card card-link" href="eden/index.html">
         <div class="icon">💻</div>
         <h3>网页开发</h3>
         <p>从零搭建页面，喜欢简洁清晰的设计和实现。</p>
-      </div>
+        <span class="card-cta">点我打开小游戏 →</span>
+      </a>
       <div class="card">
         <div class="icon">🎨</div>
         <h3>设计美感</h3>

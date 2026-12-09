@@ -1,0 +1,1659 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0d2a1c">
+  <meta name="description" content="伊甸园：顺着创世记第二至三章，走进神为人预备的园子。">
+  <title>伊甸园</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpolygon points='50,2 61,35 97,35 68,56 79,91 50,71 21,91 32,56 3,35 39,35' fill='%23ffd83d'/%3E%3C/svg%3E">
+  <style>
+    :root {
+      --ink: #24170f;
+      --gold: #ffe08a;
+      --gold-deep: #a87422;
+    }
+
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; }
+    html { font-size: 18px; }
+    body {
+      min-height: 100vh;
+      min-height: 100dvh;
+      color: #fff8ee;
+      font-family: "Noto Sans CJK SC", "Noto Sans CJK TC", "PingFang SC", sans-serif;
+      background:
+        radial-gradient(900px 420px at 50% -10%, rgba(255, 214, 120, 0.16), transparent 60%),
+        linear-gradient(180deg, #071426 0%, #10243f 46%, #1a3348 100%);
+      color-scheme: dark;
+    }
+    body.reduce *, body.reduce *::before, body.reduce *::after {
+      animation: none !important;
+      transition: none !important;
+    }
+    button, input { font: inherit; }
+    button { cursor: pointer; }
+    p { margin: 0.4em 0; }
+    h1, h2, .brand {
+      font-family: "STXinwei", "华文新魏", "AR PL UKai TW", "Noto Serif CJK SC", serif;
+      font-weight: 400;
+      margin: 0;
+    }
+    ::selection { background: #e7b84a; color: var(--ink); }
+    :focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+
+    .sky, #snow { position: fixed; inset: 0; pointer-events: none; }
+    .sky { z-index: 0; }
+    #snow { z-index: 4; width: 100%; height: 100%; }
+    #app { position: relative; z-index: 2; }
+    #starfield {
+      position: absolute;
+      left: 0; top: 0;
+      width: 1px; height: 1px;
+      border-radius: 50%;
+      background: #fff;
+    }
+    .tw {
+      position: absolute;
+      width: 3px; height: 3px;
+      border-radius: 50%;
+      background: #fff;
+      box-shadow: 0 0 8px #fff;
+      animation: twinkle 3.6s ease-in-out infinite;
+    }
+    .tw:nth-child(odd) { animation-delay: -1.5s; }
+    @keyframes twinkle { 50% { opacity: 0.25; } }
+
+    .scripture {
+      font-family: "AR PL UKai TW", "AR PL UKai TW MBE", "Noto Serif CJK SC", serif;
+      line-height: 1.65;
+    }
+
+    .title-wrap {
+      min-height: 100vh;
+      min-height: 100dvh;
+      display: grid;
+      place-items: center;
+      padding: 28px 16px 120px;
+      position: relative;
+    }
+    .title-card { width: min(620px, 100%); text-align: center; position: relative; z-index: 1; }
+    .title-card .music { position: absolute; top: -8px; right: 0; }
+    .star-wrap {
+      width: 176px; height: 176px;
+      margin: 8px auto 0;
+      display: grid;
+      place-items: center;
+      position: relative;
+      color: var(--gold);
+    }
+    .star-wrap .rays {
+      position: absolute;
+      inset: -34px;
+      background: repeating-conic-gradient(
+        from 0deg,
+        rgba(255, 220, 140, 0) 0 8deg,
+        rgba(255, 220, 140, 0.8) 9deg 12deg,
+        rgba(255, 220, 140, 0) 13deg 45deg
+      );
+      -webkit-mask: radial-gradient(circle, transparent 0 24%, #000 38% 60%, transparent 70%);
+      mask: radial-gradient(circle, transparent 0 24%, #000 38% 60%, transparent 70%);
+      animation: spin 32s linear infinite;
+    }
+    .star-wrap .svg-star {
+      width: 138px; height: 138px;
+      filter: drop-shadow(0 0 20px rgba(255, 224, 120, 1));
+      animation: pulse 2.8s ease-in-out infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    @keyframes pulse {
+      50% { transform: scale(1.07); filter: drop-shadow(0 0 34px rgba(255, 236, 160, 1)); }
+    }
+    .eyebrow {
+      letter-spacing: 0.24em;
+      font-size: 13px;
+      color: #e7c98a;
+      margin: 8px 0 4px;
+    }
+    h1 {
+      font-size: clamp(52px, 9vw, 84px);
+      color: #ffe7a8;
+      letter-spacing: 0.12em;
+      text-shadow: 0 8px 28px rgba(0, 0, 0, 0.35);
+    }
+    .lede { margin: 8px 0 0; color: #f3e6c8; }
+    .title-card blockquote {
+      margin: 18px auto 8px;
+      text-align: left;
+      background: rgba(246, 236, 212, 0.95);
+      color: var(--ink);
+      border-radius: 18px;
+      padding: 16px 18px 12px;
+    }
+    .title-card blockquote p { margin: 0; font-size: 22px; }
+    .title-card blockquote footer {
+      margin-top: 8px;
+      font-family: "Noto Sans CJK SC", sans-serif;
+      font-size: 13px;
+      letter-spacing: 0.12em;
+      color: #8a5a22;
+    }
+    .fine { color: rgba(255, 244, 220, 0.78); font-size: 14px; line-height: 1.55; }
+    .title-card .fine { margin-top: 12px; }
+    .pine-row { position: absolute; left: 0; right: 0; bottom: 0; height: 150px; z-index: 0; }
+
+    .btn {
+      border: 0;
+      border-radius: 999px;
+      padding: 12px 26px;
+      background: linear-gradient(180deg, #ffe7aa, #e6ad3a);
+      color: #3a2508;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      box-shadow: 0 7px 0 var(--gold-deep), 0 12px 24px rgba(0, 0, 0, 0.25);
+    }
+    .btn:active { transform: translateY(4px); box-shadow: 0 3px 0 var(--gold-deep); }
+    .music, .score {
+      border: 1px solid rgba(255, 224, 160, 0.4);
+      background: rgba(8, 16, 32, 0.45);
+      color: #ffe7a8;
+      border-radius: 999px;
+      padding: 8px 14px;
+    }
+    .music { min-height: 44px; }
+    .score.pop { animation: pop 0.35s ease; }
+    @keyframes pop { 40% { transform: scale(1.12); } }
+
+    .game {
+      width: min(980px, 100%);
+      margin: 0 auto;
+      min-height: 100vh;
+      min-height: 100dvh;
+      padding: 12px 14px 16px;
+      display: grid;
+      grid-template-rows: auto minmax(420px, min(640px, calc(100dvh - 170px))) auto;
+      align-content: center;
+      gap: 10px;
+    }
+    .game.no-verse { grid-template-rows: auto minmax(420px, min(680px, calc(100dvh - 90px))); }
+    .topbar { display: flex; align-items: center; gap: 10px; min-height: 52px; }
+    .brand { font-size: clamp(22px, 3vw, 32px); color: #ffe7a8; letter-spacing: 0.08em; text-shadow: 0 2px 10px rgba(0, 0, 0, 0.4); }
+    .pips { flex: 1; display: flex; justify-content: center; gap: 10px; }
+    .pip { display: flex; flex-direction: column; align-items: center; gap: 4px; color: rgba(255, 248, 230, 0.62); font-size: 12px; }
+    .pip span {
+      position: absolute;
+      width: 1px; height: 1px;
+      overflow: hidden;
+      clip: rect(0 0 0 0);
+    }
+    .pip i { width: 9px; height: 9px; border-radius: 50%; background: rgba(255, 255, 255, 0.28); display: block; }
+    .pip.on { color: #ffe7a8; }
+    .pip.on i { background: #ffd76a; box-shadow: 0 0 8px #ffd76a; }
+    .pip.done i { background: #fff8e8; }
+    .score b { font-weight: 800; }
+
+    .stage {
+      position: relative;
+      height: 100%;
+      min-height: 380px;
+      border-radius: 22px;
+      overflow: auto;
+      border: 3px solid rgba(240, 210, 150, 0.38);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.28), inset 0 0 0 1px rgba(0, 0, 0, 0.25);
+      color: #fff8ee;
+      user-select: none;
+    }
+    .versebar {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 12px;
+      align-items: start;
+      align-self: start;
+      background: rgba(246, 236, 212, 0.96);
+      color: var(--ink);
+      border-radius: 16px;
+      padding: 10px 14px;
+      max-height: 22vh;
+      overflow: auto;
+    }
+    .versebar .tag {
+      font-size: 12px;
+      letter-spacing: 0.18em;
+      color: #8a5a22;
+      padding-top: 6px;
+    }
+    #verseText { margin: 0; font-size: 17px; }
+    .ref { margin: 4px 0 0; font-size: 12px; letter-spacing: 0.08em; color: #8a5a22; font-family: "Noto Sans CJK SC", sans-serif; }
+
+    .scene-story, .scene-glory {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .reading {
+      margin: 16px;
+      height: auto;
+      max-height: calc(100% - 32px);
+      width: min(640px, calc(100% - 32px));
+      overflow: auto;
+      background: rgba(246, 236, 212, 0.94);
+      color: var(--ink);
+      border-radius: 18px;
+      padding: 22px 22px 18px;
+    }
+    .reading h2, .ending-copy h2, .overlay-card h2 { font-size: clamp(28px, 4vw, 40px); color: #6b3a22; text-align: center; letter-spacing: 0.08em; }
+    .reading .eyebrow { color: #a06a2c; text-align: center; }
+    .how {
+      background: rgba(120, 72, 24, 0.08);
+      border-left: 3px solid #e0a84a;
+      padding: 8px 12px;
+      border-radius: 0 12px 12px 0;
+    }
+    .reading .btn, .overlay-card .btn, .ending-copy .btn, .found-copy .btn { display: block; margin: 14px auto 4px; }
+
+    .scene-road { overflow: hidden; }
+    .scene-road {
+      background:
+        radial-gradient(circle at 50% 12%, rgba(255, 216, 120, 0.35), transparent 18%),
+        linear-gradient(180deg, #0d2142 0%, #1a4572 38%, #3e6a45 39%, #2c261c 100%);
+    }
+    .scene-inn {
+      background: linear-gradient(180deg, #102848 0%, #1d4468 46%, #2a241c 46%, #1a1612 100%);
+    }
+    .scene-manger {
+      background:
+        radial-gradient(circle at 50% 70%, rgba(255, 186, 90, 0.35), transparent 36%),
+        linear-gradient(180deg, #241910, #4a3422 70%, #2a1c12);
+    }
+    .scene-field {
+      background: linear-gradient(180deg, #0c2040 0%, #16324a 42%, #1d4634 43%, #163628 100%);
+    }
+    .scene-glory {
+      background: radial-gradient(circle at 50% 0%, #fff1c4 0%, #f0c56a 24%, #1a3d6e 68%);
+    }
+    .scene-magi {
+      background:
+        radial-gradient(circle at 70% 18%, rgba(255, 214, 120, 0.35), transparent 16%),
+        linear-gradient(180deg, #0c1c38 0%, #24324a 58%, #3a3428 59%, #241c14 100%);
+    }
+    .scene-end {
+      background: linear-gradient(180deg, #102848, #1a3348 40%, #14261c);
+    }
+    .scene-story {
+      background:
+        radial-gradient(circle at 50% 20%, rgba(255, 214, 120, 0.2), transparent 30%),
+        linear-gradient(180deg, #102848, #1a3348);
+    }
+
+    .world { position: absolute; inset: 0; }
+    .lane {
+      position: absolute;
+      left: 8%; right: 8%; top: 20%; bottom: 0;
+      background-image:
+        repeating-linear-gradient(to bottom, rgba(255, 244, 214, 0.88) 0 14px, transparent 14px 32px),
+        linear-gradient(90deg, rgba(70, 46, 24, 0.45), rgba(196, 150, 86, 0.72) 18%, rgba(226, 190, 122, 0.88) 50%, rgba(196, 150, 86, 0.72) 82%, rgba(70, 46, 24, 0.45));
+      background-size: 7px 32px, 100% 100%;
+      background-repeat: repeat-y, no-repeat;
+      background-position: center 0, 0 0;
+      clip-path: polygon(12% 0, 88% 0, 100% 100%, 0 100%);
+      animation: lane 0.7s linear infinite;
+    }
+    @keyframes lane { to { background-position: center 32px, 0 0; } }
+    .town {
+      position: absolute;
+      left: 50%; top: 8%;
+      width: 180px; height: 70px;
+      transform-origin: 50% 100%;
+      transform: translateX(-50%) scale(0.7);
+    }
+    .town-star {
+      width: 22px; height: 22px;
+      margin: 0 auto 4px;
+      color: var(--gold);
+      filter: drop-shadow(0 0 8px #ffd76a);
+    }
+    .town-houses { display: flex; align-items: flex-end; justify-content: center; gap: 6px; height: 40px; }
+    .town-houses i { display: block; width: 22px; background: #d7c4a3; border-radius: 2px 2px 0 0; box-shadow: inset 0 -8px 0 #6b442c; }
+    .town-houses i:nth-child(1) { height: 22px; }
+    .town-houses i:nth-child(2) { height: 34px; width: 28px; }
+    .town-houses i:nth-child(3) { height: 18px; }
+    .hud { position: absolute; left: 14px; top: 12px; right: 14px; z-index: 3; }
+    .hud-label { font-size: 14px; text-shadow: 0 2px 6px rgba(0, 0, 0, 0.45); }
+    .bar {
+      margin-top: 6px;
+      height: 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.2);
+      border: 1px solid rgba(255, 236, 190, 0.35);
+      overflow: hidden;
+    }
+    #barFill { height: 100%; width: 0; background: linear-gradient(90deg, #e6ad3a, #fff1c2); }
+    .player {
+      position: absolute;
+      top: 60%;
+      left: 50%;
+      width: 132px;
+      transform: translate(-50%, -50%);
+      z-index: 2;
+      filter: drop-shadow(0 8px 6px rgba(0, 0, 0, 0.35));
+    }
+    .player.hurt { filter: brightness(1.6) saturate(0.6); }
+    .actor {
+      position: absolute;
+      width: 46px; height: 46px;
+      transform: translate(-50%, -50%);
+      color: var(--gold);
+      filter: drop-shadow(0 0 8px rgba(255, 210, 100, 0.8));
+    }
+    .actor.rock { width: 58px; height: 46px; color: inherit; filter: none; }
+    .controls {
+      position: absolute;
+      left: 14px; right: 14px; bottom: 14px;
+      display: flex;
+      justify-content: space-between;
+      z-index: 4;
+    }
+    .controls button {
+      width: 72px; height: 72px;
+      border-radius: 50%;
+      border: 0;
+      font-size: 34px;
+      background: rgba(255, 224, 150, 0.95);
+      color: #3a2508;
+      box-shadow: 0 6px 0 var(--gold-deep);
+      touch-action: none;
+    }
+    .controls button:active { transform: translateY(3px); box-shadow: 0 3px 0 var(--gold-deep); }
+    .toast {
+      position: absolute;
+      left: 50%; top: 18%;
+      transform: translateX(-50%);
+      background: rgba(10, 16, 28, 0.78);
+      color: #fff6df;
+      padding: 8px 14px;
+      border-radius: 999px;
+      opacity: 0;
+      pointer-events: none;
+      z-index: 5;
+      white-space: nowrap;
+    }
+    .toast.show { opacity: 1; }
+    .floater {
+      position: absolute;
+      transform: translate(-50%, -50%);
+      color: #ffe7a3;
+      font-weight: 800;
+      z-index: 4;
+      pointer-events: none;
+      text-shadow: 0 2px 6px rgba(0, 0, 0, 0.5);
+      animation: floatup 0.7s ease forwards;
+    }
+    @keyframes floatup { to { transform: translate(-50%, -180%); opacity: 0; } }
+    .world.shake { animation: shake 0.28s linear; }
+    @keyframes shake {
+      20% { transform: translateX(-5px); }
+      40% { transform: translateX(5px); }
+      60% { transform: translateX(-3px); }
+      80% { transform: translateX(3px); }
+    }
+    .overlay {
+      position: absolute; inset: 0;
+      background: rgba(6, 12, 24, 0.55);
+      display: grid; place-items: center;
+      z-index: 6;
+      padding: 16px;
+    }
+    .overlay-card {
+      width: min(440px, 100%);
+      background: linear-gradient(180deg, #f8efd8, #ead9b4);
+      color: var(--ink);
+      border-radius: 18px;
+      padding: 22px 18px 16px;
+      text-align: center;
+    }
+
+    .scene-head { padding: 14px 16px 0; text-shadow: 0 2px 8px rgba(0, 0, 0, 0.35); }
+    .scene-head h2 { color: #ffe7a8; font-size: 28px; letter-spacing: 0.08em; }
+    .scene-head p { margin: 4px 0 0; font-size: 15px; }
+    .street {
+      position: absolute;
+      left: 0; right: 0; top: 78px; bottom: 92px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      gap: 18px;
+      padding: 10px 16px 0;
+    }
+    .house {
+      width: min(30%, 190px);
+      height: 78%;
+      border: 0;
+      background: transparent;
+      color: inherit;
+      padding: 0;
+      position: relative;
+    }
+    .house .roof {
+      position: absolute;
+      top: 0; left: -6%; right: -6%;
+      height: 42px;
+      background: #4e3428;
+      clip-path: polygon(50% 0, 100% 100%, 0 100%);
+    }
+    .house .building {
+      position: absolute;
+      left: 0; right: 0; top: 36px; bottom: 0;
+      background: linear-gradient(180deg, #d37a58, #8e4034);
+      border-radius: 4px 4px 0 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      padding-bottom: 12px;
+      box-shadow: inset 0 0 0 3px rgba(0, 0, 0, 0.12);
+    }
+    .house.stable { height: 64%; }
+    .house.stable .building { background: linear-gradient(180deg, #c49a62, #6e4a2c); }
+    .windows { display: flex; gap: 8px; margin-bottom: 10px; }
+    .windows i, .doorlight {
+      width: 16px; height: 22px;
+      background: #f6d98a;
+      box-shadow: 0 0 12px #f6d98a;
+      border-radius: 2px;
+    }
+    .door {
+      width: 32px; height: 42px;
+      background: #3a2418;
+      border-radius: 4px 4px 0 0;
+    }
+    .guide-star {
+      position: absolute;
+      left: 50%; top: -8px;
+      width: 28px; height: 28px;
+      transform: translateX(-50%);
+      color: var(--gold);
+      filter: drop-shadow(0 0 8px #ffd76a);
+      animation: pulse 1.8s ease-in-out infinite;
+      z-index: 2;
+    }
+    .house.hinting .guide-star { transform: translateX(-50%) scale(1.2); }
+    .house.knocked .building { animation: knock 0.35s ease; }
+    @keyframes knock {
+      20% { transform: translateX(-3px); }
+      40% { transform: translateX(3px); }
+      60% { transform: translateX(-2px); }
+      80% { transform: translateX(2px); }
+    }
+    .house.open .door { background: #f6d98a; box-shadow: 0 0 16px #f6d98a; }
+    .story-row {
+      position: absolute;
+      left: 12px; right: 12px; bottom: 12px;
+      background: rgba(8, 14, 24, 0.72);
+      border-radius: 14px;
+      padding: 10px 12px;
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .story-row p { margin: 0; font-size: 15px; }
+    .story-row .tag {
+      display: inline-block;
+      margin-right: 6px;
+      font-size: 12px;
+      letter-spacing: 0.14em;
+      color: #e7c98a;
+    }
+
+    .manger-layout {
+      height: 100%;
+      display: grid;
+      grid-template-rows: auto 1fr auto auto;
+      padding-bottom: 12px;
+    }
+    .crib-wrap { display: grid; place-items: center; position: relative; }
+    .crib {
+      width: min(340px, 78%);
+      min-height: 132px;
+      background: linear-gradient(180deg, #f0d093, #c48a3c);
+      border-radius: 12px 12px 18px 18px;
+      box-shadow: inset 0 -14px 0 rgba(90, 50, 10, 0.25), 0 14px 0 #6a4018;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+      justify-content: center;
+      padding: 16px 12px 22px;
+      position: relative;
+    }
+    .chip {
+      background: rgba(255, 248, 230, 0.9);
+      color: var(--ink);
+      border-radius: 999px;
+      padding: 4px 8px;
+      font-size: 13px;
+    }
+    .chip-row {
+      display: flex;
+      gap: 6px;
+      justify-content: center;
+      min-height: 28px;
+      margin-bottom: 8px;
+    }
+    .baby { width: 168px; filter: drop-shadow(0 10px 8px rgba(60, 30, 8, 0.28)); }
+    .baby svg { width: 100%; height: auto; display: block; }
+    .halo {
+      position: absolute;
+      width: 160px; height: 160px;
+      border-radius: 50%;
+      left: 50%; top: 42%;
+      transform: translate(-50%, -50%);
+      background: radial-gradient(circle, rgba(255, 220, 140, 0.75), transparent 68%);
+      pointer-events: none;
+    }
+    .item-row { display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; padding: 0 12px; }
+    .item-btn, .chest {
+      border: 0;
+      border-radius: 14px;
+      background: rgba(255, 246, 220, 0.94);
+      color: var(--ink);
+      min-width: 108px;
+      min-height: 64px;
+      padding: 8px 10px;
+    }
+    .item-btn:disabled { opacity: 0.45; }
+    .item-btn b, .chest b { display: block; font-size: 16px; }
+    .item-btn span, .chest span { display: block; font-size: 12px; color: #6d5434; }
+    .finish-note { text-align: center; padding: 8px 16px 0; font-size: 15px; }
+
+    .flock { position: absolute; inset: 0; }
+    .pen {
+      position: absolute;
+      right: 5%; top: 14%; bottom: 16%;
+      width: 20%;
+      border: 4px solid #e6d3ae;
+      border-radius: 12px;
+      box-shadow: inset 0 0 0 2px rgba(90, 60, 20, 0.25);
+      background: rgba(255, 236, 190, 0.08);
+    }
+    .pen span {
+      position: absolute;
+      left: 50%; bottom: 6px;
+      transform: translateX(-50%);
+      font-size: 13px;
+      letter-spacing: 0.12em;
+    }
+    .sheep {
+      position: absolute;
+      width: 78px;
+      border: 0;
+      background: transparent;
+      padding: 0;
+      transform: translate(-50%, -50%);
+      filter: drop-shadow(0 6px 4px rgba(0, 0, 0, 0.3));
+    }
+    .sheep.penned { width: 56px; }
+    .sheep-count {
+      position: absolute;
+      left: 14px; top: 12px;
+      background: rgba(8, 16, 28, 0.55);
+      border-radius: 999px;
+      padding: 6px 12px;
+      z-index: 2;
+    }
+
+    .found {
+      min-height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 4px;
+    }
+    .magi-layout {
+      min-height: 100%;
+      display: flex;
+      flex-direction: column;
+    }
+    .magi-top, .gift-row { padding: 8px 16px; }
+    .magi-top h2 { color: #ffe7a8; font-size: 28px; letter-spacing: 0.08em; }
+    .gift-row { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; align-items: end; padding-bottom: 8px; }
+    .chest { min-width: 120px; transition: transform 0.2s ease; }
+    .chest.given {
+      background: linear-gradient(180deg, #fff1c2, #e6ad3a);
+      transform: translateY(-8px);
+    }
+    .chest.shake { animation: shake 0.28s linear; }
+    .magi-art {
+      flex: 1;
+      display: grid;
+      place-items: center;
+      width: min(520px, 94%);
+      margin: 0 auto;
+      min-height: 160px;
+    }
+    .found-art { padding: 12px 12px 0; }
+    .magi-art svg, .found-art svg, .ending-art svg {
+      width: 100%;
+      height: auto;
+      max-height: 300px;
+      display: block;
+      border-radius: 12px;
+    }
+    .found-copy { padding: 4px 16px 14px; text-align: center; }
+    .found-copy h2 { color: #ffe7a8; }
+
+    .ending { height: 100%; overflow: auto; }
+    .ending-art {
+      padding: 12px 12px 0;
+      display: grid;
+      grid-template-columns: 1.35fr 0.85fr;
+      gap: 8px;
+      align-items: center;
+    }
+    .ending-copy {
+      margin: 8px 12px 12px;
+      background: rgba(246, 236, 212, 0.96);
+      color: var(--ink);
+      border-radius: 16px;
+      padding: 12px 16px 16px;
+      text-align: center;
+    }
+    .keyverse { font-size: 22px; color: #7a2e24; margin: 8px 0 0; }
+    .score-hero { margin: 8px 0; }
+    .score-hero b {
+      font-family: "STXinwei", "华文新魏", serif;
+      font-size: 54px;
+      font-weight: 400;
+      color: #a06a2c;
+      line-height: 1;
+    }
+    .bless { font-size: 20px; color: #7a2e24; }
+
+    .svg-star { display: block; width: 100%; height: 100%; }
+    [hidden] { display: none !important; }
+
+    @media (max-width: 720px) {
+      html { font-size: 16px; }
+      .pip span { display: none; }
+      .brand { font-size: 20px; }
+      .ending-art { grid-template-columns: 1fr; }
+      .street { gap: 8px; }
+      .controls button { width: 64px; height: 64px; }
+      .title-card .music {
+        position: fixed;
+        top: 12px;
+        right: 12px;
+        z-index: 6;
+        margin: 0;
+      }
+    }
+    /* 伊甸园：把夜空换成园子的晨光 */
+    body {
+      background:
+        radial-gradient(900px 420px at 50% -10%, rgba(170, 224, 132, 0.18), transparent 60%),
+        linear-gradient(180deg, #0b2417 0%, #143a2a 46%, #1c4a33 100%);
+    }
+    #starfield { background: #eaffc9; }
+    .tw { background: #eaffc9; box-shadow: 0 0 8px #eaffc9; }
+    .eyebrow { color: #bfe39a; }
+    .star-wrap .rays {
+      background: repeating-conic-gradient(
+        from 0deg,
+        rgba(255, 226, 130, 0) 0 8deg,
+        rgba(255, 226, 130, 0.8) 9deg 12deg,
+        rgba(255, 226, 130, 0) 13deg 45deg
+      );
+    }
+  </style>
+</head>
+<body>
+  <div class="sky" aria-hidden="true">
+    <div id="starfield"></div>
+    <i class="tw" style="left:12%;top:16%"></i>
+    <i class="tw" style="left:28%;top:8%"></i>
+    <i class="tw" style="left:63%;top:12%"></i>
+    <i class="tw" style="left:78%;top:22%"></i>
+    <i class="tw" style="left:88%;top:9%"></i>
+  </div>
+  <canvas id="snow" aria-hidden="true"></canvas>
+  <div id="app"></div>
+  <script>
+    "use strict";
+
+    const ROAD_SECONDS = 15;
+    const VERSES = {
+      roadIntro: {
+        ref: "创世记 2:8",
+        text: "「耶和华神在东方的伊甸立了一个园子，把所造的人安置在那里。」"
+      },
+      journey: {
+        ref: "创世记 2:15",
+        text: "「耶和华神将那人安置在伊甸园，使他修理看守。」"
+      },
+      inn: {
+        ref: "创世记 2:9",
+        text: "「耶和华神使各样的树从地里长出来，可以悦人的眼目，其上的果子好作食物。」"
+      },
+      manger: {
+        ref: "创世记 2:7",
+        text: "「耶和华神用地上的尘土造人，将生气吹在他鼻孔里，他就成了有灵的活人，名叫亚当。」"
+      },
+      sheepIntro: {
+        ref: "创世记 2:19",
+        text: "「耶和华神用土所造成的野地各样走兽和空中各样飞鸟都带到那人面前，看他叫什么。」"
+      },
+      sheep: {
+        ref: "创世记 2:19",
+        text: "「耶和华神用土所造成的野地各样走兽和空中各样飞鸟都带到那人面前，看他叫什么。」"
+      },
+      found: {
+        ref: "创世记 2:20",
+        text: "「那人便给一切牲畜和空中飞鸟、野地走兽都起了名，只是那人没有遇见配偶帮助他。」"
+      },
+      magi: {
+        ref: "创世记 3:6",
+        text: "「女人看见那果子好作食物，也悦人的眼目，且是可喜爱的，能使人有智慧，就摘下果子来吃了，又给她丈夫，她丈夫也吃了。」"
+      }
+    };
+
+    const PIPS = [
+      { scenes: ["roadIntro", "journey"], label: "入园" },
+      { scenes: ["inn"], label: "安家" },
+      { scenes: ["manger"], label: "造人" },
+      { scenes: ["sheepIntro", "sheep", "angel", "found"], label: "看守" },
+      { scenes: ["magi"], label: "受试探" }
+    ];
+
+    const MANGER_ITEMS = [
+      { name: "清泉的水", short: "水" },
+      { name: "肥沃的园土", short: "园土" },
+      { name: "各样的种子", short: "种子" },
+      { name: "生命树的枝叶", short: "枝叶" }
+    ];
+
+    const GIFTS = [
+      { id: "serpent", name: "蛇", hint: "「神岂是真说不许你们吃园中所有树上的果子吗？」" },
+      { id: "fruit", name: "果子", hint: "女人看见那果子好作食物，也悦人的眼目" },
+      { id: "adam", name: "亚当", hint: "她丈夫也吃了" }
+    ];
+
+    const SCENE_CLASS = {
+      roadIntro: "scene-story",
+      journey: "scene-road",
+      inn: "scene-inn",
+      manger: "scene-manger",
+      sheepIntro: "scene-story",
+      sheep: "scene-field",
+      angel: "scene-glory",
+      found: "scene-field",
+      magi: "scene-magi",
+      ending: "scene-end"
+    };
+
+    const state = { scene: "title", score: 0 };
+    const input = { left: false, right: false };
+    const audio = { ctx: null, enabled: false, unlocked: false, timer: null };
+    const timers = [];
+    let loopToken = 0;
+    let journey = null;
+    let sheepRun = null;
+    let toastTimer = 0;
+
+    const MELODY = [
+      [67, 1], [69, 1], [67, 2],
+      [64, 3],
+      [67, 1], [69, 1], [67, 2],
+      [64, 3],
+      [74, 1], [74, 1], [71, 2],
+      [0, 2],
+      [72, 1], [72, 1], [67, 2],
+      [0, 4]
+    ];
+
+    const app = document.getElementById("app");
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduceMotion) document.body.classList.add("reduce");
+
+    function clamp(n, a, b) { return Math.max(a, Math.min(b, n)); }
+
+    function on(id, ev, fn) {
+      const node = document.getElementById(id);
+      if (node) node.addEventListener(ev, fn);
+    }
+
+    function later(fn, ms) {
+      const id = setTimeout(fn, ms);
+      timers.push(id);
+      return id;
+    }
+
+    function halt() {
+      loopToken += 1;
+      timers.splice(0).forEach(clearTimeout);
+    }
+
+    function readBest() {
+      try { return Number(localStorage.getItem("eden-garden-best") || 0); }
+      catch (e) { return 0; }
+    }
+
+    function writeBest(n) {
+      try { localStorage.setItem("eden-garden-best", String(n)); }
+      catch (e) { /* 本地文件打开时，个别浏览器会拒绝存储 */ }
+    }
+
+    function starSVG() {
+      return '<svg viewBox="0 0 100 100" class="svg-star" aria-hidden="true"><path d="M 47.8 8.6 Q 50.0 2.0 52.2 8.6 L 58.8 28.4 Q 61.0 35.0 68.2 35.0 L 89.8 35.0 Q 97.0 35.0 91.2 39.2 L 73.8 51.8 Q 68.0 56.0 70.2 63.0 L 76.8 84.0 Q 79.0 91.0 73.2 87.0 L 55.8 75.0 Q 50.0 71.0 44.2 75.0 L 26.8 87.0 Q 21.0 91.0 23.2 84.0 L 29.8 63.0 Q 32.0 56.0 26.2 51.8 L 8.8 39.2 Q 3.0 35.0 10.2 35.0 L 31.8 35.0 Q 39.0 35.0 41.2 28.4 Z" fill="#fff08a" stroke="#fff8c0" stroke-width="2"/></svg>';
+    }
+
+    function rockSVG() {
+      return '<svg viewBox="0 0 80 60" aria-hidden="true"><ellipse cx="40" cy="50" rx="26" ry="6" fill="rgba(0,0,0,.25)"/><path d="M14 46 L24 22 L40 14 L58 24 L68 46 Z" fill="#8d97a3"/><path d="M24 22 L40 14 L44 28 L30 32 Z" fill="#c5ced6"/></svg>';
+    }
+
+    function babySVG() {
+      return '<svg viewBox="0 0 160 90" role="img" aria-label="尘土所造的人"><ellipse cx="80" cy="76" rx="52" ry="8" fill="rgba(60,40,20,.25)"/><path d="M28 74 Q80 58 132 74 Q80 88 28 74" fill="#8b6a45"/><circle cx="56" cy="46" r="17" fill="#e6b894"/><path d="M40 38 Q56 26 72 38 Q62 33 56 41 Q48 33 40 38" fill="#4a3326"/><path d="M46 48 q4 3 7 0" stroke="#a86b58" stroke-width="1.6" fill="none" stroke-linecap="round"/><path d="M59 48 q4 3 7 0" stroke="#a86b58" stroke-width="1.6" fill="none" stroke-linecap="round"/><path d="M70 68 Q98 52 126 68" stroke="#f0d9b5" stroke-width="12" fill="none" stroke-linecap="round"/><path d="M80 58 Q86 38 98 32" stroke="#7fc98a" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M98 32 Q112 26 108 40 Q98 44 98 32" fill="#7fc98a"/></svg>';
+    }
+
+    function sheepSVG() {
+      return '<svg viewBox="0 0 86 64" aria-hidden="true"><ellipse cx="40" cy="40" rx="24" ry="16" fill="#f4f0e6"/><circle cx="18" cy="40" r="10" fill="#f7f3ea"/><circle cx="62" cy="36" r="11" fill="#f7f3ea"/><circle cx="66" cy="34" r="1.6" fill="#2a2118"/><ellipse cx="74" cy="40" rx="3.2" ry="2.2" fill="#e7b9a4"/><rect x="24" y="50" width="4" height="12" rx="2" fill="#4a3b32"/><rect x="34" y="50" width="4" height="12" rx="2" fill="#4a3b32"/><rect x="48" y="50" width="4" height="12" rx="2" fill="#4a3b32"/><rect x="58" y="50" width="4" height="12" rx="2" fill="#4a3b32"/></svg>';
+    }
+
+    function travelerSVG() {
+      return '<svg viewBox="0 0 150 110" aria-hidden="true"><ellipse cx="78" cy="100" rx="40" ry="6" fill="rgba(0,0,0,.25)"/><ellipse cx="86" cy="74" rx="32" ry="16" fill="#8b6244"/><ellipse cx="118" cy="62" rx="15" ry="11" fill="#9a704c"/><polygon points="108,54 112,34 122,54" fill="#9a704c"/><polygon points="120,54 128,36 132,56" fill="#7a5538"/><circle cx="124" cy="60" r="1.7" fill="#2b1b12"/><rect x="66" y="84" width="5" height="14" rx="2" fill="#5c4030"/><rect x="80" y="84" width="5" height="14" rx="2" fill="#5c4030"/><rect x="96" y="84" width="5" height="14" rx="2" fill="#5c4030"/><rect x="108" y="82" width="5" height="14" rx="2" fill="#5c4030"/><circle cx="78" cy="40" r="9" fill="#f2c3a4"/><path d="M64 52 Q78 44 92 52 L87 78 L68 78 Z" fill="#2c4f86"/><path d="M70 34 Q78 26 88 34 Q82 32 78 38 Q74 32 70 34" fill="#3a2a22"/><circle cx="42" cy="46" r="9" fill="#e8b894"/><path d="M28 58 Q42 50 56 58 L54 96 L30 96 Z" fill="#6b442c"/><path d="M34 40 Q42 32 50 40 Q46 36 42 42 Q38 36 34 40" fill="#3a2a22"/><line x1="22" y1="52" x2="22" y2="100" stroke="#e6d3ae" stroke-width="3" stroke-linecap="round"/><circle cx="20" cy="70" r="3.2" fill="#ffd56a"/></svg>';
+    }
+
+    function stableSVG() {
+      return '<svg viewBox="0 0 760 420" role="img" aria-label="伊甸园里，亚当和夏娃在生命树下"><rect width="760" height="420" fill="#123a28"/><circle cx="90" cy="48" r="1.4" fill="#eaffc9"/><circle cx="150" cy="80" r="1.2" fill="#eaffc9"/><circle cx="640" cy="46" r="1.5" fill="#eaffc9"/><circle cx="700" cy="90" r="1.2" fill="#eaffc9"/><ellipse cx="380" cy="390" rx="340" ry="28" fill="#1c5a38"/><path d="M380 306 L380 132" stroke="#5a3c22" stroke-width="18" stroke-linecap="round"/><circle cx="380" cy="118" r="84" fill="#2f7a46"/><circle cx="308" cy="148" r="56" fill="#276b3d"/><circle cx="452" cy="148" r="56" fill="#276b3d"/><circle cx="380" cy="92" r="12" fill="#e8685a"/><circle cx="330" cy="116" r="10" fill="#e8685a"/><circle cx="430" cy="116" r="10" fill="#e8685a"/><circle cx="300" cy="286" r="13" fill="#e6b894"/><path d="M276 306 Q300 288 326 308 L318 376 L282 376 Z" fill="#8c6244"/><circle cx="458" cy="286" r="13" fill="#f0c2a4"/><path d="M432 306 Q458 288 484 308 L476 380 L440 380 Z" fill="#3f6b7a"/><path d="M326 336 Q380 320 432 336" stroke="#d9c7a2" stroke-width="5" fill="none" stroke-linecap="round"/></svg>';
+    }
+
+    function magiSVG() {
+      return '<svg viewBox="0 0 520 420" role="img" aria-label="分别善恶树下的试探"><rect width="520" height="420" fill="#103526"/><circle cx="40" cy="36" r="1.3" fill="#eaffc9"/><circle cx="480" cy="50" r="1.2" fill="#eaffc9"/><ellipse cx="260" cy="390" rx="230" ry="24" fill="#1d5236"/><path d="M260 324 L260 152" stroke="#5a3c22" stroke-width="14" stroke-linecap="round"/><circle cx="260" cy="132" r="68" fill="#2f7a46"/><circle cx="204" cy="152" r="46" fill="#276b3d"/><circle cx="316" cy="152" r="46" fill="#276b3d"/><circle cx="260" cy="122" r="11" fill="#e8685a"/><circle cx="226" cy="144" r="9" fill="#e8685a"/><circle cx="294" cy="144" r="9" fill="#e8685a"/><path d="M188 352 Q214 330 240 352 Q266 374 292 352 Q318 330 344 352" stroke="#4f9a5a" stroke-width="9" fill="none" stroke-linecap="round"/><circle cx="344" cy="352" r="7" fill="#4f9a5a"/><circle cx="338" cy="347" r="1.4" fill="#173a26"/><circle cx="124" cy="300" r="12" fill="#f0c2a4"/><path d="M98 318 Q124 300 152 320 L144 390 L104 390 Z" fill="#8c6244"/><circle cx="394" cy="300" r="12" fill="#e8b894"/><path d="M368 318 Q394 300 422 320 L414 390 L374 390 Z" fill="#3f6b7a"/></svg>';
+    }
+
+    function toast(msg) {
+      const el = document.getElementById("toast");
+      if (!el) return;
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove("show"), 1400);
+    }
+
+    function setVerse(text, ref) {
+      const t = document.getElementById("verseText");
+      const r = document.getElementById("verseRef");
+      if (t) t.textContent = text;
+      if (r) r.textContent = ref;
+    }
+
+    function unlockAudio() {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return;
+      if (!audio.ctx) audio.ctx = new AC();
+      audio.unlocked = true;
+      audio.ctx.resume();
+    }
+
+    function midiToFreq(m) {
+      return 440 * Math.pow(2, (m - 69) / 12);
+    }
+
+    function playTone(freq, dur, type, gain) {
+      if (!audio.ctx || !audio.unlocked || !freq) return;
+      const t0 = audio.ctx.currentTime;
+      const osc = audio.ctx.createOscillator();
+      const amp = audio.ctx.createGain();
+      osc.type = type;
+      osc.frequency.value = freq;
+      amp.gain.setValueAtTime(0.0001, t0);
+      amp.gain.exponentialRampToValueAtTime(gain, t0 + 0.03);
+      amp.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+      osc.connect(amp);
+      amp.connect(audio.ctx.destination);
+      osc.start(t0);
+      osc.stop(t0 + dur + 0.02);
+    }
+
+    function chime(freq, dur) {
+      playTone(freq || 784, dur || 0.32, "sine", 0.06);
+    }
+
+    function chimeChord() {
+      chime(523, 0.42);
+      setTimeout(() => chime(659, 0.42), 90);
+      setTimeout(() => chime(784, 0.5), 180);
+    }
+
+    function stopMelody() {
+      if (audio.timer) clearTimeout(audio.timer);
+      audio.timer = null;
+    }
+
+    function scheduleMelody(step) {
+      if (!audio.enabled) return;
+      const pair = MELODY[step % MELODY.length];
+      const midi = pair[0];
+      const beats = pair[1];
+      if (midi) playTone(midiToFreq(midi), Math.min(1.3, beats * 0.42), "triangle", 0.045);
+      audio.timer = setTimeout(() => scheduleMelody(step + 1), beats * 430);
+    }
+
+    function syncMusicButton() {
+      const btn = document.getElementById("musicBtn");
+      if (!btn) return;
+      btn.textContent = audio.enabled ? "暂停" : "音乐";
+      btn.setAttribute("aria-pressed", audio.enabled ? "true" : "false");
+      btn.setAttribute("aria-label", audio.enabled ? "暂停音乐" : "播放园子的歌");
+    }
+
+    function toggleMusic() {
+      unlockAudio();
+      audio.enabled = !audio.enabled;
+      stopMelody();
+      if (audio.enabled) scheduleMelody(0);
+      syncMusicButton();
+    }
+
+    function addScore(n) {
+      state.score += n;
+      const el = document.getElementById("score");
+      if (!el) return;
+      el.textContent = String(state.score);
+      const pill = el.closest(".score");
+      if (!pill) return;
+      pill.setAttribute("aria-label", "星光 " + state.score);
+      pill.classList.remove("pop");
+      void pill.offsetWidth;
+      pill.classList.add("pop");
+    }
+
+    function floatText(x, y, text) {
+      const stage = document.getElementById("stage");
+      if (!stage) return;
+      const el = document.createElement("div");
+      el.className = "floater";
+      el.textContent = text;
+      el.style.left = x + "%";
+      el.style.top = y + "%";
+      stage.appendChild(el);
+      setTimeout(() => el.remove(), 700);
+    }
+
+    function pipsHTML() {
+      const idx = state.scene === "ending"
+        ? PIPS.length
+        : PIPS.findIndex((p) => p.scenes.includes(state.scene));
+      return PIPS.map((p, i) => {
+        const cls = i < idx ? "done" : i === idx ? "on" : "";
+        return '<span class="pip ' + cls + '"><i></i><span>' + p.label + "</span></span>";
+      }).join("");
+    }
+
+    function verseBarHTML() {
+      const verse = VERSES[state.scene];
+      if (!verse) return "";
+      return '<aside class="versebar" aria-label="经文"><div class="tag">经文</div><div><p class="scripture" id="verseText">' +
+        verse.text + '</p><p class="ref" id="verseRef">' + verse.ref + "</p></div></aside>";
+    }
+
+    function button(label, id) {
+      return '<button type="button" class="btn primary" id="' + id + '" data-enter="1">' + label + "</button>";
+    }
+
+    function titleHTML() {
+      const best = readBest();
+      const bestLine = best ? '<p class="fine">最亮的一次：' + best + " 点星光</p>" : "";
+      return '<div class="title-wrap"><div class="title-card">' +
+        '<button type="button" class="music" id="musicBtn">音乐</button>' +
+        '<div class="star-wrap"><div class="rays" aria-hidden="true"></div>' + starSVG() + "</div>" +
+        '<p class="eyebrow">创世之初 · 伊甸园</p>' +
+        "<h1>伊甸园</h1>" +
+        "<p class=\"lede\">沿着创世记第二章，走进神为人预备的园子。</p>" +
+        '<blockquote class="scripture"><p>「耶和华神在东方的伊甸立了一个园子，把所造的人安置在那里。」</p><footer>创世记 2:8</footer></blockquote>' +
+        button("走进园子", "startBtn") +
+        '<p class="fine">用左右方向键，或画面上的圆按钮移动。音乐按钮会轻轻哼唱一段古老的调子。<br>经文引自圣经和合本。</p>' +
+        bestLine +
+        "</div>" +
+        '<svg class="pine-row" viewBox="0 0 1200 160" preserveAspectRatio="none" aria-hidden="true">' +
+        '<path d="M0 160 Q60 90 120 160 Q180 70 240 160 Q300 100 360 160 Z" fill="#174a30"/>' +
+        '<path d="M840 160 Q900 80 960 160 Q1020 60 1080 160 Q1140 100 1200 160 Z" fill="#174a30"/>' +
+        "</svg></div>";
+    }
+
+    function roadIntroHTML() {
+      return '<div class="reading"><p class="eyebrow">第一章</p><h2>走进伊甸</h2>' +
+        "<p>耶和华神在东方的伊甸立了一个园子，把所造的人安置在那里。园里有各样树木，果子好作食物。神吩咐人修理看守。</p>" +
+        '<p class="how">按住画面下方的左右圆钮，或用键盘的 ← →。接住落下的星光，躲开石头。沿着园中的路往前走。</p>' +
+        button("走进园子", "goJourney") + "</div>";
+    }
+
+    function journeyHTML() {
+      return '<div id="world" class="world"><div class="lane" aria-hidden="true"></div>' +
+        '<div id="town" class="town" aria-hidden="true"><div class="town-star">' + starSVG() +
+        '</div><div class="town-houses"><i></i><i></i><i></i></div></div>' +
+        '<div id="actors"></div><div id="player" class="player">' + travelerSVG() + "</div></div>" +
+        '<div class="hud"><div class="hud-label">前往伊甸园</div>' +
+        '<div class="bar" id="roadBar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="前往伊甸园的进度"><div id="barFill"></div></div></div>' +
+        '<div id="toast" class="toast" aria-live="polite"></div>' +
+        '<div class="controls"><button type="button" id="btnLeft" aria-label="向左">←</button>' +
+        '<button type="button" id="btnRight" aria-label="向右">→</button></div>';
+    }
+
+    function innHTML() {
+      return '<div class="scene-head"><h2>在园中安家</h2><p>神把人安置在伊甸园。去看看吧，生命树上的星光在前面引路。</p></div>' +
+        '<div class="street">' +
+        houseButton("a", "东边的门", false) +
+        houseButton("b", "石阶旁", false) +
+        houseButton("stable", "生命树下", true) +
+        "</div>" +
+        '<div class="story-row"><p><span class="tag">故事</span><span id="dialogue">那人站在园子中间，四下里静得很。</span></p><div id="nextSlot"></div></div>' +
+        '<div id="toast" class="toast" aria-live="polite"></div>';
+    }
+
+    function houseButton(id, name, stable) {
+      const star = stable ? '<div class="guide-star">' + starSVG() + "</div>" : "";
+      return '<button type="button" class="house' + (stable ? " stable" : "") + '" data-door="' + id + '" aria-label="' + name + '">' +
+        star + '<div class="roof"></div><div class="building"><div class="windows"><i></i><i></i></div><div class="door"></div><strong>' +
+        name + "</strong></div></button>";
+    }
+
+    function mangerHTML() {
+      const items = MANGER_ITEMS.map((item) =>
+        '<button type="button" class="item-btn" data-item="' + item.short + '"><b>' + item.name + "</b></button>"
+      ).join("");
+      return '<div class="manger-layout"><div class="scene-head"><h2>预备园子</h2><p>点一点这些东西，放进园土里。</p></div>' +
+        '<div class="crib-wrap"><div id="cribItems" class="chip-row"></div><div class="halo" id="halo" hidden></div><div class="crib" id="crib"><div class="baby" id="baby" hidden>' +
+        babySVG() + "</div></div></div>" +
+        '<div class="item-row" id="itemRow">' + items + "</div>" +
+        '<div class="finish-note" id="finishNote" hidden><p>神用地上的尘土造人，将生气吹在他鼻孔里，他就成了有灵的活人。</p>' +
+        button("去看看园里的活物", "toSheep") + "</div></div>";
+    }
+
+    function sheepIntroHTML() {
+      return '<div class="reading"><p class="eyebrow">第二章</p><h2>修理看守</h2>' +
+        "<p>神用土造了野地的走兽和空中的飞鸟，带到那人面前。有几只走散在园子深处。</p>" +
+        '<p class="how">点一一点羊，把它们唤回右边的圈栏。羊都回来以后，还有话要说。</p>' +
+        button("开始看守", "goSheep") + "</div>";
+    }
+
+    function sheepHTML() {
+      return '<div class="sheep-count">羊群 <span id="sheepCount">0 / 5</span></div>' +
+        '<div class="pen"><span>羊圈</span></div><div id="flock" class="flock"></div>' +
+        '<div id="toast" class="toast" aria-live="polite"></div>';
+    }
+
+    function angelHTML() {
+      return '<div class="reading scripture"><p class="eyebrow">创世记 2:16–17</p><h2>神的吩咐</h2>' +
+        "<p>耶和华神吩咐他说：</p>" +
+        "<p>「园中各样树上的果子，你可以随意吃，<strong>只是分别善恶树上的果子，你不可吃，因为你吃的日子必定死。</strong>」</p>" +
+        "<p>神在园中行走。傍晚的风起时，人听见神的声音。</p>" +
+        '<p class="bless">「耶和华神在园中行走。」</p>' +
+        button("我听见了，继续看守", "heard") + "</div>";
+    }
+
+    function foundHTML() {
+      return '<div class="found"><div class="found-art">' + stableSVG() + "</div>" +
+        '<div class="found-copy"><h2>遇见配偶</h2>' +
+        "<p>那人给活物都起了名，只是没有遇见配偶帮助他。</p>" +
+        '<p id="foundLine" hidden>神取他的一根肋骨，造成一个女人，领她到那人面前。</p>' +
+        button("继续看后来的事", "toMagi") + "</div></div>";
+    }
+
+    function magiHTML() {
+      const chests = GIFTS.slice().sort(() => Math.random() - 0.5).map((gift) =>
+        '<button type="button" class="chest" data-gift="' + gift.id + '"><b>' + gift.name + "</b><span>" + gift.hint + "</span></button>"
+      ).join("");
+      return '<div class="magi-layout"><div class="magi-top"><p class="eyebrow">第三章 · 创世记</p><h2>园中的试探</h2>' +
+        "<p>蛇对女人说：「神岂是真说不许你们吃园中所有树上的果子吗？」女人说：「我们可以吃园中树上的果子。」</p>" +
+        '<p class="ref">创世记 3:1–2</p></div>' +
+        '<div class="magi-art">' + magiSVG() + "</div>" +
+        '<div><p id="giftPrompt" class="scene-head">看着底下的经文，按事情发生的先后点一点。</p>' +
+        '<div class="gift-row" id="giftRow">' + chests + "</div>" +
+        '<div id="nextSlot" hidden style="text-align:center;padding-bottom:12px">' + button("看看后来的事", "toEnd") + "</div></div></div>" +
+        '<div id="toast" class="toast" aria-live="polite"></div>';
+    }
+
+    function endingHTML() {
+      const best = readBest();
+      const line = state.score > best
+        ? "这是最丰盛的一次。"
+        : best > state.score
+          ? "最亮的一次是 " + best + " 点星光。"
+          : "";
+      writeBest(Math.max(best, state.score));
+      return '<div class="ending"><div class="ending-art"><div>' + stableSVG() +
+        '<p class="fine" style="text-align:center;margin:6px 0 0">起初 · 创世记 2 章</p></div><div>' + magiSVG() +
+        '<p class="fine" style="text-align:center;margin:6px 0 0">后来 · 创世记 3 章</p></div></div>' +
+        '<div class="ending-copy scripture"><h2>园子里</h2>' +
+        '<p class="keyverse">「耶和华神在东方的伊甸立了一个园子，把所造的人安置在那里。」</p><p class="ref">创世记 2:8</p>' +
+        "<p>人在园中修理看守，后来受了试探，吃了禁果。神在园中行走，寻找他。</p>" +
+        "<p>「耶和华神为亚当和他妻子用皮子做衣服给他们穿。」</p><p class=\"ref\">创世记 3:21</p>" +
+        '<div class="score-hero"><b>' + state.score + '</b><div>点星光</div></div>' +
+        (line ? "<p>" + line + "</p>" : "") +
+        '<p class="bless">「你必汗流满面才得糊口，直到你归了土。」</p><p class="ref">创世记 3:19</p>' +
+        "<p>但神没有丢弃他们。愿这园子，也留在你心里。</p>" +
+        button("再走一遍", "replay") +
+        '<p class="ref">经文引自圣经和合本</p></div></div>';
+    }
+
+    function stageInner() {
+      switch (state.scene) {
+        case "roadIntro": return roadIntroHTML();
+        case "journey": return journeyHTML();
+        case "inn": return innHTML();
+        case "manger": return mangerHTML();
+        case "sheepIntro": return sheepIntroHTML();
+        case "sheep": return sheepHTML();
+        case "angel": return angelHTML();
+        case "found": return foundHTML();
+        case "magi": return magiHTML();
+        case "ending": return endingHTML();
+        default: return "";
+      }
+    }
+
+    function shellHTML() {
+      const verse = VERSES[state.scene];
+      return '<div class="game' + (verse ? "" : " no-verse") + '"><header class="topbar"><div class="brand">伊甸园</div><nav class="pips" aria-label="进度">' +
+        pipsHTML() + '</nav><div class="score" aria-label="星光 ' + state.score + '">★ <b id="score">' + state.score +
+        '</b></div><button type="button" class="music" id="musicBtn">音乐</button></header><main id="stage" class="stage ' +
+        (SCENE_CLASS[state.scene] || "") + '">' + stageInner() + "</main>" + verseBarHTML() + "</div>";
+    }
+
+    function bindHold(id, key) {
+      const btn = document.getElementById(id);
+      if (!btn) return;
+      const press = (down) => { input[key] = down; };
+      btn.addEventListener("pointerdown", (e) => {
+        e.preventDefault();
+        try { btn.setPointerCapture(e.pointerId); } catch (err) { /* 某些环境不支持捕获 */ }
+        press(true);
+      });
+      btn.addEventListener("pointerup", () => press(false));
+      btn.addEventListener("pointercancel", () => press(false));
+    }
+
+    function setupJourney() {
+      const token = loopToken;
+      journey = { progress: 0, playerX: 50, items: [], seq: 1, spawnIn: 1.1, invuln: 0, over: false, lastX: 50 };
+      bindHold("btnLeft", "left");
+      bindHold("btnRight", "right");
+      let last = 0;
+      const loop = (t) => {
+        if (token !== loopToken || !journey || journey.over) return;
+        if (!last) {
+          last = t;
+          requestAnimationFrame(loop);
+          return;
+        }
+        const dt = Math.min(0.033, (t - last) / 1000);
+        last = t;
+        if (stepJourney(dt, token)) return;
+        requestAnimationFrame(loop);
+      };
+      requestAnimationFrame(loop);
+    }
+
+    function stepJourney(dt, token) {
+      let dir = 0;
+      if (input.left && !input.right) dir = -1;
+      if (input.right && !input.left) dir = 1;
+      journey.playerX = clamp(journey.playerX + dir * 62 * dt, 10, 90);
+      const player = document.getElementById("player");
+      if (player) player.style.left = journey.playerX + "%";
+
+      journey.progress = Math.min(1, journey.progress + dt / ROAD_SECONDS);
+      const fill = document.getElementById("barFill");
+      const bar = document.getElementById("roadBar");
+      if (fill) fill.style.width = (journey.progress * 100) + "%";
+      if (bar) bar.setAttribute("aria-valuenow", String(Math.round(journey.progress * 100)));
+      const town = document.getElementById("town");
+      if (town) town.style.transform = "translateX(-50%) scale(" + (0.68 + journey.progress * 0.5) + ")";
+
+      journey.spawnIn -= dt;
+      if (journey.spawnIn <= 0 && journey.progress < 0.9) {
+        spawnActor();
+        journey.spawnIn = 0.62 + Math.random() * 0.28;
+      }
+
+      const now = performance.now();
+      for (let i = journey.items.length - 1; i >= 0; i -= 1) {
+        const item = journey.items[i];
+        item.y += dt * 34;
+        const near = Math.abs(item.x - journey.playerX) < 11 && Math.abs(item.y - 60) < 9;
+        if (near) {
+          if (item.kind === "star") {
+            addScore(1);
+            chime(720 + Math.random() * 180);
+            floatText(item.x, item.y, "+1");
+          } else if (now > journey.invuln) {
+            journey.invuln = now + 800;
+            const push = journey.playerX < item.x ? -12 : 12;
+            journey.playerX = clamp(journey.playerX + push, 10, 90);
+            if (player) {
+              player.style.left = journey.playerX + "%";
+              player.classList.add("hurt");
+            }
+            const world = document.getElementById("world");
+            if (world) world.classList.add("shake");
+            toast("躲开石头");
+            later(() => {
+              if (token !== loopToken) return;
+              document.getElementById("player")?.classList.remove("hurt");
+              document.getElementById("world")?.classList.remove("shake");
+            }, 280);
+          }
+          journey.items.splice(i, 1);
+          continue;
+        }
+        if (item.y > 110) journey.items.splice(i, 1);
+      }
+      syncActors();
+
+      if (journey.progress >= 1) {
+        journey.over = true;
+        addScore(5);
+        chimeChord();
+        showArrival();
+        return true;
+      }
+      return false;
+    }
+
+    function spawnActor() {
+      let x = 14 + Math.random() * 72;
+      if (Math.abs(x - journey.lastX) < 16) x = ((x + 34) % 72) + 14;
+      journey.lastX = x;
+      journey.items.push({
+        id: "it" + journey.seq,
+        x: x,
+        y: -8,
+        kind: Math.random() < 0.74 ? "star" : "rock"
+      });
+      journey.seq += 1;
+    }
+
+    function syncActors() {
+      const layer = document.getElementById("actors");
+      if (!layer) return;
+      const seen = new Set();
+      journey.items.forEach((item) => {
+        seen.add(item.id);
+        let el = document.getElementById(item.id);
+        if (!el) {
+          el = document.createElement("div");
+          el.id = item.id;
+          el.className = "actor " + item.kind;
+          el.innerHTML = item.kind === "star" ? starSVG() : rockSVG();
+          layer.appendChild(el);
+        }
+        el.style.left = item.x + "%";
+        el.style.top = item.y + "%";
+      });
+      Array.from(layer.children).forEach((el) => {
+        if (!seen.has(el.id)) el.remove();
+      });
+    }
+
+    function showArrival() {
+      const stage = document.getElementById("stage");
+      if (!stage || document.getElementById("arrival")) return;
+      const ov = document.createElement("div");
+      ov.id = "arrival";
+      ov.className = "overlay";
+      ov.innerHTML = '<div class="overlay-card"><h2>到了伊甸园</h2><p>园子在晨光里。各样的树从地里长出来，果子好作食物。</p>' +
+        button("到生命树下", "toInn") + "</div>";
+      stage.appendChild(ov);
+      on("toInn", "click", () => setScene("inn"));
+    }
+
+    function setupInn() {
+      let done = false;
+      const dialogue = document.getElementById("dialogue");
+      document.querySelectorAll("[data-door]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          if (done) return;
+          const door = btn.dataset.door;
+          if (door !== "stable") {
+            btn.classList.add("knocked");
+            if (dialogue) {
+              dialogue.textContent = door === "a"
+                ? "东边的门没有开。风从树叶间过来，园子还是静的。"
+                : "石阶旁没有人。这里不是安息的地方。";
+            }
+            const stable = document.querySelector(".house.stable");
+            if (stable) stable.classList.add("hinting");
+            return;
+          }
+          done = true;
+          btn.classList.add("open");
+          addScore(3);
+          chimeChord();
+          if (dialogue) dialogue.textContent = "他走到生命树下。树影清凉，果子垂在枝头。";
+          const slot = document.getElementById("nextSlot");
+          if (slot) {
+            slot.innerHTML = button("去预备园子", "toManger");
+            on("toManger", "click", () => setScene("manger"));
+          }
+        });
+      });
+    }
+
+    function setupManger() {
+      let placed = 0;
+      document.querySelectorAll("[data-item]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          if (btn.disabled) return;
+          btn.disabled = true;
+          placed += 1;
+          const chip = document.createElement("span");
+          chip.className = "chip";
+          chip.textContent = btn.dataset.item;
+          document.getElementById("cribItems").appendChild(chip);
+          addScore(1);
+          chime(600 + placed * 55);
+          if (placed === MANGER_ITEMS.length) finishManger();
+        });
+      });
+    }
+
+    function finishManger() {
+      chimeChord();
+      const baby = document.getElementById("baby");
+      const halo = document.getElementById("halo");
+      const note = document.getElementById("finishNote");
+      const items = document.getElementById("itemRow");
+      if (baby) baby.hidden = false;
+      if (halo) halo.hidden = false;
+      if (note) note.hidden = false;
+      if (items) items.hidden = true;
+      on("toSheep", "click", () => setScene("sheepIntro"));
+    }
+
+    function setupSheep() {
+      const token = loopToken;
+      const spots = [
+        { x: 22, y: 26 },
+        { x: 42, y: 46 },
+        { x: 58, y: 30 },
+        { x: 28, y: 64 },
+        { x: 50, y: 62 }
+      ];
+      sheepRun = {
+        sheep: spots.map((spot, i) => ({
+          id: "sheep" + i,
+          x: spot.x,
+          y: spot.y,
+          vx: (i % 2 === 0 ? 1 : -1) * (9 + i),
+          vy: (i % 3 === 0 ? 1 : -1) * (8 + (i % 2)),
+          caught: false,
+          tx: spot.x,
+          ty: spot.y
+        }))
+      };
+      const layer = document.getElementById("flock");
+      sheepRun.sheep.forEach((s) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.id = s.id;
+        btn.className = "sheep";
+        btn.innerHTML = sheepSVG();
+        btn.setAttribute("aria-label", "把羊唤回羊圈");
+        btn.addEventListener("click", () => catchSheep(s, token));
+        layer.appendChild(btn);
+      });
+      let last = 0;
+      const loop = (t) => {
+        if (token !== loopToken) return;
+        if (!last) {
+          last = t;
+          requestAnimationFrame(loop);
+          return;
+        }
+        const dt = Math.min(0.033, (t - last) / 1000);
+        last = t;
+        stepSheep(dt);
+        requestAnimationFrame(loop);
+      };
+      requestAnimationFrame(loop);
+    }
+
+    function catchSheep(s, token) {
+      if (s.caught || token !== loopToken) return;
+      s.caught = true;
+      const n = sheepRun.sheep.filter((one) => one.caught).length;
+      s.tx = 86;
+      s.ty = 20 + (n - 1) * 13;
+      addScore(1);
+      chime(680 + n * 36);
+      const count = document.getElementById("sheepCount");
+      if (count) count.textContent = n + " / 5";
+      const btn = document.getElementById(s.id);
+      if (btn) {
+        btn.classList.add("penned");
+        btn.setAttribute("aria-label", "已经进圈");
+      }
+      if (n === sheepRun.sheep.length) {
+        chimeChord();
+        toast("羊都回来了");
+        later(() => {
+          if (token === loopToken) setScene("angel");
+        }, 800);
+      }
+    }
+
+    function stepSheep(dt) {
+      sheepRun.sheep.forEach((s) => {
+        if (s.caught) {
+          s.x += (s.tx - s.x) * Math.min(1, dt * 4);
+          s.y += (s.ty - s.y) * Math.min(1, dt * 4);
+        } else {
+          s.x += s.vx * dt;
+          s.y += s.vy * dt;
+          if (s.x < 10) { s.x = 10; s.vx = Math.abs(s.vx); }
+          if (s.x > 68) { s.x = 68; s.vx = -Math.abs(s.vx); }
+          if (s.y < 18) { s.y = 18; s.vy = Math.abs(s.vy); }
+          if (s.y > 74) { s.y = 74; s.vy = -Math.abs(s.vy); }
+        }
+        const el = document.getElementById(s.id);
+        if (!el) return;
+        el.style.left = s.x + "%";
+        el.style.top = s.y + "%";
+      });
+    }
+
+    function setupFound() {
+      const token = loopToken;
+      later(() => {
+        if (token !== loopToken) return;
+        setVerse("「神取他的一根肋骨，造成一个女人，领她到那人面前。」", "创世记 2:22");
+        const line = document.getElementById("foundLine");
+        if (line) line.hidden = false;
+      }, 1600);
+      on("toMagi", "click", () => setScene("magi"));
+    }
+
+    function setupMagi() {
+      let step = 0;
+      let done = false;
+      document.querySelectorAll("[data-gift]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          if (done || btn.classList.contains("given")) return;
+          if (btn.dataset.gift !== GIFTS[step].id) {
+            btn.classList.remove("shake");
+            void btn.offsetWidth;
+            btn.classList.add("shake");
+            toast("先看经文里谁先发生");
+            chime(196, 0.18);
+            return;
+          }
+          btn.classList.add("given");
+          btn.disabled = true;
+          step += 1;
+          addScore(2);
+          chime(640 + step * 70);
+          const prompt = document.getElementById("giftPrompt");
+          if (step >= GIFTS.length) {
+            done = true;
+            chimeChord();
+            if (prompt) prompt.textContent = "「他们二人的眼睛就明亮了，才知道自己是赤身露体。」（创世记 3:7）";
+            const slot = document.getElementById("nextSlot");
+            if (slot) slot.hidden = false;
+            on("toEnd", "click", () => setScene("ending"));
+            return;
+          }
+          if (prompt) prompt.textContent = "第 " + (step + 1) + " 件，还是按底下那句经文的先后。";
+        });
+      });
+    }
+
+    function bindScene() {
+      on("musicBtn", "click", toggleMusic);
+      switch (state.scene) {
+        case "title":
+          on("startBtn", "click", () => {
+            unlockAudio();
+            state.score = 0;
+            setScene("roadIntro");
+          });
+          break;
+        case "roadIntro":
+          on("goJourney", "click", () => setScene("journey"));
+          break;
+        case "journey":
+          setupJourney();
+          break;
+        case "inn":
+          setupInn();
+          break;
+        case "manger":
+          setupManger();
+          break;
+        case "sheepIntro":
+          on("goSheep", "click", () => setScene("sheep"));
+          break;
+        case "sheep":
+          setupSheep();
+          break;
+        case "angel":
+          on("heard", "click", () => {
+            addScore(3);
+            chimeChord();
+            setScene("found");
+          });
+          break;
+        case "found":
+          setupFound();
+          break;
+        case "magi":
+          setupMagi();
+          break;
+        case "ending":
+          on("replay", "click", () => {
+            state.score = 0;
+            setScene("title");
+          });
+          break;
+        default:
+          break;
+      }
+    }
+
+    function render() {
+      document.body.dataset.scene = state.scene;
+      app.innerHTML = state.scene === "title" ? titleHTML() : shellHTML();
+      bindScene();
+      syncMusicButton();
+    }
+
+    function setScene(name) {
+      halt();
+      input.left = false;
+      input.right = false;
+      state.scene = name;
+      render();
+    }
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowLeft" || e.key === "a" || e.key === "A") {
+        input.left = true;
+        if (state.scene === "journey") e.preventDefault();
+      }
+      if (e.key === "ArrowRight" || e.key === "d" || e.key === "D") {
+        input.right = true;
+        if (state.scene === "journey") e.preventDefault();
+      }
+      if (e.key === "Enter" && e.target.tagName !== "BUTTON" && e.target.tagName !== "A") {
+        const primary = document.querySelector("[data-enter='1']");
+        if (primary) {
+          e.preventDefault();
+          primary.click();
+        }
+      }
+    });
+
+    document.addEventListener("keyup", (e) => {
+      if (e.key === "ArrowLeft" || e.key === "a" || e.key === "A") input.left = false;
+      if (e.key === "ArrowRight" || e.key === "d" || e.key === "D") input.right = false;
+    });
+
+    window.addEventListener("blur", () => {
+      input.left = false;
+      input.right = false;
+    });
+
+    function makeStarfield() {
+      const el = document.getElementById("starfield");
+      const bits = [];
+      const w = window.innerWidth;
+      const h = window.innerHeight;
+      for (let i = 0; i < 90; i += 1) {
+        const x = Math.floor(Math.random() * w);
+        const y = Math.floor(Math.random() * h * 0.9);
+        const blur = Math.random() > 0.86 ? 1 : 0;
+        const alpha = (0.28 + Math.random() * 0.65).toFixed(2);
+        bits.push(x + "px " + y + "px 0 " + blur + "px rgba(233,246,201," + alpha + ")");
+      }
+      el.style.boxShadow = bits.join(",");
+    }
+
+    const flakes = Array.from({ length: 70 }, () => ({
+      x: Math.random(),
+      y: Math.random(),
+      r: Math.random() * 1.3 + 0.5,
+      s: Math.random() * 24 + 10,
+      w: Math.random() * 0.8 + 0.2
+    }));
+
+    function drawSnow(time) {
+      const canvas = document.getElementById("snow");
+      const ctx = canvas.getContext("2d");
+      const dpr = Math.min(2, window.devicePixelRatio || 1);
+      const w = window.innerWidth;
+      const h = window.innerHeight;
+      if (canvas.width !== Math.floor(w * dpr) || canvas.height !== Math.floor(h * dpr)) {
+        canvas.width = Math.floor(w * dpr);
+        canvas.height = Math.floor(h * dpr);
+      }
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.clearRect(0, 0, w, h);
+      ctx.fillStyle = "#e9f6c9";
+      const sec = (time || 0) / 1000;
+      flakes.forEach((flake) => {
+        const y = reduceMotion ? flake.y * h : ((flake.y + (sec * flake.s) / h) % 1) * h;
+        const x = flake.x * w + (reduceMotion ? 0 : Math.sin(sec * flake.w + flake.y * 8) * 14);
+        ctx.globalAlpha = 0.18 + flake.r / 5;
+        ctx.beginPath();
+        ctx.arc(x, y, flake.r, 0, Math.PI * 2);
+        ctx.fill();
+      });
+      if (!reduceMotion) requestAnimationFrame(drawSnow);
+    }
+
+    makeStarfield();
+    window.addEventListener("resize", makeStarfield);
+    requestAnimationFrame(drawSnow);
+    render();
+  </script>
+</body>
+</html>

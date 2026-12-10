@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>圣诞圣经知识问答 · Anna2017</title>
+<meta name="description" content="圣诞主题圣经知识问答小游戏，20 道题认识圣诞故事。">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎄</text></svg>">
+<style>
+  :root{
+    --green:#124632;
+    --green-2:#1d7a55;
+    --red:#c62828;
+    --gold:#c9962f;
+    --cream:#fffaf1;
+    --ink:#1f3329;
+    --muted:#6e8277;
+    --line:#e0e9df;
+    --ok:#e7f6ed;
+    --bad:#fdecec;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    min-height:100vh;
+    font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif;
+    color:var(--ink);
+    background:linear-gradient(165deg,#fbfdf8 0%,#f0f7ef 48%,#eaf3ea 100%);
+    overflow-x:hidden;
+  }
+  /* 雪花 */
+  #snow{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+  .flake{
+    position:absolute;top:-12vh;color:#fff;
+    text-shadow:0 1px 3px rgba(31,92,63,.18);
+    animation:fall linear infinite;
+    user-select:none;
+  }
+  @keyframes fall{
+    0%{transform:translate3d(0,-10vh,0) rotate(0deg);opacity:0}
+    10%{opacity:.9}
+    90%{opacity:.7}
+    100%{transform:translate3d(60px,112vh,0) rotate(360deg);opacity:0}
+  }
+  .shell{position:relative;z-index:1;max-width:780px;margin:0 auto;padding:26px 18px 40px}
+
+  /* 顶部 */
+  .topbar{
+    display:flex;align-items:center;justify-content:space-between;gap:12px;
+    background:linear-gradient(135deg,var(--green),var(--green-2));
+    color:#fff;border-radius:20px 20px 0 0;padding:16px 22px;
+    box-shadow:0 12px 30px rgba(18,70,50,.16);
+  }
+  .brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:17px;letter-spacing:.5px}
+  .brand .mark{
+    width:34px;height:34px;border-radius:11px;display:grid;place-items:center;
+    background:rgba(255,255,255,.16);font-size:19px;
+  }
+  .best{font-size:12px;font-weight:700;background:rgba(255,255,255,.15);padding:7px 12px;border-radius:999px;white-space:nowrap}
+
+  .card{
+    background:rgba(255,255,255,.96);
+    border:1px solid var(--line);
+    border-top:0;
+    border-radius:0 0 22px 22px;
+    box-shadow:0 20px 48px rgba(18,70,50,.10);
+    padding:28px;
+    min-height:480px;
+  }
+  .screen{display:none;animation:in .32s ease both}
+  .screen.on{display:block}
+  @keyframes in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+
+  /* 首页 */
+  .intro{text-align:center;padding:14px 0 6px}
+  .tree{width:150px;height:158px;margin:0 auto 6px;display:block;animation:sway 4.5s ease-in-out infinite;transform-origin:50% 100%}
+  @keyframes sway{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(2deg)}}
+  h1{font-size:clamp(25px,5.4vw,36px);line-height:1.3;margin:6px 0 8px;color:var(--green);letter-spacing:.5px}
+  .sub{color:var(--muted);font-size:14px;line-height:1.85;margin:0 auto 20px;max-width:460px}
+  .badges{display:flex;justify-content:center;gap:9px;flex-wrap:wrap;margin-bottom:24px}
+  .badge{font-size:12px;font-weight:700;padding:7px 13px;border-radius:999px;background:#eef6ed;color:var(--green-2);border:1px solid #dcebdc}
+  .badge.red{background:#fdf0ee;color:#a5302a;border-color:#f5d9d5}
+  .badge.gold{background:#fdf6e5;color:#8f6815;border-color:#f0e0b9}
+  .btn{
+    border:0;cursor:pointer;font:inherit;font-size:15px;font-weight:800;
+    padding:14px 30px;border-radius:14px;color:#fff;
+    background:linear-gradient(135deg,var(--green),var(--green-2));
+    box-shadow:0 10px 22px rgba(18,70,50,.24);
+    transition:transform .18s,box-shadow .18s;
+  }
+  .btn:hover{transform:translateY(-3px);box-shadow:0 15px 28px rgba(18,70,50,.3)}
+  .btn:active{transform:translateY(0)}
+  .btn.ghost{background:#fff;color:var(--green);border:1px solid #cfe0d2;box-shadow:none}
+  .btn.small{padding:11px 20px;font-size:14px}
+  .hint{font-size:12px;color:#9aaba0;margin-top:16px}
+
+  /* 答题区 */
+  .meta{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:10px}
+  .counter{font-size:13px;font-weight:800;color:var(--green-2)}
+  .score{font-size:13px;font-weight:800;color:var(--red);background:#fdf1ef;padding:6px 12px;border-radius:999px}
+  .bar{height:9px;border-radius:99px;background:#e9f0e8;overflow:hidden;margin-bottom:22px}
+  .bar > i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--gold),#e8c86c);transition:width .3s}
+  .tag{display:inline-block;font-size:11px;font-weight:800;letter-spacing:1px;color:#9a6d12;background:#fdf5e3;border:1px solid #f0e1b9;padding:5px 11px;border-radius:999px;margin-bottom:12px}
+  .question{font-size:clamp(19px,3.2vw,24px);line-height:1.55;font-weight:800;margin:0 0 20px;color:#183b2b}
+  .opts{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .opt{
+    display:flex;align-items:center;gap:12px;text-align:left;
+    background:#fff;border:1.5px solid #e2ebe0;border-radius:15px;
+    padding:14px 15px;font:inherit;font-size:14px;font-weight:700;color:#2c4437;
+    cursor:pointer;transition:border-color .18s,background .18s,transform .18s;
+  }
+  .opt:hover:not(:disabled){border-color:var(--green-2);background:#f4faf4;transform:translateY(-2px)}
+  .opt .key{
+    flex:none;width:27px;height:27px;border-radius:9px;display:grid;place-items:center;
+    background:#eef4ed;color:var(--green-2);font-size:12px;font-weight:900;
+  }
+  .opt.correct{border-color:#3ba36e;background:var(--ok)}
+  .opt.correct .key{background:#3ba36e;color:#fff}
+  .opt.wrong{border-color:#df6a63;background:var(--bad)}
+  .opt.wrong .key{background:#df6a63;color:#fff}
+  .opt:disabled{cursor:default}
+  .feedback{display:none;margin-top:18px;padding:15px 17px;border-radius:14px;font-size:13px;line-height:1.8;background:#f5f8f4;border:1px solid #e5ede4}
+  .feedback.on{display:block;animation:in .25s ease both}
+  .feedback b.title{display:block;font-size:14px;margin-bottom:4px}
+  .feedback.good b.title{color:#237d52}
+  .feedback.bad b.title{color:#b33c35}
+  .feedback .ref{display:inline-block;margin-top:6px;font-weight:800;color:#9a6d12}
+  .foot-row{display:flex;justify-content:flex-end;margin-top:16px}
+
+  /* 结果页 */
+  .result{text-align:center;padding:6px 0}
+  .medal{font-size:60px;line-height:1;margin:4px 0 8px}
+  .result h2{font-size:28px;color:var(--green);margin:4px 0 6px}
+  .rank{font-size:14px;font-weight:800;color:var(--gold);margin-bottom:20px}
+  .score-box{
+    background:linear-gradient(135deg,#f2f9f1,#fdf7e9);border:1px solid #e5eddc;
+    border-radius:18px;padding:18px;margin:0 auto 18px;max-width:420px;
+  }
+  .big{font-size:52px;font-weight:900;line-height:1;color:var(--green)}
+  .big small{font-size:16px;color:var(--muted);font-weight:700;margin-left:4px}
+  .stats{display:flex;justify-content:center;gap:26px;margin-top:14px;font-size:13px;color:var(--muted)}
+  .stats b{display:block;font-size:19px;color:var(--red);margin-bottom:2px}
+  .actions{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:20px}
+
+  footer{text-align:center;font-size:11px;color:#93a69a;margin-top:18px;line-height:1.8}
+  footer a{color:var(--green-2);text-decoration:none;font-weight:700}
+
+  @media(max-width:560px){
+    .shell{padding:14px 10px 28px}
+    .topbar{padding:13px 16px;border-radius:16px 16px 0 0}
+    .card{padding:20px 16px;min-height:520px}
+    .opts{grid-template-columns:1fr}
+    .opt{padding:12px}
+    .stats{gap:18px}
+  }
+  @media(prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation:none!important;transition:none!important}
+    #snow{display:none}
+  }
+</style>
+</head>
+<body>
+<div id="snow" aria-hidden="true"></div>
+
+<div class="shell">
+  <div class="topbar">
+    <div class="brand"><span class="mark">🎄</span>圣诞圣经知识问答</div>
+    <div class="best" id="best">最高分 0</div>
+  </div>
+
+  <main class="card">
+    <!-- 首页 -->
+    <section class="screen on" id="screen-intro">
+      <div class="intro">
+        <svg class="tree" viewBox="0 0 160 170" role="img" aria-label="圣诞树插画">
+          <ellipse cx="80" cy="158" rx="52" ry="7" fill="#dbe9da"/>
+          <rect x="72" y="128" width="16" height="26" rx="3" fill="#9a6b3f"/>
+          <path d="M80 12 L112 62 H96 L124 106 H104 L134 146 H26 L56 106 H36 L64 62 H48 Z" fill="#1d7a55" stroke="#124632" stroke-width="3" stroke-linejoin="round"/>
+          <path d="M80 30 L98 62 H62 Z" fill="#2b8f65" opacity=".7"/>
+          <circle cx="80" cy="8" r="9" fill="#f5c94a" stroke="#c9962f" stroke-width="2"/>
+          <circle cx="57" cy="66" r="5" fill="#e05252"/><circle cx="103" cy="78" r="5" fill="#f5c94a"/>
+          <circle cx="72" cy="112" r="5" fill="#f5c94a"/><circle cx="111" cy="130" r="5" fill="#e05252"/>
+          <circle cx="45" cy="132" r="5" fill="#e05252"/><circle cx="92" cy="56" r="4" fill="#fff"/>
+        </svg>
+        <h1>圣诞的故事，你读懂多少？</h1>
+        <p class="sub">20 道圣经小问答，从天使报喜到伯利恒的马槽，<br>一起把圣诞故事重新读一遍。答对还有连击加分哦 ✨</p>
+        <div class="badges">
+          <span class="badge">🎁 20 道题</span>
+          <span class="badge red">🔥 连击加分</span>
+          <span class="badge gold">📖 附经文出处</span>
+        </div>
+        <button class="btn" id="startBtn">开始闯关 →</button>
+        <div class="hint">小提示：也可以用键盘 1-4 / A-D 选项</div>
+      </div>
+    </section>
+
+    <!-- 答题 -->
+    <section class="screen" id="screen-quiz">
+      <div class="meta">
+        <span class="counter" id="counter">第 1 / 20 题</span>
+        <span class="score" id="score">得分 0</span>
+      </div>
+      <div class="bar"><i id="progress"></i></div>
+      <span class="tag" id="tag">主题</span>
+      <h2 class="question" id="question">题目</h2>
+      <div class="opts" id="opts"></div>
+      <div class="feedback" id="feedback">
+        <b class="title" id="fbTitle"></b>
+        <span id="fbText"></span>
+        <span class="ref" id="fbRef"></span>
+      </div>
+      <div class="foot-row"><button class="btn small" id="nextBtn" style="display:none">下一题 →</button></div>
+    </section>
+
+    <!-- 结果 -->
+    <section class="screen" id="screen-result">
+      <div class="result">
+        <div class="medal" id="medal">🏅</div>
+        <h2 id="resultTitle">完成啦！</h2>
+        <div class="rank" id="rank"></div>
+        <div class="score-box">
+          <div class="big"><span id="finalScore">0</span><small>分</small></div>
+          <div class="stats">
+            <div><b id="correctCount">0</b>答对</div>
+            <div><b id="maxStreak">0</b>最高连击</div>
+            <div><b id="bestScore">0</b>历史最高</div>
+          </div>
+        </div>
+        <div class="actions">
+          <button class="btn" id="againBtn">再玩一次 ↻</button>
+          <button class="btn ghost small" id="copyBtn">复制我的战绩</button>
+          <a class="btn ghost small" href="../index.html" style="display:inline-flex;align-items:center">回到小站</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    做于圣诞季 · <a href="https://wulv2017.github.io/anna-site/">Anna2017 的小站</a><br>
+    © 2026 Anna2017 · Anna20170124@163.com
+  </footer>
+</div>
+
+<script>
+const BANK = [
+  {tag:"家谱与预言",q:"马太福音开篇称耶稣是谁的子孙？",o:["摩西的子孙","亚伦的子孙","大卫的子孙","雅各的子孙"],a:2,ref:"马太福音 1:1",note:"“亚伯拉罕的后裔、大卫的子孙、耶稣基督的家谱。”"},
+  {tag:"天使报喜",q:"天使加百列向马利亚问安时，称她为什么？",o:["蒙大恩的女子","忠心的仆人","尊贵的王后","圣殿的祭司"],a:0,ref:"路加福音 1:28",note:"天使说：“蒙大恩的女子，我问你安，主和你同在了！”"},
+  {tag:"天使报喜",q:"约瑟得知马利亚怀孕后，起初打算怎么做？",o:["立刻公开控告她","暗暗地休了她","带她连夜逃走","去圣殿祷告"],a:1,ref:"马太福音 1:19",note:"约瑟是个义人，不愿明着羞辱她，就想暗暗地休了她。"},
+  {tag:"天使报喜",q:"天使在梦中吩咐约瑟给婴儿起什么名字？",o:["以马内利","弥赛亚","耶稣","基督"],a:2,ref:"马太福音 1:21",note:"“你要给她起名叫耶稣，因他要将自己的百姓从罪恶里救出来。”"},
+  {tag:"家谱与预言",q:"以赛亚书预言“童女怀孕生子”，那孩子名字的意思是？",o:["上帝与我们同在","和平的君","万国的盼望","永生的父"],a:0,ref:"以赛亚书 7:14；马太福音 1:23",note:"“以马内利”翻出来就是“上帝与我们同在”。"},
+  {tag:"家谱与预言",q:"先知弥迦预言救世主出生地时，提到哪座城？",o:["拿撒勒","伯利恒以法他","耶路撒冷","迦百农"],a:1,ref:"弥迦书 5:2；马太福音 2:6",note:"“伯利恒以法他啊，你在犹大诸城中为小……”"},
+  {tag:"伯利恒之夜",q:"约瑟和马利亚去伯利恒登记的直接原因是什么？",o:["去参加婚宴","躲避希律王","罗马皇帝下令普查","朝拜圣殿"],a:2,ref:"路加福音 2:1-4",note:"奥古斯都下令普查，约瑟因是大卫家的人，回祖籍伯利恒登记。"},
+  {tag:"伯利恒之夜",q:"客栈没有地方，刚出生的耶稣被放在哪里？",o:["马槽","摇篮","石台上","羊圈外"],a:0,ref:"路加福音 2:7",note:"“他就包着布，卧在马槽里，因为客栈没有地方。”"},
+  {tag:"伯利恒之夜",q:"天使向田野里的牧羊人报喜，说耶稣诞生在哪座城？",o:["伯利恒","拿撒勒","撒冷","希伯仑"],a:0,ref:"路加福音 2:10-11",note:"“今天在大卫的城里，为你们生了救主，就是主基督。”"},
+  {tag:"伯利恒之夜",q:"牧羊人是在什么地方看见天使的？",o:["圣殿里","田野里","客栈中","船上"],a:1,ref:"路加福音 2:8",note:"“在田野里，有牧羊人看守着羊群。”"},
+  {tag:"伯利恒之夜",q:"耶稣出生后第八天受割礼时，给他起了什么名字？",o:["耶稣","约翰","以马内利","大卫"],a:0,ref:"路加福音 2:21",note:"“满了八天，就给孩子行割礼，与他起名叫耶稣。”"},
+  {tag:"圣殿相遇",q:"在圣殿称耶稣为“照亮外邦人的光”的是谁？",o:["亚拿","西面","撒迦利亚","希律"],a:1,ref:"路加福音 2:25-32",note:"西面称颂说，耶稣是“照亮外邦人的光，又是你民以色列的荣耀”。"},
+  {tag:"圣殿相遇",q:"以利沙伯称马利亚为什么？",o:["我的姐妹","我主的母","王的女儿","蒙恩的女子"],a:1,ref:"路加福音 1:43",note:"“我主的母到我这里来，这是从哪里得的呢？”"},
+  {tag:"圣殿相遇",q:"施洗约翰的父亲是谁？",o:["撒迦利亚","约瑟","尼哥底母","巴多罗买"],a:0,ref:"路加福音 1:5",note:"撒迦利亚是祭司，他的妻子是以利沙伯。"},
+  {tag:"东方贤士",q:"东方贤士是看见了什么，才来朝拜耶稣的？",o:["天使的声音","一颗星","一只鸽子","梦境中的声音"],a:1,ref:"马太福音 2:2",note:"“我们从东方看见他的星，特来朝拜他。”"},
+  {tag:"东方贤士",q:"以下哪项不是贤士献上的礼物？",o:["黄金","乳香","没药","橄榄油"],a:3,ref:"马太福音 2:11",note:"他们献上的是黄金、乳香和没药。"},
+  {tag:"东方贤士",q:"希律王听说耶稣出生后，假意表示要做什么？",o:["也去拜他","为他建殿","立他为王","送他礼物"],a:0,ref:"马太福音 2:8",note:"希律说：“你们仔细打听那孩子，打听到了就来告诉我，我也好去拜他。”"},
+  {tag:"东方贤士",q:"贤士在梦中受警告后，是怎样回去的？",o:["原路返回","从另一条路回本地","留在伯利恒","先去见希律"],a:1,ref:"马太福音 2:12",note:"“他们就被梦警告，不得回去见希律，就从别的路回本地去了。”"},
+  {tag:"东方贤士",q:"马太福音记载，东方来的贤士一共有几位？",o:["三位","七位","十二位","经文没有说明"],a:3,ref:"马太福音 2:1-12",note:"经文只说“有几个贤士”；三位是后人根据三样礼物推测的传统。"},
+  {tag:"应验与逃亡",q:"希律下令杀害伯利恒一带多少岁以下的男孩？",o:["一岁","两岁","三岁","四岁"],a:1,ref:"马太福音 2:16",note:"“凡两岁以里的，在伯利恒和其四境，都杀尽了。”"},
+  {tag:"应验与逃亡",q:"约瑟在梦中受警告后，带家人逃往哪里？",o:["埃及","希腊","撒马利亚","加利利"],a:0,ref:"马太福音 2:13-15",note:"“你起来，带着孩子和他母亲往埃及去，住在那里……”"},
+  {tag:"应验与逃亡",q:"路加福音的耶稣家谱一直追溯到谁？",o:["亚伯拉罕","大卫","亚当","挪亚"],a:2,ref:"路加福音 3:23-38",note:"路加的家谱往上追溯到“亚当，是神的儿子”。"},
+  {tag:"延伸小知识",q:"英文 Christmas 中的 Christ 指的是什么？",o:["圣诞老人","基督／救世主","教堂","天使"],a:1,ref:"希腊语 Christos = 基督",note:"Christ 是希腊语“基督”，意思是“受膏者”，即救世主。"},
+  {tag:"延伸小知识",q:"“伯利恒”这个名字的原意最接近以下哪项？",o:["平安之城","面包之家","山之巅","泉水之地"],a:1,ref:"希伯来语 Beth-lehem",note:"Beth 是“家”，lehem 是“面包”，所以常译作“面包之家／粮仓之城”。"}
+];
+
+const $ = id => document.getElementById(id);
+let S = {queue:[],i:0,score:0,correct:0,streak:0,maxStreak:0,locked:false};
+const shuffle = a => { a=[...a]; for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];} return a; };
+const best = () => Number(localStorage.getItem('xmas-bible-best')||0);
+
+function show(id){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('on'));
+  $(id).classList.add('on');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function refreshBest(){ $('best').textContent='最高分 '+best(); }
+
+function start(){
+  S.queue = shuffle(BANK).slice(0,20).map(q=>{
+    const opts = shuffle(q.o.map((text,idx)=>({text,ok:idx===q.a})));
+    return {...q,opts};
+  });
+  S.i=0;S.score=0;S.correct=0;S.streak=0;S.maxStreak=0;S.locked=false;
+  show('screen-quiz');
+  render();
+}
+
+function render(){
+  const q=S.queue[S.i];
+  S.locked=false;
+  $('counter').textContent=`第 ${S.i+1} / 20 题`;
+  $('score').textContent='得分 '+S.score;
+  $('progress').style.width=((S.i)/20*100)+'%';
+  $('tag').textContent='✦ '+q.tag;
+  $('question').textContent=q.q;
+  $('feedback').className='feedback';
+  $('nextBtn').style.display='none';
+  const box=$('opts');
+  box.innerHTML='';
+  q.opts.forEach((op,idx)=>{
+    const b=document.createElement('button');
+    b.className='opt';
+    b.type='button';
+    b.innerHTML=`<span class="key">${'ABCD'[idx]}</span><span>${op.text}</span>`;
+    b.onclick=()=>choose(idx);
+    box.appendChild(b);
+  });
+}
+
+function choose(idx){
+  if(S.locked)return;
+  S.locked=true;
+  const q=S.queue[S.i];
+  const ok=q.opts[idx].ok;
+  const btns=[...$('opts').children];
+  btns.forEach((b,i)=>{
+    b.disabled=true;
+    if(q.opts[i].ok)b.classList.add('correct');
+    else if(i===idx)b.classList.add('wrong');
+  });
+  const fb=$('feedback');
+  if(ok){
+    S.correct++;S.streak++;
+    S.maxStreak=Math.max(S.maxStreak,S.streak);
+    const bonus=Math.min(S.streak-1,5)*2;
+    S.score+=10+bonus;
+    fb.className='feedback on good';
+    $('fbTitle').textContent=(S.streak>=3?`答对啦！连击 ×${S.streak} 🔥`:'答对啦！🎉');
+    $('fbText').textContent=q.note+(bonus?` 连击额外 +${bonus} 分。`:'');
+  }else{
+    S.streak=0;
+    fb.className='feedback on bad';
+    $('fbTitle').textContent='差一点点，正确答案是 '+'ABCD'[q.opts.findIndex(x=>x.ok)];
+    $('fbText').textContent=q.note;
+  }
+  $('fbRef').textContent='📖 '+q.ref;
+  $('score').textContent='得分 '+S.score;
+  $('nextBtn').textContent = S.i===19 ? '查看战绩 →' : '下一题 →';
+  $('nextBtn').style.display='inline-block';
+  $('nextBtn').focus();
+}
+
+function next(){
+  if(!S.locked)return;
+  if(S.i===19){finish();return;}
+  S.i++;
+  render();
+}
+
+function finish(){
+  const prev=best();
+  if(S.score>prev)localStorage.setItem('xmas-bible-best',String(S.score));
+  refreshBest();
+  let medal='🎁',rank='圣诞学徒';
+  if(S.correct===20){medal='🌟';rank='满分！圣诞故事小专家';}
+  else if(S.correct>=17){medal='🏆';rank='圣经达人 · 稳稳的';}
+  else if(S.correct>=13){medal='🎄';rank='圣诞小能手';}
+  else if(S.correct>=9){medal='🍬';rank='暖心初学者';}
+  else{medal='🕯️';rank='再读一遍故事，会更熟悉哦';}
+  $('medal').textContent=medal;
+  $('rank').textContent=rank;
+  $('resultTitle').textContent=S.score>prev?'新纪录！🎉':'完成啦！';
+  $('finalScore').textContent=S.score;
+  $('correctCount').textContent=S.correct;
+  $('maxStreak').textContent=S.maxStreak;
+  $('bestScore').textContent=best();
+  show('screen-result');
+}
+
+function makeSnow(){
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  const chars=['❄','✦','❅','·'];
+  let html='';
+  for(let i=0;i<40;i++){
+    const size=8+Math.random()*14;
+    html+=`<span class="flake" style="left:${Math.random()*100}%;font-size:${size}px;animation-duration:${8+Math.random()*9}s;animation-delay:-${Math.random()*14}s;opacity:${.35+Math.random()*.5}">${chars[i%chars.length]}</span>`;
+  }
+  $('snow').innerHTML=html;
+}
+
+$('startBtn').onclick=start;
+$('againBtn').onclick=start;
+$('nextBtn').onclick=next;
+$('copyBtn').onclick=async()=>{
+  const text=`🎄圣诞圣经知识问答｜得分 ${S.score} 分（答对 ${S.correct}/20，最高连击 ${S.maxStreak}）｜${$('rank').textContent}`;
+  try{await navigator.clipboard.writeText(text);$('copyBtn').textContent='已复制 ✓';}
+  catch(e){$('copyBtn').textContent='复制失败，请手动截图';}
+  setTimeout(()=>$('copyBtn').textContent='复制我的战绩',2200);
+};
+document.addEventListener('keydown',e=>{
+  const quiz=$('screen-quiz').classList.contains('on');
+  if(!quiz)return;
+  if(!S.locked && /^[1-4]$/.test(e.key))choose(Number(e.key)-1);
+  else if(!S.locked && /^[a-d]$/i.test(e.key))choose('ABCD'.indexOf(e.key.toUpperCase()));
+  else if(S.locked && (e.key==='Enter'||e.key===' ')){e.preventDefault();next();}
+});
+
+makeSnow();
+refreshBest();
+</script>
+</body>
+</html>

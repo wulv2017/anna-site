@@ -184,10 +184,10 @@
           <circle cx="45" cy="132" r="5" fill="#e05252"/><circle cx="92" cy="56" r="4" fill="#fff"/>
         </svg>
         <h1>圣诞的故事，你读懂多少？</h1>
-        <p class="sub">20 道圣经小问答，从天使报喜到伯利恒的马槽，<br>一起把圣诞故事重新读一遍。答对 +10 分，答错 −5 分哦 ✨</p>
+        <p class="sub">20 道圣经小问答，从天使报喜到伯利恒的马槽，<br>一起把圣诞故事重新读一遍。答对 +5 分，答错 −5 分哦 ✨</p>
         <div class="badges">
           <span class="badge">🎁 20 道题</span>
-          <span class="badge red">🎯 答对 +10 · 答错 −5</span>
+          <span class="badge red">🎯 答对 +5 · 答错 −5</span>
           <span class="badge gold">📖 附经文出处</span>
         </div>
         <button class="btn" id="startBtn">开始闯关 →</button>
@@ -330,7 +330,7 @@ function choose(idx){
   if(ok){
     S.correct++;S.streak++;
     S.maxStreak=Math.max(S.maxStreak,S.streak);
-    S.score+=10;
+    S.score+=5;
     fb.className='feedback on good';
     $('fbTitle').textContent=(S.streak>=3?`答对啦！连击 ×${S.streak} 🔥`:'答对啦！🎉');
     $('fbText').textContent=q.note;

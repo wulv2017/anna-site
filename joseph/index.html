@@ -1,0 +1,1166 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>约瑟 · 从牧羊少年到埃及宰相 | 生平长卷与闯关</title>
+<style>
+:root{
+  --paper:#f6eedc; --paper2:#efe2c6; --paper3:#e5d3ad;
+  --ink:#3b2b1a; --ink2:#6b563c; --ink3:#9c8464;
+  --gold:#c58f2e; --gold2:#e3b85c; --red:#b34934; --red2:#d97254;
+  --teal:#2b7a74; --blue:#2c6b8e; --green:#5c7a42;
+  --line:#cbb68e; --shadow:0 12px 34px rgba(74,50,22,.14);
+  --radius:16px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:"Songti SC","Noto Serif SC","STSong",Georgia,serif;
+  background:var(--paper); color:var(--ink);
+  background-image:radial-gradient(circle at 20% 10%,rgba(197,143,46,.08),transparent 45%),
+                   radial-gradient(circle at 85% 80%,rgba(43,122,116,.07),transparent 45%);
+  line-height:1.7; overflow-x:hidden;
+}
+button{font-family:inherit;cursor:pointer}
+a{color:inherit}
+
+/* 顶部导航 */
+.topbar{
+  position:sticky;top:0;z-index:50;
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  padding:10px 22px;background:rgba(246,238,220,.94);
+  backdrop-filter:blur(10px);border-bottom:1px solid var(--line);
+}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px;letter-spacing:.5px}
+.brand .sigil{width:32px;height:32px;border-radius:8px;background:linear-gradient(135deg,var(--gold),var(--red));
+  display:grid;place-items:center;color:#fff;font-size:18px;box-shadow:0 3px 10px rgba(197,143,46,.4)}
+.nav{display:flex;gap:6px;flex-wrap:wrap}
+.nav button{
+  border:1px solid transparent;background:transparent;color:var(--ink2);
+  padding:7px 15px;border-radius:999px;font-size:14px;font-weight:700;transition:.2s;
+}
+.nav button:hover{background:var(--paper2);color:var(--ink)}
+.nav button.active{background:var(--ink);color:var(--paper);box-shadow:var(--shadow)}
+.music-ctrl{display:flex;align-items:center;gap:8px}
+.music-btn{
+  display:flex;align-items:center;gap:7px;border:1px solid var(--line);
+  background:var(--paper2);color:var(--ink);padding:7px 14px;border-radius:999px;
+  font-size:13px;font-weight:700;transition:.2s
+}
+.music-btn:hover{background:var(--gold2)}
+.music-btn .dot{width:8px;height:8px;border-radius:50%;background:var(--ink3);transition:.2s}
+.music-btn.on .dot{background:var(--red2);box-shadow:0 0 0 4px rgba(217,114,84,.25)}
+.vol{width:74px;accent-color:var(--gold);cursor:pointer}
+
+/* 通用容器 */
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+.section{display:none;animation:fade .45s ease}
+.section.show{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+
+/* Hero */
+.hero{padding:44px 0 26px;text-align:center;position:relative}
+.hero .kicker{font-size:13px;letter-spacing:5px;color:var(--gold);font-weight:800}
+.hero h1{
+  font-size:clamp(38px,6vw,66px);line-height:1.15;margin:10px 0 6px;letter-spacing:3px;
+  background:linear-gradient(180deg,#5a3d1e,#a86c1f);-webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.hero .sub{color:var(--ink2);font-size:16px;max-width:640px;margin:0 auto}
+.hero .verses{margin-top:14px;display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:5px 13px;border-radius:999px;
+  background:var(--paper2);border:1px solid var(--line);font-size:12px;color:var(--ink2);font-weight:700}
+.hero .byline{margin-top:16px;font-size:12px;color:var(--ink3);letter-spacing:.5px}
+.hero .byline b{color:var(--ink2)}
+
+/* 地图卡 */
+.map-shell{
+  position:relative;background:var(--paper2);border:1px solid var(--line);
+  border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden;
+}
+.map-head{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
+  padding:12px 18px;border-bottom:1px solid var(--line);background:rgba(255,250,238,.5)
+}
+.map-head .title{font-weight:800;font-size:15px;display:flex;align-items:center;gap:8px}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--ink2)}
+.legend span{display:inline-flex;align-items:center;gap:5px}
+.legend i{width:10px;height:10px;border-radius:50%;display:inline-block}
+.map-scroll{overflow-x:auto}
+#mapSvg{display:block;width:100%;min-width:820px;height:auto}
+.node{cursor:pointer;transition:.2s}
+.node:hover .ring{transform:scale(1.18)}
+.node .ring{transform-box:fill-box;transform-origin:center;transition:transform .2s}
+.node.active .ring{stroke:var(--red);stroke-width:3.5}
+.map-note{position:absolute;bottom:12px;left:16px;font-size:11px;color:var(--ink3);letter-spacing:1px;pointer-events:none}
+
+/* 时间轴 */
+.timeline-wrap{margin:20px 0 8px}
+.tl-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.tl-head h2{font-size:20px;letter-spacing:1px}
+.tl-actions{display:flex;gap:8px}
+.btn{
+  border:1px solid var(--line);background:var(--paper2);color:var(--ink);
+  padding:8px 16px;border-radius:10px;font-size:13px;font-weight:800;transition:.2s;display:inline-flex;align-items:center;gap:6px
+}
+.btn:hover{background:var(--gold2);transform:translateY(-1px)}
+.btn.primary{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.btn.primary:hover{background:var(--red)}
+.btn.gold{background:linear-gradient(135deg,var(--gold),#d9a441);color:#fff;border-color:var(--gold)}
+.btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
+.tl-scroll{overflow-x:auto;padding:6px 2px 16px}
+.tl{display:flex;gap:0;min-width:max-content;position:relative}
+.tl::before{content:"";position:absolute;left:30px;right:30px;top:26px;height:3px;background:var(--line);border-radius:3px}
+.tl-item{position:relative;width:150px;flex:0 0 150px;text-align:center;padding-top:4px;cursor:pointer}
+.tl-item .dot{
+  width:46px;height:46px;margin:0 auto 8px;border-radius:50%;background:var(--paper2);
+  border:3px solid var(--line);display:grid;place-items:center;font-weight:900;font-size:15px;
+  position:relative;z-index:2;color:var(--ink2);transition:.25s
+}
+.tl-item:hover .dot{transform:translateY(-3px);border-color:var(--gold)}
+.tl-item.active .dot{background:var(--red);border-color:var(--red);color:#fff;box-shadow:0 0 0 6px rgba(179,73,52,.18)}
+.tl-item.done .dot{background:var(--gold);border-color:var(--gold);color:#fff}
+.tl-item .yr{font-size:11px;color:var(--gold);font-weight:800;letter-spacing:.5px}
+.tl-item .nm{font-size:13px;font-weight:800;margin-top:2px;color:var(--ink)}
+.tl-item .pl{font-size:11px;color:var(--ink3)}
+
+/* 事件卡 */
+.event-card{
+  margin-top:8px;background:linear-gradient(180deg,#fffaf0,var(--paper2));
+  border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);
+  padding:24px 26px;display:grid;grid-template-columns:1.35fr 1fr;gap:24px;position:relative;overflow:hidden
+}
+.event-card::before{content:"";position:absolute;top:0;left:0;width:6px;height:100%;background:linear-gradient(var(--gold),var(--red))}
+.ec-tag{display:inline-flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.ec-tag span{font-size:12px;font-weight:800;padding:4px 11px;border-radius:999px;background:var(--paper3);color:var(--ink2)}
+.ec-tag .place{background:rgba(43,122,116,.14);color:var(--teal)}
+.ec-tag .age{background:rgba(197,143,46,.18);color:#8a5d13}
+.event-card h3{font-size:26px;letter-spacing:1px;margin-bottom:12px}
+.event-card p{font-size:15px;color:var(--ink2);margin-bottom:10px}
+.verse{
+  border-left:3px solid var(--gold);padding:8px 14px;background:rgba(197,143,46,.09);
+  border-radius:0 8px 8px 0;font-size:13px;color:var(--ink2);margin-top:12px
+}
+.verse b{color:var(--red)}
+.ec-side{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:16px}
+.ec-side h4{font-size:13px;letter-spacing:1px;color:var(--gold);margin-bottom:10px}
+.cast{display:flex;flex-wrap:wrap;gap:8px}
+.cast .chip{display:flex;align-items:center;gap:6px;background:var(--paper2);border:1px solid var(--line);
+  border-radius:999px;padding:4px 10px 4px 4px;font-size:12px;font-weight:700}
+.cast .chip .av{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;color:#fff;font-size:12px}
+.ec-nav{display:flex;justify-content:space-between;gap:10px;margin-top:16px}
+.ec-meta{font-size:12px;color:var(--ink3);margin-top:12px;border-top:1px dashed var(--line);padding-top:10px}
+
+/* 游戏 */
+.game-top{text-align:center;padding:28px 0 14px}
+.game-top h2{font-size:28px;letter-spacing:1px}
+.game-top p{color:var(--ink2);font-size:14px;margin-top:6px}
+.game-frame{
+  background:var(--paper2);border:1px solid var(--line);border-radius:var(--radius);
+  box-shadow:var(--shadow);padding:20px;display:grid;grid-template-columns:220px 1fr;gap:20px
+}
+.hero-panel{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:16px;text-align:center;align-self:start}
+.hero-avatar{
+  width:96px;height:96px;margin:0 auto 10px;border-radius:50%;
+  background:radial-gradient(circle at 35% 30%,#f2d79c,var(--gold));
+  border:4px solid #fff;box-shadow:0 6px 18px rgba(197,143,46,.35);
+  display:grid;place-items:center;font-size:44px
+}
+.hero-panel h3{font-size:19px;letter-spacing:1px}
+.hero-panel .role{font-size:12px;color:var(--gold);font-weight:800;margin-bottom:12px}
+.stat{margin:9px 0;text-align:left}
+.stat .lab{display:flex;justify-content:space-between;font-size:12px;color:var(--ink2);font-weight:700;margin-bottom:3px}
+.stat .bar{height:7px;background:var(--paper3);border-radius:9px;overflow:hidden}
+.stat .bar i{display:block;height:100%;border-radius:9px;transition:width .5s}
+.lv-badge{margin-top:14px;padding:8px;border-radius:10px;background:var(--ink);color:var(--paper);font-size:12px;font-weight:800}
+
+.stage{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:20px 22px;min-height:430px;position:relative}
+.stage-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;border-bottom:1px dashed var(--line);padding-bottom:12px;margin-bottom:14px}
+.stage-head .lv{font-size:12px;color:var(--gold);font-weight:900;letter-spacing:2px}
+.stage-head h3{font-size:21px;margin-top:2px}
+.stage-head .loc{font-size:12px;color:var(--teal);font-weight:800;background:rgba(43,122,116,.12);padding:4px 11px;border-radius:999px}
+.scene-text{font-size:15px;color:var(--ink2);margin-bottom:14px}
+.dialogs{display:flex;flex-direction:column;gap:10px;margin-bottom:16px}
+.dlg{display:flex;gap:10px;align-items:flex-start;animation:fade .35s}
+.dlg .av{width:38px;height:38px;flex:0 0 38px;border-radius:50%;display:grid;place-items:center;color:#fff;font-size:18px;border:2px solid #fff;box-shadow:0 2px 8px rgba(0,0,0,.12)}
+.dlg .bubble{background:var(--paper2);border:1px solid var(--line);border-radius:4px 12px 12px 12px;padding:8px 13px;font-size:14px;flex:1}
+.dlg .bubble b{color:var(--red);font-size:12px;display:block;margin-bottom:2px}
+.dlg .bubble .tag{font-size:10px;color:var(--ink3);font-weight:600;margin-left:6px}
+.dlg.joseph .bubble{background:linear-gradient(135deg,#fbf0d5,#f3dfb0);border-color:var(--gold)}
+.dlg.joseph .av{background:linear-gradient(135deg,var(--gold),#d9a441)}
+.question{font-size:15px;font-weight:800;margin:4px 0 12px;color:var(--ink)}
+.opts{display:flex;flex-direction:column;gap:9px}
+.opt{
+  text-align:left;border:1px solid var(--line);background:var(--paper2);color:var(--ink);
+  padding:12px 15px;border-radius:11px;font-size:14px;transition:.2s;display:flex;gap:10px;align-items:flex-start
+}
+.opt:hover:not(:disabled){border-color:var(--gold);background:#fbf0d5;transform:translateX(3px)}
+.opt .key{width:24px;height:24px;flex:0 0 24px;border-radius:7px;background:var(--paper3);display:grid;place-items:center;font-weight:900;font-size:12px;color:var(--ink2)}
+.opt.correct{border-color:var(--green);background:rgba(92,122,66,.16)}
+.opt.wrong{border-color:var(--red);background:rgba(179,73,52,.14)}
+.opt:disabled{cursor:default}
+.feedback{margin-top:14px;padding:13px 16px;border-radius:11px;font-size:14px;animation:fade .3s}
+.feedback.ok{background:rgba(92,122,66,.14);border-left:4px solid var(--green)}
+.feedback.no{background:rgba(179,73,52,.13);border-left:4px solid var(--red)}
+.feedback b{display:block;margin-bottom:3px}
+.feedback .fx{font-size:12px;color:var(--ink3);margin-top:6px}
+.stage-foot{display:flex;justify-content:flex-end;gap:10px;margin-top:16px}
+.mini-map{height:96px;border:1px dashed var(--line);border-radius:10px;margin-top:12px;background:var(--paper2);overflow:hidden}
+
+/* 特殊玩法：解梦配对 / 粮仓 */
+.match-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:8px 0}
+.match-col{display:flex;flex-direction:column;gap:8px}
+.match-col h5{font-size:12px;color:var(--gold);letter-spacing:1px;text-align:center}
+.match-item{border:1px solid var(--line);background:var(--paper2);border-radius:10px;padding:10px 12px;font-size:13px;cursor:pointer;transition:.2s;text-align:center}
+.match-item:hover{border-color:var(--gold)}
+.match-item.sel{border-color:var(--red);background:#fbe6dc;box-shadow:0 0 0 3px rgba(179,73,52,.15)}
+.match-item.matched{border-color:var(--green);background:rgba(92,122,66,.18);cursor:default}
+.grain-box{background:var(--paper2);border:1px solid var(--line);border-radius:12px;padding:14px;margin:10px 0}
+.grain-row{display:flex;align-items:center;gap:10px;margin:8px 0;font-size:13px}
+.grain-row .yr{width:100px;font-weight:800}
+.grain-row .bar{flex:1;height:20px;background:var(--paper3);border-radius:6px;overflow:hidden}
+.grain-row .bar i{display:block;height:100%;background:linear-gradient(90deg,var(--gold),var(--gold2));transition:width .4s}
+.grain-row button{padding:4px 10px;border:1px solid var(--line);border-radius:7px;background:var(--paper);font-weight:800}
+.grain-status{font-size:13px;font-weight:800;margin-top:10px}
+
+/* 关卡选择 */
+.levels{display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:12px;margin-top:14px}
+.lv-card{
+  background:var(--paper2);border:1px solid var(--line);border-radius:12px;padding:13px;
+  cursor:pointer;transition:.2s;position:relative
+}
+.lv-card:hover:not(.locked){transform:translateY(-3px);box-shadow:var(--shadow);border-color:var(--gold)}
+.lv-card.locked{opacity:.5;cursor:not-allowed}
+.lv-card.cleared{border-color:var(--green)}
+.lv-card .n{font-size:11px;color:var(--gold);font-weight:900;letter-spacing:1px}
+.lv-card .t{font-size:14px;font-weight:800;margin:3px 0}
+.lv-card .p{font-size:11px;color:var(--ink3)}
+.lv-card .badge{position:absolute;top:10px;right:10px;font-size:13px}
+
+/* 角色谱 */
+.cast-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px;margin-top:16px}
+.cast-card{background:var(--paper2);border:1px solid var(--line);border-radius:14px;padding:16px;display:flex;gap:12px;box-shadow:0 4px 14px rgba(74,50,22,.06)}
+.cast-card .av{width:46px;height:46px;flex:0 0 46px;border-radius:50%;display:grid;place-items:center;color:#fff;font-size:22px;border:3px solid #fff;box-shadow:0 3px 10px rgba(0,0,0,.12)}
+.cast-card h4{font-size:16px}
+.cast-card .rel{font-size:11px;color:var(--gold);font-weight:800}
+.cast-card p{font-size:12.5px;color:var(--ink2);margin-top:5px}
+.cast-card .support{display:inline-block;margin-top:8px;font-size:10px;color:var(--teal);background:rgba(43,122,116,.12);padding:2px 8px;border-radius:999px;font-weight:800}
+
+footer{margin-top:40px;border-top:1px solid var(--line);padding:22px 20px 36px;text-align:center;color:var(--ink3);font-size:12px;line-height:2}
+footer a{color:var(--gold);text-decoration:none;font-weight:700}
+
+/* 弹层 */
+.modal{position:fixed;inset:0;background:rgba(40,27,14,.55);display:none;place-items:center;z-index:100;padding:20px;backdrop-filter:blur(3px)}
+.modal.show{display:grid;animation:fade .25s}
+.modal-box{background:var(--paper);border:1px solid var(--line);border-radius:18px;max-width:560px;width:100%;padding:28px;box-shadow:0 24px 60px rgba(0,0,0,.3);text-align:center}
+.modal-box h3{font-size:26px;margin-bottom:10px}
+.modal-box p{color:var(--ink2);font-size:15px;margin-bottom:14px}
+.modal-box .big{font-size:44px;margin:6px 0 12px}
+.modal-box .sum{text-align:left;background:var(--paper2);border:1px solid var(--line);border-radius:12px;padding:14px;margin:14px 0;font-size:13px;line-height:1.9}
+
+@media(max-width:820px){
+  .event-card{grid-template-columns:1fr}
+  .game-frame{grid-template-columns:1fr}
+  .hero-panel{display:grid;grid-template-columns:88px 1fr;gap:12px;text-align:left;align-items:center}
+  .hero-avatar{width:72px;height:72px;font-size:32px;margin:0}
+  .stat,.lv-badge{grid-column:1/-1}
+  .topbar{padding:10px 12px}
+  .brand{font-size:15px}
+  .vol{display:none}
+}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="brand"><span class="sigil">✦</span> 约瑟 · 生平长卷</div>
+  <div class="nav" id="nav">
+    <button data-sec="scroll" class="active">🗺 生平长卷</button>
+    <button data-sec="game">🎮 闯关游戏</button>
+    <button data-sec="cast">👥 人物谱</button>
+  </div>
+  <div class="music-ctrl">
+    <button class="music-btn" id="musicBtn" title="开启/关闭背景音乐"><span class="dot"></span><span id="musicTxt">音乐：关</span></button>
+    <input class="vol" id="vol" type="range" min="0" max="100" value="55" title="音量">
+  </div>
+</div>
+
+<!-- ================= 生平长卷 ================= -->
+<section class="section show" id="scroll">
+  <div class="wrap">
+    <div class="hero">
+      <div class="kicker">创世记 37–50 章 · 一条从迦南到埃及的路</div>
+      <h1>约瑟的一生</h1>
+      <p class="sub">从受宠的牧羊少年，到被兄弟出卖的奴隶，再到治理全埃及的宰相。<br>点开地图上的站点，跟着他走完这段横跨迦南与埃及的传奇。</p>
+      <div class="verses">
+        <span class="pill">📖 彩衣与梦</span>
+        <span class="pill">🐫 商队下埃及</span>
+        <span class="pill">🌾 七个丰年与七个荒年</span>
+        <span class="pill">💞 兄弟相认</span>
+      </div>
+      <p class="byline">「你们的意思是要害我，但神的意思原是好的。」　·　制作：<b>Anna2017</b> · <b>Anna20170124@163.com</b></p>
+    </div>
+
+    <div class="map-shell">
+      <div class="map-head">
+        <div class="title">🗺 迦南 → 埃及 · 地理变迁图</div>
+        <div class="legend">
+          <span><i style="background:var(--gold)"></i>已完成</span>
+          <span><i style="background:var(--red)"></i>当前站点</span>
+          <span><i style="background:var(--ink3)"></i>未到达</span>
+          <span><i style="background:var(--teal)"></i>尼罗河 / 水域</span>
+        </div>
+      </div>
+      <div class="map-scroll" id="mapScroll">
+        <svg id="mapSvg" viewBox="0 0 1160 500" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#bcd9df"/><stop offset="1" stop-color="#8fbcc7"/></linearGradient>
+            <linearGradient id="land" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f3e7cb"/><stop offset="1" stop-color="#e8d5ad"/></linearGradient>
+            <pattern id="grain" width="26" height="26" patternUnits="userSpaceOnUse">
+              <path d="M0 26 L26 0 M-6 6 L6 -6 M20 32 L32 20" stroke="#cbb68e" stroke-width=".5" opacity=".35"/>
+            </pattern>
+            <filter id="sh"><feDropShadow dx="0" dy="3" stdDeviation="3" flood-color="#5a3d1e" flood-opacity=".25"/></filter>
+          </defs>
+          <!-- 底图 -->
+          <rect width="1160" height="500" fill="url(#land)"/>
+          <rect width="1160" height="500" fill="url(#grain)"/>
+          <!-- 地中海 -->
+          <path d="M0 0 L440 0 Q400 70 340 95 Q250 130 180 118 Q90 108 0 140 Z" fill="url(#sea)"/>
+          <text x="120" y="62" fill="#3c7a8c" font-size="22" font-style="italic" opacity=".85" letter-spacing="4">地中海</text>
+          <!-- 红海 -->
+          <path d="M850 500 Q880 430 910 380 Q940 330 955 275 L975 275 Q968 345 945 405 Q920 465 915 500 Z" fill="url(#sea)"/>
+          <text x="965" y="445" fill="#3c7a8c" font-size="15" font-style="italic" opacity=".85" transform="rotate(-62 965 445)">红海</text>
+          <!-- 尼罗河三角洲与河流 -->
+          <path d="M760 285 Q808 255 845 232 M760 285 Q800 295 860 290 M760 285 L742 355 L720 430 L700 500"
+                stroke="url(#sea)" stroke-width="14" fill="none" stroke-linecap="round" opacity=".9"/>
+          <path d="M760 285 L742 355 L720 430 L700 500" stroke="#4e93a6" stroke-width="2" fill="none" opacity=".6"/>
+          <text x="772" y="420" fill="#3c7a8c" font-size="15" font-style="italic" opacity=".85" transform="rotate(-78 772 420)">尼罗河</text>
+          <!-- 约旦河与死海 -->
+          <path d="M430 130 Q448 185 458 240 L470 285" stroke="#5aa0b0" stroke-width="5" fill="none" opacity=".75"/>
+          <ellipse cx="472" cy="298" rx="14" ry="30" fill="#7fb3bf" opacity=".8"/>
+          <!-- 地区名 -->
+          <text x="330" y="205" fill="#a68a5e" font-size="34" font-weight="900" letter-spacing="10" opacity=".55">迦 南</text>
+          <text x="820" y="175" fill="#a68a5e" font-size="34" font-weight="900" letter-spacing="10" opacity=".55">埃 及</text>
+          <text x="505" y="392" fill="#b39a70" font-size="18" letter-spacing="5" opacity=".6">旷野 · 商路</text>
+          <!-- 山脉装饰 -->
+          <g fill="#cbb187" opacity=".6">
+            <path d="M300 245 l22 -34 l22 34 z M336 250 l26 -40 l26 40 z M380 248 l20 -30 l20 30 z"/>
+            <path d="M240 268 l18 -26 l18 26 z M275 272 l22 -32 l22 32 z"/>
+          </g>
+          <!-- 路线 -->
+          <path id="routePath" d="M268 252 L360 235 L430 250 L540 320 L650 332 L790 300 L830 262 L760 285 L700 500"
+                fill="none" stroke="#b08a52" stroke-width="3" stroke-dasharray="9 8" opacity=".7"/>
+          <!-- 站点由脚本生成 -->
+          <g id="mapNodes"></g>
+          <!-- 约瑟小人 -->
+          <g id="josephMarker" filter="url(#sh)" style="transform:translate(268px,226px);transition:transform .9s cubic-bezier(.4,0,.2,1)">
+            <circle cx="0" cy="0" r="17" fill="#fff" stroke="#c58f2e" stroke-width="3"/>
+            <text x="0" y="7" text-anchor="middle" font-size="20">🧥</text>
+            <path d="M0 18 L-7 30 L7 30 Z" fill="#c58f2e"/>
+          </g>
+          <!-- 罗盘 -->
+          <g transform="translate(1090,60)" opacity=".7">
+            <circle r="28" fill="none" stroke="#b08a52" stroke-width="1.5"/>
+            <path d="M0 -22 L6 0 L0 22 L-6 0 Z" fill="#b08a52"/><path d="M-22 0 L0 6 L22 0 L0 -6 Z" fill="#d8bf90"/>
+            <text x="0" y="-32" text-anchor="middle" font-size="11" fill="#8a6a38" font-weight="800">N</text>
+          </g>
+        </svg>
+      </div>
+      <div class="map-note">点击站点或下方时间轴 · 约瑟会沿商路移动</div>
+    </div>
+
+    <div class="timeline-wrap">
+      <div class="tl-head">
+        <h2>⏳ 事件时间轴 <span style="font-size:13px;color:var(--ink3);font-weight:500">（共 12 站）</span></h2>
+        <div class="tl-actions">
+          <button class="btn gold" id="autoPlay">▶ 自动巡礼</button>
+          <button class="btn primary" id="toGame">🎮 开始闯关 →</button>
+        </div>
+      </div>
+      <div class="tl-scroll"><div class="tl" id="timeline"></div></div>
+      <div class="event-card" id="eventCard"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 闯关游戏 ================= -->
+<section class="section" id="game">
+  <div class="wrap">
+    <div class="game-top">
+      <h2>🎮 约瑟闯关记</h2>
+      <p>这一回，<b>你就是约瑟</b>；雅各、哥哥们、波提乏、法老……全都是陪你走这一路的配角。用智慧与信心，走完 10 道关卡。</p>
+    </div>
+    <div class="game-frame">
+      <div class="hero-panel">
+        <div class="hero-avatar">🧥</div>
+        <h3>约瑟</h3>
+        <div class="role">主角 · 雅各之子</div>
+        <div class="stat"><div class="lab"><span>✦ 信心</span><span id="vFaith">50</span></div><div class="bar"><i id="bFaith" style="background:var(--gold);width:50%"></i></div></div>
+        <div class="stat"><div class="lab"><span>📜 智慧</span><span id="vWisdom">50</span></div><div class="bar"><i id="bWisdom" style="background:var(--teal);width:50%"></i></div></div>
+        <div class="stat"><div class="lab"><span>🕊 忠心</span><span id="vLoyal">50</span></div><div class="bar"><i id="bLoyal" style="background:var(--red);width:50%"></i></div></div>
+        <div class="stat"><div class="lab"><span>💞 仁爱</span><span id="vLove">50</span></div><div class="bar"><i id="bLove" style="background:#8e6bb0;width:50%"></i></div></div>
+        <div class="lv-badge" id="lvBadge">第 1 / 10 关</div>
+      </div>
+      <div class="stage" id="stage"></div>
+    </div>
+    <div style="margin-top:20px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px">
+      <h3 style="font-size:18px">📍 关卡地图</h3>
+      <button class="btn" id="resetGame">↺ 重置存档</button>
+    </div>
+    <div class="levels" id="levels"></div>
+  </div>
+</section>
+
+<!-- ================= 人物谱 ================= -->
+<section class="section" id="cast">
+  <div class="wrap">
+    <div class="game-top">
+      <h2>👥 人物谱 · 约瑟身边的配角</h2>
+      <p>在约瑟的故事里，这些人都曾登场；但主角，始终只有他一个。</p>
+    </div>
+    <div class="cast-grid" id="castGrid"></div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <b>约瑟 · 生平长卷与闯关</b>　|　内容依据《圣经·创世记》37–50 章<br>
+    制作：<a href="mailto:Anna20170124@163.com">Anna2017（Anna20170124@163.com）</a>　·　音乐由浏览器实时合成，无需联网
+  </div>
+</footer>
+
+<div class="modal" id="modal"><div class="modal-box" id="modalBox"></div></div>
+
+<script>
+/* ============================================================
+   数据：12 个生平站点（事件发展 × 地理变迁）
+   ============================================================ */
+const CHARACTERS = {
+  joseph:{name:"约瑟",emoji:"🧥",color:"#c58f2e"},
+  jacob:{name:"雅各（父亲）",emoji:"👴",color:"#6b563c"},
+  rachel:{name:"拉结（生母）",emoji:"🌸",color:"#c96e8a"},
+  brothers:{name:"哥哥们",emoji:"👨‍👦‍👦",color:"#8a6a38"},
+  reuben:{name:"流便（长兄）",emoji:"🪢",color:"#a67c47"},
+  judah:{name:"犹大",emoji:"🦁",color:"#b34934"},
+  benjamin:{name:"便雅悯",emoji:"🧒",color:"#5c8a6b"},
+  potiphar:{name:"波提乏",emoji:"🏛",color:"#2c6b8e"},
+  mistress:{name:"波提乏之妻",emoji:"👗",color:"#b0607e"},
+  butler:{name:"酒政",emoji:"🍷",color:"#8e6bb0"},
+  pharaoh:{name:"法老",emoji:"👑",color:"#c58f2e"},
+  asenath:{name:"亚西纳（妻）",emoji:"💍",color:"#c96e8a"},
+  ishmaelites:{name:"以实玛利商队",emoji:"🐫",color:"#9c7a4a"}
+};
+
+const EVENTS = [
+  {
+    n:1, yr:"约前 1881 年", age:"17 岁", place:"希伯仑 · 迦南", x:268, y:252, theme:"canaan",
+    title:"彩衣与两个梦",
+    text:"约瑟是雅各与拉结所生的儿子，雅各年老得子，格外疼爱，为他做了一件彩衣。约瑟十七岁与哥哥们一同牧羊，却把哥哥们的恶行报告给父亲；又接连梦见禾捆向自己下拜、日月星辰向自己下拜。哥哥们因此越发嫉妒他。",
+    verse:"「你们来，我告诉你们我做的梦……你们果然要向我跪拜吗？」", ref:"创世记 37:3–11",
+    cast:["joseph","jacob","rachel","brothers"],
+    note:"地理：迦南南部，雅各一家定居的希伯仑。"
+  },
+  {
+    n:2, yr:"约前 1880 年", age:"17 岁", place:"示剑 → 多坍 · 迦南", x:360, y:235, theme:"canaan",
+    title:"奉父命探望兄长",
+    text:"雅各打发约瑟从希伯仑去示剑看望牧羊的哥哥们。约瑟到了示剑却不见人，按路人指点追到多坍。哥哥们远远看见他穿着彩衣走来，就彼此商量：「看哪，那个做梦的来了，不如把他杀了，丢在坑里。」",
+    verse:"「来吧，我们把他杀了，丢在一个坑里，就说有猛兽把他吃了。」", ref:"创世记 37:12–22",
+    cast:["joseph","jacob","brothers","reuben"],
+    note:"地理：从希伯仑北上示剑，再往东北到多坍牧草地。"
+  },
+  {
+    n:3, yr:"约前 1880 年", age:"17 岁", place:"多坍 · 迦南", x:430, y:250, theme:"sad",
+    title:"坑中与被卖为奴",
+    text:"流便劝阻未果，约瑟被剥去彩衣、丢进空坑。犹大提议不如卖给过路的以实玛利（米甸）商队，免得沾血。约瑟被以二十舍客勒银子卖掉。哥哥们把染血的彩衣带给雅各，雅各撕裂衣服，以为爱子被猛兽撕碎，哀哭多日。",
+    verse:"「我儿约瑟果然被撕碎了！」雅各便撕裂衣服，腰间束麻布，为儿子哀哭了许多日子。", ref:"创世记 37:23–35",
+    cast:["joseph","brothers","reuben","judah","jacob","ishmaelites"],
+    note:"地理：多坍是迦南通往埃及商道上的要冲，商队正要南下。"
+  },
+  {
+    n:4, yr:"约前 1879 年", age:"17–28 岁", place:"歌珊 · 埃及", x:790, y:300, theme:"egypt",
+    title:"波提乏家的管家",
+    text:"商队把约瑟带到埃及，卖给法老的护卫长波提乏为奴。耶和华与约瑟同在，凡他手所办的尽都顺利。波提乏见他办事忠心，便立他作管家，把家里和田产一切托付给他，连饭也不必亲手过问。",
+    verse:"「耶和华与约瑟同在，他就百事顺利。」", ref:"创世记 39:1–6",
+    cast:["joseph","potiphar","ishmaelites"],
+    note:"地理：沿旷野商路入埃及，抵达尼罗河三角洲东部的歌珊一带。"
+  },
+  {
+    n:5, yr:"约前 1876 年", age:"约 20 岁", place:"波提乏宅 · 埃及", x:830, y:262, theme:"sad",
+    title:"拒绝诱惑，蒙冤下狱",
+    text:"波提乏的妻子见约瑟俊美，屡次引诱他，约瑟却拒绝说：「我怎么能犯这大恶，得罪神呢？」一日她拉住约瑟的衣服，约瑟丢下衣服逃走。她便反诬约瑟，波提乏一怒把他送进法老的监牢。",
+    verse:"「我怎么能犯这大恶，得罪神呢？」", ref:"创世记 39:7–20",
+    cast:["joseph","mistress","potiphar"],
+    note:"地理：仍在波提乏府邸与王室监牢之间，身份由管家跌为囚徒。"
+  },
+  {
+    n:6, yr:"约前 1875 年", age:"约 21 岁", place:"法老监牢 · 埃及", x:760, y:285, theme:"prison",
+    title:"牢中解梦，酒政被忘",
+    text:"同监的酒政与膳长各做一梦，愁容满面。约瑟说：「解梦不是出于神吗？」他替二人解梦：酒政三日内官复原职，膳长三日内被斩。果然都应验了，可酒政得势后，竟把约瑟忘得干干净净。",
+    verse:"「解梦不是出于神吗？请你们把梦告诉我。」", ref:"创世记 40:1–23",
+    cast:["joseph","butler"],
+    note:"地理：埃及王室监狱，约瑟在此又等了两年。"
+  },
+  {
+    n:7, yr:"约前 1872 年", age:"30 岁", place:"法老宫 · 孟菲斯", x:742, y:355, theme:"royal",
+    title:"解法老之梦，立为宰相",
+    text:"法老梦见七头肥牛被七头瘦牛吞吃、七个饱满麦穗被七个枯槁麦穗吞尽，无人能解。酒政终想起约瑟。约瑟被从牢中提出，解明是「七个丰年、七个大荒年」，并劝法老预储粮食。法老大喜，立他治理全埃及，赐名撒发那忒巴内亚，又赐亚西纳为妻。",
+    verse:"「看哪，我今日立你治理埃及全地。」", ref:"创世记 41:1–45",
+    cast:["joseph","pharaoh","butler","asenath"],
+    note:"地理：从监牢登上王宫，约瑟成为埃及的「一人之下、万人之上」。"
+  },
+  {
+    n:8, yr:"约前 1871–1864 年", age:"31–38 岁", place:"埃及全地 · 粮仓", x:720, y:430, theme:"royal",
+    title:"七个丰年与七个荒年",
+    text:"约瑟三十岁起巡行埃及全地，趁七个丰年广建粮仓、积蓄五谷。随后七个荒年临到，连迦南也受饥荒。约瑟开仓粜粮，救济埃及与四周列国。雅各便打发儿子们下埃及籴粮，唯独留下便雅悯。",
+    verse:"「埃及全地有粮，你们可以下去，从那里为我们籴些粮来。」", ref:"创世记 41:46–57；42:1–5",
+    cast:["joseph","pharaoh","jacob","brothers"],
+    note:"地理：粮仓遍布尼罗河流域；兄长们循商路自迦南南下。"
+  },
+  {
+    n:9, yr:"约前 1863 年", age:"约 39 岁", place:"孟菲斯 · 埃及", x:700, y:470, theme:"royal",
+    title:"试探兄弟，索求便雅悯",
+    text:"哥哥们来籴粮，俯伏在约瑟面前，约瑟认出他们，却装作不认。他记起年少时的梦，几番试探，扣下西缅作质，要他们回去把便雅悯带来。雅各不肯放小儿子，直到粮尽，犹大挺身担保，才带便雅悯同去。",
+    verse:"「你们若不带你们的兄弟来，就不得再见我的面。」", ref:"创世记 42–43",
+    cast:["joseph","brothers","judah","benjamin","jacob"],
+    note:"地理：迦南↔埃及往返，兄弟的旅程把两代人的命运重新牵到一起。"
+  },
+  {
+    n:10, yr:"约前 1862 年", age:"约 40 岁", place:"孟菲斯王宫 · 埃及", x:830, y:262, theme:"joy",
+    title:"犹大代求，兄弟相认",
+    text:"便雅悯到了，约瑟设宴，却仍留试探。及至犹大愿以自己顶替便雅悯为奴，约瑟再也忍不住，屏退左右，放声大哭：「我是约瑟！你们卖我到埃及，不要自责，是神差我在你们以先来，为要保全生命。」",
+    verse:"「如今不要忧愁，也不要因你们卖我到此地而自责；是神差我在你们以先来。」", ref:"创世记 44:18–45:15",
+    cast:["joseph","judah","benjamin","brothers"],
+    note:"地理：相认发生在埃及王宫；随后法老派车马接雅各全家南下。"
+  },
+  {
+    n:11, yr:"约前 1861 年", age:"约 41 岁", place:"歌珊 · 埃及", x:790, y:300, theme:"joy",
+    title:"全家下埃及，定居歌珊",
+    text:"雅各带着全家七十口下到埃及，在歌珊地定居。约瑟套车上去迎父亲，伏在雅各颈上哭了许久。法老款待雅各，问他年岁，雅各感叹：「我寄居在世的年日是一百四十七岁。」以色列人在歌珊生养众多。",
+    verse:"「我寄居在世的年日是一百四十七岁，我平生的年日又少又苦。」", ref:"创世记 46–47",
+    cast:["joseph","jacob","pharaoh","benjamin"],
+    note:"地理：歌珊水草丰美，靠近尼罗河三角洲，与迦南故土隔旷野相望。"
+  },
+  {
+    n:12, yr:"约前 1844–1806 年", age:"110 岁终", place:"迦南 → 埃及", x:268, y:252, theme:"peace",
+    title:"葬父、宽恕与终局",
+    text:"雅各一百四十七岁在歌珊去世，约瑟依遗嘱把他葬回迦南麦比拉洞，送葬队伍声势浩大。哥哥们怕约瑟报复，约瑟却安慰他们：「你们的意思是要害我，但神的意思原是好的。」约瑟又见以法莲的孙辈，一百一十岁寿终，葬在埃及，骸骨后来被带出埃及。",
+    verse:"「你们的意思是要害我，但神的意思原是好的，要保全许多人的性命。」", ref:"创世记 48–50；出埃及记 13:19",
+    cast:["joseph","jacob","brothers","judah"],
+    note:"地理：最后一次北上迦南送葬，终又归返埃及——一生走成一个来回。"
+  }
+];
+
+/* 地图站点：12 个事件按真实地理分布，稍作错位避免遮挡 */
+const MAP_STOPS = [
+  {n:1,x:268,y:252,label:"希伯仑"},
+  {n:2,x:360,y:235,label:"示剑·多坍"},
+  {n:3,x:430,y:250,label:"坑"},
+  {n:4,x:740,y:290,label:"入歌珊"},
+  {n:5,x:860,y:235,label:"波提乏宅"},
+  {n:6,x:810,y:270,label:"监牢"},
+  {n:7,x:742,y:355,label:"法老宫"},
+  {n:8,x:720,y:430,label:"粮仓"},
+  {n:9,x:700,y:470,label:"孟菲斯"},
+  {n:10,x:880,y:330,label:"兄弟相认"},
+  {n:11,x:790,y:340,label:"歌珊团圆"},
+  {n:12,x:230,y:290,label:"归葬·终"}
+];
+
+/* ============================================================
+   音乐引擎：Web Audio 实时合成（Hijaz 风格 + 竖琴 + 手鼓）
+   ============================================================ */
+const Music = (()=>{
+  let ctx=null, master=null, on=false, timer=null, step=0, theme="canaan", vol=.55;
+  const SCALES = {
+    canaan:[220,233.08,277.18,293.66,329.63,349.23,415.30,440],      // A Hijaz
+    sad:[196,207.65,246.94,261.63,293.66,311.13,369.99,392],          // G Hijaz 低沉
+    egypt:[246.94,261.63,311.13,329.63,369.99,392,466.16,493.88],     // B Hijaz
+    prison:[174.61,185,220,233.08,261.63,277.18,329.63,349.23],       // F Hijaz
+    royal:[293.66,311.13,369.99,392,440,466.16,554.37,587.33],        // D Hijaz 明亮
+    joy:[329.63,349.23,415.30,440,493.88,523.25,622.25,659.25],       // E Hijaz
+    peace:[261.63,293.66,329.63,349.23,392,440,493.88,523.25]         // C 大调 安宁
+  };
+  const MELODY = {
+    canaan:[0,2,3,4,3,2,1,0,4,5,4,3,2,1,0,-1],
+    sad:[0,-1,1,0,-1,2,1,0,-1,0,-1,-1,1,0,-1,-1],
+    egypt:[0,2,4,3,2,1,2,0,4,6,5,4,3,2,1,0],
+    prison:[0,-1,2,-1,1,0,-1,-1,3,2,1,0,-1,-1,-1,-1],
+    royal:[0,2,4,5,4,2,3,4,5,7,6,5,4,3,2,0],
+    joy:[0,2,4,5,7,5,4,2,4,5,7,6,5,4,2,0],
+    peace:[0,2,4,5,4,2,1,0,2,4,5,7,5,4,2,0]
+  };
+  const BASS = {canaan:0,sad:0,egypt:0,prison:0,royal:0,joy:0,peace:0};
+
+  function init(){
+    if(ctx) return;
+    const AC=window.AudioContext||window.webkitAudioContext;
+    ctx=new AC();
+    master=ctx.createGain(); master.gain.value=vol*.5; master.connect(ctx.destination);
+  }
+  function pluck(freq, dur, type="triangle", gain=.18){
+    if(!ctx) return;
+    const t=ctx.currentTime, o=ctx.createOscillator(), g=ctx.createGain();
+    o.type=type; o.frequency.setValueAtTime(freq,t);
+    g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(gain,t+.015);
+    g.gain.exponentialRampToValueAtTime(.0008,t+dur);
+    o.connect(g); g.connect(master); o.start(t); o.stop(t+dur+.02);
+  }
+  function drum(freq=95, gain=.14){
+    if(!ctx) return;
+    const t=ctx.currentTime, o=ctx.createOscillator(), g=ctx.createGain();
+    o.type="sine"; o.frequency.setValueAtTime(freq,t); o.frequency.exponentialRampToValueAtTime(42,t+.14);
+    g.gain.setValueAtTime(gain,t); g.gain.exponentialRampToValueAtTime(.001,t+.16);
+    o.connect(g); g.connect(master); o.start(t); o.stop(t+.18);
+  }
+  function tick(){
+    const sc=SCALES[theme]||SCALES.canaan, mel=MELODY[theme]||MELODY.canaan;
+    const idx=mel[step%mel.length];
+    if(idx>=0) pluck(sc[idx], theme==="sad"||theme==="peace"?.9:.55, "triangle", .16);
+    // 竖琴低音琶音
+    if(step%4===0) pluck(sc[BASS[theme]]/2, 1.4, "sine", .12);
+    if(step%4===2) pluck(sc[4]/2, 1.0, "sine", .07);
+    // 手鼓
+    if(theme==="royal"||theme==="joy"||theme==="egypt"){
+      if(step%4===0) drum(105,.13);
+      if(step%4===3) drum(150,.06);
+    } else if(theme==="canaan" && step%4===0) drum(95,.07);
+    step++;
+  }
+  function start(){
+    init();
+    if(ctx.state==="suspended") ctx.resume();
+    if(on) return;
+    on=true; step=0;
+    tick(); timer=setInterval(tick, 340);
+    updateUI();
+  }
+  function stop(){
+    on=false; if(timer){clearInterval(timer);timer=null;} updateUI();
+  }
+  function updateUI(){
+    const b=document.getElementById("musicBtn"), t=document.getElementById("musicTxt");
+    b.classList.toggle("on",on); t.textContent=on?"音乐：开":"音乐：关";
+  }
+  function setTheme(th){ theme=th; }
+  function setVolume(v){ vol=v; if(master) master.gain.value=vol*.5; }
+  function sfx(kind){
+    init(); if(ctx.state==="suspended") ctx.resume();
+    if(!on) return;
+    if(kind==="ok"){pluck(523.25,.3,"triangle",.22);setTimeout(()=>pluck(659.25,.45,"triangle",.2),110);}
+    else if(kind==="no"){pluck(196,.35,"sawtooth",.12);}
+    else if(kind==="click"){pluck(440,.12,"sine",.1);}
+    else if(kind==="win"){[523.25,659.25,783.99,1046.5].forEach((f,i)=>setTimeout(()=>pluck(f,.6,"triangle",.2),i*130));}
+  }
+  return {start,stop,toggle:()=>on?stop():start(),setTheme,setVolume,sfx,isOn:()=>on};
+})();
+
+document.getElementById("musicBtn").addEventListener("click",()=>Music.toggle());
+document.getElementById("vol").addEventListener("input",e=>Music.setVolume(e.target.value/100));
+
+/* ============================================================
+   生平长卷：时间轴 + 地图联动
+   ============================================================ */
+let curEvent=0;
+let autoTimer=null;
+
+function buildTimeline(){
+  const tl=document.getElementById("timeline");
+  tl.innerHTML=EVENTS.map((e,i)=>`
+    <div class="tl-item ${i===curEvent?'active':''}" data-i="${i}">
+      <div class="dot">${e.n}</div>
+      <div class="yr">${e.yr.split(' ')[0]}</div>
+      <div class="nm">${e.title.slice(0,7)}</div>
+      <div class="pl">${e.place.split(' · ')[0]}</div>
+    </div>`).join("");
+  tl.querySelectorAll(".tl-item").forEach(el=>el.addEventListener("click",()=>selectEvent(+el.dataset.i,true)));
+}
+function buildMapNodes(){
+  const g=document.getElementById("mapNodes");
+  const seen={};
+  let html="";
+  MAP_STOPS.forEach((s,i)=>{
+    const count=(seen[s.label]=(seen[s.label]||0)+1);
+    const n=s.n, e=EVENTS[n-1];
+    const color= n<=curEvent ? "var(--gold)" : "var(--ink3)";
+    html+=`<g class="node" data-n="${n}" transform="translate(${s.x},${s.y})">
+      <circle class="ring" r="${n===curEvent?19:15}" fill="var(--paper)" stroke="${color}" stroke-width="2.5" filter="url(#sh)"/>
+      <text y="5" text-anchor="middle" font-size="13" font-weight="900" fill="${n<=curEvent?'#fff':'var(--ink2)'}">${n===curEvent?'<tspan fill="var(--red)">'+n+'</tspan>':n}</text>
+      <text y="${s.y>400?-26:32}" text-anchor="middle" font-size="11" font-weight="700" fill="var(--ink2)">${s.label}${count>1?' '+count:''}</text>
+    </g>`;
+  });
+  g.innerHTML=html;
+  g.querySelectorAll(".node").forEach(el=>el.addEventListener("click",()=>{
+    const n=+el.dataset.n; selectEvent(n-1,true);
+    Music.sfx("click");
+  }));
+}
+function renderEventCard(){
+  const e=EVENTS[curEvent];
+  const cast=e.cast.map(k=>{const c=CHARACTERS[k];return `<span class="chip"><span class="av" style="background:${c.color}">${c.emoji}</span>${c.name}</span>`}).join("");
+  document.getElementById("eventCard").innerHTML=`
+    <div>
+      <div class="ec-tag">
+        <span>第 ${e.n} / 12 站</span>
+        <span class="place">📍 ${e.place}</span>
+        <span class="age">${e.age}</span>
+      </div>
+      <h3>${e.title}</h3>
+      <p>${e.text}</p>
+      <div class="verse"><b>${e.ref}</b>　${e.verse}</div>
+    </div>
+    <div class="ec-side">
+      <h4>🎭 这一站登场的配角</h4>
+      <div class="cast">${cast}</div>
+      <div class="ec-meta">🕰 ${e.yr}<br>${e.note}</div>
+      <div class="ec-nav">
+        <button class="btn" id="prevEv" ${curEvent===0?'disabled':''}>← 上一站</button>
+        <button class="btn primary" id="nextEv" ${curEvent===EVENTS.length-1?'disabled':''}>下一站 →</button>
+      </div>
+    </div>`;
+  document.getElementById("prevEv").onclick=()=>selectEvent(curEvent-1,true);
+  document.getElementById("nextEv").onclick=()=>selectEvent(curEvent+1,true);
+}
+function selectEvent(i, user){
+  if(i<0||i>=EVENTS.length) return;
+  curEvent=i;
+  const e=EVENTS[i], s=MAP_STOPS[i];
+  Music.setTheme(e.theme);
+  const mark=document.getElementById("josephMarker");
+  mark.style.transform=`translate(${s.x}px,${s.y-26}px)`;
+  document.querySelectorAll(".tl-item").forEach((el,idx)=>{
+    el.classList.toggle("active",idx===i); el.classList.toggle("done",idx<i);
+  });
+  buildMapNodes();
+  // 高亮当前 active 节点
+  const act=document.querySelector(`.node[data-n="${i+1}"] .ring`);
+  if(act){act.setAttribute("stroke","var(--red)");act.setAttribute("stroke-width","3.5");}
+  renderEventCard();
+  if(user) Music.sfx("click");
+}
+function stopAuto(){
+  if(autoTimer){clearInterval(autoTimer);autoTimer=null;document.getElementById("autoPlay").textContent="▶ 自动巡礼";}
+}
+document.getElementById("autoPlay").addEventListener("click",()=>{
+  if(autoTimer){stopAuto();return;}
+  if(!Music.isOn()) Music.start();
+  if(curEvent>=EVENTS.length-1) selectEvent(0);
+  document.getElementById("autoPlay").textContent="⏸ 暂停巡礼";
+  autoTimer=setInterval(()=>{
+    if(curEvent>=EVENTS.length-1){stopAuto();return;}
+    selectEvent(curEvent+1);
+    document.querySelector(`.tl-item.active`)?.scrollIntoView({behavior:"smooth",inline:"center",block:"nearest"});
+  },4200);
+});
+document.getElementById("toGame").addEventListener("click",()=>{
+  stopAuto(); switchSec("game");
+});
+
+/* ============================================================
+   闯关游戏：10 关，主角=约瑟，其余均为配角
+   ============================================================ */
+const LEVELS = [
+  {
+    id:1, title:"彩衣与梦", place:"希伯仑 · 迦南", theme:"canaan",
+    scene:"你（约瑟）十七岁，父亲雅各为你做了彩衣，格外疼你。昨夜你又梦见禾捆、日月星辰都向你下拜。清晨，哥哥们在田里干活，父亲问起你的梦……",
+    dialogs:[
+      {c:"jacob",t:"约瑟，你昨夜又梦见什么了？说给父亲听听。"},
+      {c:"brothers",t:"（远远瞥见你那件彩衣，脸色沉了下来）"}
+    ],
+    q:"身为约瑟，面对父亲与嫉妒的哥哥们，你会怎么做？",
+    opts:[
+      {t:"如实把梦讲出来，但事后主动帮哥哥们一同放羊、修好关系",ok:true,fx:"信心 +10 · 智慧 +8｜诚实而不傲慢，是约瑟可贵的起点。",st:{faith:10,wisdom:8}},
+      {t:"当着哥哥们的面反复炫耀「你们都要跪拜我」",ok:false,fx:"信心 -5｜夸耀只会把嫉妒烧得更旺（创 37:5–11）。",st:{faith:-5}},
+      {t:"把梦藏起来，从此装作什么也没发生",ok:false,fx:"智慧 -3｜逃避并不能消解哥哥们心里的结。",st:{wisdom:-3}}
+    ],
+    verse:"「他父亲却说：这梦是什么意思呢？……日后我与你母亲、你兄弟果然要向你跪拜吗？」　— 创世记 37:10"
+  },
+  {
+    id:2, title:"多坍的坑", place:"示剑 → 多坍 · 迦南", theme:"sad",
+    scene:"父亲让你去示剑探望牧羊的哥哥们。你赶到多坍，哥哥们见你独自走来，剥了你的彩衣，把你推进空坑。长兄流便心里不忍，想伺机救你；犹大却建议把你卖给过路商队。",
+    dialogs:[
+      {c:"reuben",t:"我们不可下手害他……把他丢在空坑里就好，别流他的血。（心里想救你）"},
+      {c:"judah",t:"不如把他卖给以实玛利人，免得我们亲手害他，他到底是我们的兄弟。"},
+      {c:"joseph",t:"（在坑底抬头，不知哥哥们会怎样待我……）"}
+    ],
+    q:"坑底又冷又暗，此刻你最该持守的是什么？",
+    opts:[
+      {t:"不怨不咒，静静等候，相信神仍看顾自己",ok:true,fx:"信心 +12 · 忠心 +8｜后来你在埃及也说：「是神差我在你们以先来」。",st:{faith:12,loyal:8}},
+      {t:"发誓脱困后一定要向哥哥们报复",ok:false,fx:"仁爱 -10｜报复的心，会遮住后来宽恕的光。",st:{love:-10}},
+      {t:"放弃希望，认定自己再无出头之日",ok:false,fx:"信心 -8｜约瑟一生最动人之处，正是患难里仍不失盼望。",st:{faith:-8}}
+    ],
+    verse:"「耶和华与约瑟同在，他就百事顺利。」　— 创世记 39:2"
+  },
+  {
+    id:3, title:"商队下埃及", place:"多坍 → 歌珊 · 商路", theme:"egypt",
+    scene:"你被以二十舍客勒银子卖给以实玛利商队，一路被锁着南下，穿过旷野，越过迦南与埃及的边界。回望故土，彩衣已不在身上。",
+    dialogs:[
+      {c:"ishmaelites",t:"安静点，少年人！到埃及就有买主了，兴许还能活命。"},
+      {c:"joseph",t:"（从没想过，通往王宫的路，竟是从一口空坑和一条商路开始。）"}
+    ],
+    q:"踏上陌生的埃及土地，你决定带着什么上路？",
+    opts:[
+      {t:"记住梦与应许，学着用手上的本事赢得信任",ok:true,fx:"智慧 +10 · 信心 +8｜「凡他手所办的，耶和华使他顺利」。",st:{wisdom:10,faith:8}},
+      {t:"把过去全忘了，只求苟活，不再指望什么",ok:false,fx:"信心 -6｜约瑟从未放弃神的应许。",st:{faith:-6}},
+      {t:"一有机会就逃跑回迦南找父亲",ok:false,fx:"智慧 -4｜在异邦为奴，谨慎比鲁莽更能保全自己。",st:{wisdom:-4}}
+    ],
+    verse:"「米甸人带约瑟到埃及，就把他卖给波提乏……」　— 创世记 37:36；39:1"
+  },
+  {
+    id:4, title:"波提乏的管家", place:"波提乏宅 · 埃及", theme:"egypt",
+    scene:"你被卖进法老护卫长波提乏家。你勤勉可靠，波提乏渐渐把全家的账目、田产、仆役都交给你打理，连自己只管吃饭。可主母却频频向你投来目光。",
+    dialogs:[
+      {c:"potiphar",t:"约瑟，我信得过你。府里府外的事，都交你调度吧。"},
+      {c:"mistress",t:"来陪我说说话嘛……你这样俊美的少年，何必只守着规矩？"}
+    ],
+    q:"主母拉住你的衣襟，要你顺从她。你如何回应？",
+    opts:[
+      {t:"「我怎么能犯这大恶、得罪神呢？」挣脱衣襟立刻逃走",ok:true,fx:"忠心 +15 · 信心 +10｜约瑟宁可蒙冤，也不愿背弃托付与神。",st:{loyal:15,faith:10}},
+      {t:"先顺着她，免得得罪女主人、丢了管家的位置",ok:false,fx:"忠心 -12｜讨好一时，却背弃了波提乏的信任与良心。",st:{loyal:-12}},
+      {t:"当面严厉斥责她，让全府都知道她的不是",ok:false,fx:"智慧 -6｜约瑟选择的是「逃走」，不是激化冲突（创 39:12）。",st:{wisdom:-6}}
+    ],
+    verse:"「我怎么能犯这大恶，得罪神呢？」他不肯依从，连衣服都丢在她手里，逃到外面去了。　— 创世记 39:9–12"
+  },
+  {
+    id:5, title:"冤狱之中", place:"法老监牢 · 埃及", theme:"prison",
+    scene:"主母反咬一口，波提乏盛怒之下把你投入王室监牢。铁镣磨破手脚，但牢里的酒政与膳长各有一场怪梦，愁得睡不着。",
+    dialogs:[
+      {c:"butler",t:"我梦见葡萄树结了三串葡萄，我榨汁递给法老……可这梦是什么意思？"},
+      {c:"joseph",t:"解梦不是出于神吗？请把梦告诉我，我替你们看看。"}
+    ],
+    q:"在牢里，你怎样对待两个素不相识的囚友？",
+    opts:[
+      {t:"谦卑地替他们解梦，把荣耀归给神，并托酒政记念自己",ok:true,fx:"仁爱 +12 · 智慧 +10｜后来酒政虽一度忘了你，神的时间却未耽搁。",st:{love:12,wisdom:10}},
+      {t:"自称有法术，趁机索要钱财才肯解梦",ok:false,fx:"忠心 -10｜约瑟明说：「解梦不是出于神吗？」",st:{loyal:-10}},
+      {t:"自己都身陷囹圄，懒得理会别人的梦",ok:false,fx:"仁爱 -8｜正是这份在低谷里仍愿助人的心，铺出了出牢的路。",st:{love:-8}}
+    ],
+    verse:"「解梦不是出于神吗？请你们把梦告诉我。」　— 创世记 40:8"
+  },
+  {
+    id:6, title:"法老的双梦", place:"法老宫 · 孟菲斯", theme:"royal",
+    scene:"两年后，法老梦见七头肥牛被七头瘦牛吞吃、七个饱满麦穗被七个枯槁麦穗吞尽，举国无人能解。酒政终于想起你，你被从牢里剃发更衣，带到法老面前。",
+    dialogs:[
+      {c:"pharaoh",t:"我做了两个梦，无人能解。听说你能解梦，是真的吗？"},
+      {c:"joseph",t:"这不在我以内，但神必赐下平安的答复。"}
+    ],
+    q:"【解梦配对】把法老的两个梦，和它们的含义连起来：",
+    type:"match",
+    left:[
+      {id:"cows",t:"🐂 七肥牛被七瘦牛吞吃"},
+      {id:"ears",t:"🌾 七饱满穗被七枯穗吞尽"}
+    ],
+    right:[
+      {id:"famine",t:"七个大荒年要吞尽丰年的积蓄"},
+      {id:"plenty",t:"先有七个丰年，后有七个荒年"}
+    ],
+    answer:{cows:"plenty",ears:"famine"},
+    fx:"智慧 +18 · 信心 +10｜约瑟不仅解梦，更献上储粮之策，被立为全埃及的宰相。",
+    st:{wisdom:18,faith:10},
+    verse:"「看哪，埃及全地必有七个丰年……随后必有七个大荒年。」　— 创世记 41:25–36"
+  },
+  {
+    id:7, title:"储粮济荒", place:"埃及全地 · 粮仓", theme:"royal",
+    scene:"你三十岁受封，治理全埃及。丰年来了，土地出产极其丰盛。你下令各城建仓，把余粮存起来。七个丰年过后，荒年果然临到——连迦南也饿了。",
+    dialogs:[
+      {c:"pharaoh",t:"约瑟，全埃及的粮仓都交你调度，你看着办吧。"},
+      {c:"joseph",t:"趁丰年多积五谷，荒年才能保全这许多人的性命。"}
+    ],
+    q:"【粮仓小经营】先经历 7 个丰年（点「存粮」+20），再进入 7 个荒年（点「开仓」-20 并救一城）。目标：粮仓不为负，且至少救济 4 城。",
+    type:"grain", start:40,
+    fx:"智慧 +15 · 仁爱 +12｜约瑟开仓粜粮，「埃及全地就有了粮」，列国都来买粮。",
+    st:{wisdom:15,love:12},
+    verse:"「约瑟开仓，将粮卖给埃及人……饥饿的都来投奔他。」　— 创世记 41:53–57"
+  },
+  {
+    id:8, title:"试探兄长", place:"孟菲斯 · 埃及", theme:"royal",
+    scene:"饥荒把哥哥们带到埃及，他们俯伏在你脚前籴粮，却认不出已贵为宰相的你。你一眼认出他们，年少时的梦在心头翻涌。你想知道：这些曾害你的兄长，如今可还存着弟兄之情？",
+    dialogs:[
+      {c:"brothers",t:"（叩首）我主，求你卖粮给我们，我们和全家都快饿死了。"},
+      {c:"joseph",t:"（心念：你们曾善意待我吗？先扣下西缅，叫他们把便雅悯带来。）"}
+    ],
+    q:"面对曾卖掉自己的哥哥们，作为约瑟，你选择怎样试探？",
+    opts:[
+      {t:"扣下西缅作质，要他们带最小的弟弟便雅悯来，看他们是否护弟",ok:true,fx:"智慧 +12 · 仁爱 +8｜这不是报复，而是要看兄长们是否真悔改、是否疼惜便雅悯。",st:{wisdom:12,love:8}},
+      {t:"当场揭穿身份，立刻把当年害自己的人全部下狱治罪",ok:false,fx:"仁爱 -12｜约瑟要走的路，是保全，不是除灭。",st:{love:-12}},
+      {t:"念及旧情，什么也不问，白送粮食放他们走",ok:false,fx:"智慧 -4｜约瑟借试探，给兄长们悔改与彼此相爱的机会（创 42–44）。",st:{wisdom:-4}}
+    ],
+    verse:"「你们若不带你们的兄弟到这里来，就不得再见我的面。」　— 创世记 42:15"
+  },
+  {
+    id:9, title:"犹大代求", place:"孟菲斯王宫 · 埃及", theme:"joy",
+    scene:"便雅悯被带了来。你设宴款待，却在他包里暗放银杯，命人追上搜出，扬言要留下便雅悯为奴。众兄长急了，犹大上前，愿以自己顶替便雅悯，永远作你的奴仆，只求放小弟弟回去，免得父亲雅各悲绝。",
+    dialogs:[
+      {c:"judah",t:"求我主容仆人代这童子留下作奴，让童子同哥哥们回去吧……我父亲的命与这童子相连。"},
+      {c:"benjamin",t:"（含泪望着你，还不知道你就是那个失散多年的哥哥）"}
+    ],
+    q:"听见犹大这番舍己的话，你（约瑟）会怎么做？",
+    opts:[
+      {t:"再也忍不住，屏退众人，哭着表明身份：「我是约瑟！」并宽慰他们",ok:true,fx:"仁爱 +18 · 信心 +12｜「神差我在你们以先来，为要保全生命」（创 45:5–7）。",st:{love:18,faith:12}},
+      {t:"仍续试探，先给哥哥们一个教训再说",ok:false,fx:"仁爱 -10｜犹大已显出真心，约瑟的心也早已软了。",st:{love:-10}},
+      {t:"只放便雅悯走，其余哥哥尽数赶回迦南",ok:false,fx:"仁爱 -10｜约瑟要的是全家团聚，不是拆散。",st:{love:-10}}
+    ],
+    verse:"「我是约瑟！我的哥哥还在吗？」……他们都不能回答他，因为他弟兄们听见这话就都惊慌了。　— 创世记 45:1–3"
+  },
+  {
+    id:10, title:"歌珊团圆", place:"歌珊 · 埃及", theme:"peace",
+    scene:"法老派车马接来父亲雅各与全家七十口。你在歌珊套车迎上去，伏在父亲颈上哭了许久。多年后雅各寿终，你依他遗言把他葬回迦南。哥哥们战战兢兢怕你报复……",
+    dialogs:[
+      {c:"jacob",t:"我儿约瑟，我原以为你早被野兽吃了……如今竟还能见你一面！"},
+      {c:"brothers",t:"（父亲一去，便怕你旧事重提，前来叩求饶恕）"}
+    ],
+    q:"最后一关，面对曾经害你的哥哥们，你留给他们的回答是什么？",
+    opts:[
+      {t:"「不要害怕，我岂能代替神呢？你们的意思是要害我，但神的意思原是好的。」",ok:true,fx:"仁爱 +20 · 信心 +15 · 忠心 +10｜全程通关！你活成了「保全许多人生命」的约瑟。",st:{love:20,faith:15,loyal:10}},
+      {t:"「当年你们卖我，今日也该尝尝被卖的滋味。」",ok:false,fx:"仁爱 -15｜这会让全家的团圆功亏一篑。",st:{love:-15}},
+      {t:"沉默不语，从此与哥哥们各自过活",ok:false,fx:"仁爱 -8｜约瑟以宽恕，为以色列十二支派留住彼此。",st:{love:-8}}
+    ],
+    verse:"「你们的意思是要害我，但神的意思原是好的，要保全许多人的性命，成就今日的光景。」　— 创世记 50:20"
+  }
+];
+
+const CAST = [
+  {c:"jacob",rel:"父亲 · 配角",t:"雅各宠爱约瑟、赐他彩衣，也因爱子的「死」哀哭多年，晚年终于在歌珊与他重逢。"},
+  {c:"rachel",rel:"生母 · 配角",t:"约瑟与便雅悯的生母，雅各最爱的妻子，生约瑟时难产离世；约瑟梦中的「月亮」常被解为她。"},
+  {c:"brothers",rel:"十位兄长 · 配角",t:"因嫉妒把约瑟下坑、卖给商队，后来饥荒中下埃及籴粮，俯伏在他面前，应验了禾捆之梦。"},
+  {c:"reuben",rel:"长兄 · 配角",t:"流便劝阻「不可害他」，想救约瑟却没找到机会，事后撕裂衣服悲痛。"},
+  {c:"judah",rel:"四兄 · 配角",t:"提议把约瑟卖给商队；多年后却为便雅悯舍己代求，打动约瑟，成为悔改与担当的关键人物。"},
+  {c:"benjamin",rel:"幼弟 · 配角",t:"拉结的小儿子，雅各晚年所系；约瑟借他试探兄长，兄弟相认时二人抱头痛哭。"},
+  {c:"ishmaelites",rel:"商队 · 配角",t:"把约瑟从多坍带往埃及的以实玛利／米甸商人，成了他命运转折的「摆渡人」。"},
+  {c:"potiphar",rel:"埃及主家 · 配角",t:"法老的护卫长，买下约瑟并提拔为管家；听信妻子谗言将他下狱，却仍见耶和华与约瑟同在。"},
+  {c:"mistress",rel:"波提乏之妻 · 配角",t:"引诱约瑟未果，反诬他，使约瑟蒙冤入狱；约瑟以「得罪神」为由守住忠心。"},
+  {c:"butler",rel:"酒政 · 配角",t:"与约瑟同监，得约瑟解梦后官复原职，却一度忘了他；两年后法老做梦，才举荐约瑟出狱。"},
+  {c:"pharaoh",rel:"埃及王 · 配角",t:"梦见肥瘦牛与饱满枯槁麦穗，听约瑟解梦后立他为宰相，并派车接雅各全家来歌珊。"},
+  {c:"asenath",rel:"妻子 · 配角",t:"祭司波提非拉之女，法老赐给约瑟为妻，生玛拿西与以法莲，成为以色列两支派的母亲。"}
+];
+
+function renderCast(){
+  document.getElementById("castGrid").innerHTML=CAST.map(x=>{
+    const c=CHARACTERS[x.c];
+    return `<div class="cast-card"><div class="av" style="background:${c.color}">${c.emoji}</div>
+      <div><h4>${c.name}</h4><div class="rel">${x.rel}</div><p>${x.t}</p>
+      <span class="support">配角 · 衬托约瑟</span></div></div>`;
+  }).join("");
+}
+
+/* 游戏状态与存档 */
+const SAVE_KEY="joseph_game_v1";
+let G={unlocked:1,cleared:{},stat:{faith:50,wisdom:50,loyal:50,love:50}};
+try{const s=JSON.parse(localStorage.getItem(SAVE_KEY));if(s)G=Object.assign(G,s);}catch(e){}
+function save(){try{localStorage.setItem(SAVE_KEY,JSON.stringify(G));}catch(e){}}
+function clamp(v){return Math.max(0,Math.min(100,v));}
+function applyStat(st={}){
+  for(const k in st) if(G.stat[k]!=null) G.stat[k]=clamp(G.stat[k]+st[k]);
+  renderStats(); save();
+}
+function renderStats(){
+  const map=[["faith","vFaith","bFaith"],["wisdom","vWisdom","bWisdom"],["loyal","vLoyal","bLoyal"],["love","vLove","bLove"]];
+  map.forEach(([k,v,b])=>{document.getElementById(v).textContent=G.stat[k];document.getElementById(b).style.width=G.stat[k]+"%";});
+}
+function renderLevels(){
+  document.getElementById("levels").innerHTML=LEVELS.map(l=>{
+    const locked=l.id>G.unlocked, cleared=G.cleared[l.id];
+    return `<div class="lv-card ${locked?'locked':''} ${cleared?'cleared':''}" data-id="${l.id}">
+      <div class="n">第 ${l.id} 关</div>
+      <div class="t">${l.title}</div>
+      <div class="p">📍 ${l.place.split(' · ')[0]}</div>
+      <span class="badge">${locked?'🔒':cleared?'✅':''}</span>
+    </div>`;
+  }).join("");
+  document.querySelectorAll(".lv-card").forEach(el=>el.addEventListener("click",()=>{
+    const id=+el.dataset.id;
+    if(id>G.unlocked){Music.sfx("no");return;}
+    Music.sfx("click"); openLevel(id);
+  }));
+}
+let curLevel=1;
+function dialogsHTML(list){
+  return `<div class="dialogs">${list.map(d=>{
+    const c=CHARACTERS[d.c];
+    return `<div class="dlg ${d.c==='joseph'?'joseph':''}">
+      <div class="av" style="background:${c.color}">${c.emoji}</div>
+      <div class="bubble"><b>${c.name}</b><span class="tag">配角</span><br>${d.t}</div></div>`;
+  }).join("")}</div>`;
+}
+function openLevel(id){
+  curLevel=id;
+  const l=LEVELS[id-1];
+  Music.setTheme(l.theme);
+  document.getElementById("lvBadge").textContent=`第 ${id} / ${LEVELS.length} 关 · ${l.title}`;
+  const stage=document.getElementById("stage");
+  let body="";
+  if(l.type==="match"){
+    body=`<div class="match-grid">
+      <div class="match-col"><h5>法老的梦</h5>${l.left.map(x=>`<div class="match-item" data-side="L" data-id="${x.id}">${x.t}</div>`).join("")}</div>
+      <div class="match-col"><h5>寓意</h5>${l.right.map(x=>`<div class="match-item" data-side="R" data-id="${x.id}">${x.t}</div>`).join("")}</div>
+    </div><div id="matchStatus" style="font-size:13px;font-weight:800;color:var(--ink2);margin-top:8px">先点左边一项，再点右边对应的寓意</div><div id="fb"></div>`;
+  } else if(l.type==="grain"){
+    body=`<div class="grain-box">
+      <div class="grain-row"><span class="yr">🌾 七个丰年</span><div class="bar"><i id="grainFill" style="width:40%"></i></div><button id="grainStore">存粮 +20</button></div>
+      <div class="grain-row"><span class="yr">🥖 七个荒年</span><div class="bar" style="background:#efe3cc"></div><button id="grainOpen">开仓 -20</button></div>
+      <div class="grain-status" id="grainStatus">粮仓：40　|　已救济：0 / 4 城</div>
+    </div><div id="fb"></div>`;
+  } else {
+    body=`<div class="question">${l.q}</div><div class="opts">
+      ${l.opts.map((o,i)=>`<button class="opt" data-i="${i}"><span class="key">${"ABC"[i]}</span><span>${o.t}</span></button>`).join("")}
+    </div><div id="fb"></div>`;
+  }
+  stage.innerHTML=`
+    <div class="stage-head">
+      <div><div class="lv">LEVEL ${String(id).padStart(2,"0")}</div><h3>${l.title}</h3></div>
+      <span class="loc">📍 ${l.place}</span>
+    </div>
+    <p class="scene-text">${l.scene}</p>
+    ${dialogsHTML(l.dialogs)}
+    ${body}
+    <div class="stage-foot" id="stageFoot"></div>`;
+
+  if(l.type==="match") bindMatch(l);
+  else if(l.type==="grain") bindGrain(l);
+  else bindChoice(l);
+}
+function finishLevel(l, ok, msg){
+  const fb=document.getElementById("fb");
+  fb.innerHTML=`<div class="feedback ${ok?'ok':'no'}"><b>${ok?'✅ 过关！':'❌ 再想想'}</b>${msg}
+    <div class="fx">${l.verse}</div></div>`;
+  const foot=document.getElementById("stageFoot");
+  foot.innerHTML="";
+  if(ok){
+    Music.sfx("win");
+    applyStat(l.st||{});
+    G.cleared[l.id]=true;
+    if(l.id>=G.unlocked && l.id<LEVELS.length) G.unlocked=l.id+1;
+    save(); renderLevels();
+    const next=document.createElement("button");
+    next.className="btn primary";
+    next.textContent = l.id<LEVELS.length ? `进入第 ${l.id+1} 关 →` : "🏆 查看通关结语";
+    next.onclick=()=> l.id<LEVELS.length ? openLevel(l.id+1) : showFinale();
+    foot.appendChild(next);
+  } else {
+    Music.sfx("no");
+    const retry=document.createElement("button");
+    retry.className="btn"; retry.textContent="↺ 重试本关";
+    retry.onclick=()=>openLevel(l.id);
+    foot.appendChild(retry);
+  }
+}
+function bindChoice(l){
+  document.querySelectorAll("#stage .opt").forEach(btn=>{
+    btn.onclick=()=>{
+      const o=l.opts[+btn.dataset.i];
+      document.querySelectorAll("#stage .opt").forEach(b=>b.disabled=true);
+      btn.classList.add(o.ok?'correct':'wrong');
+      // 顺便标出正确答案
+      if(!o.ok) document.querySelector(`#stage .opt[data-i="${l.opts.findIndex(x=>x.ok)}"]`)?.classList.add("correct");
+      if(o.ok) applyStat(o.st||{});
+      finishLevel(l,o.ok,o.fx);
+    };
+  });
+}
+function bindMatch(l){
+  let sel=null, done={};
+  document.querySelectorAll("#stage .match-item").forEach(el=>{
+    el.onclick=()=>{
+      if(el.classList.contains("matched")||document.getElementById("fb").innerHTML) return;
+      const side=el.dataset.side, id=el.dataset.id;
+      if(side==="L"){
+        document.querySelectorAll('.match-item[data-side="L"]').forEach(x=>x.classList.remove("sel"));
+        sel=id; el.classList.add("sel");
+        document.getElementById("matchStatus").textContent="已选左边，请点右边对应的寓意";
+      } else if(sel){
+        const ok=l.answer[sel]===id;
+        if(ok){
+          done[sel]=true;
+          document.querySelector(`.match-item[data-side="L"][data-id="${sel}"]`).classList.add("matched");
+          el.classList.add("matched"); sel=null;
+          document.getElementById("matchStatus").textContent="✓ 配对了！再配另一组";
+          if(Object.keys(done).length===2){Music.sfx("ok");finishLevel(l,true,l.fx);}
+        } else {
+          Music.sfx("no");
+          document.getElementById("matchStatus").textContent="✗ 这两项不对应，再试一次";
+          document.querySelectorAll('.match-item[data-side="L"]').forEach(x=>x.classList.remove("sel"));
+          sel=null;
+        }
+      }
+    };
+  });
+}
+function bindGrain(l){
+  let stock=l.start, saved=0, year=0; // 0..6 丰年，7..13 荒年
+  const fill=document.getElementById("grainFill"), st=document.getElementById("grainStatus");
+  const bStore=document.getElementById("grainStore"), bOpen=document.getElementById("grainOpen");
+  const upd=()=>{
+    fill.style.width=clamp(stock/100*100)+"%";
+    st.textContent=`粮仓：${stock}　|　已救济：${saved} / 4 城　|　${year<7?'🌾 丰年':'🥖 荒年'}（第 ${Math.min(year+1,7)} 年）`;
+    bStore.disabled = year>=7 || document.getElementById("fb").innerHTML!=="";
+    bOpen.disabled  = year<7 || document.getElementById("fb").innerHTML!=="";
+  };
+  const check=()=>{
+    if(stock<0){upd();finishLevel(l,false,"粮仓见底了……丰年时得多储些粮，荒年才撑得住。");return true;}
+    if(year===13){
+      upd();
+      if(saved>=4) finishLevel(l,true,l.fx);
+      else finishLevel(l,false,`七年荒年过去，只救济了 ${saved} 城，还不到 4 城。再试一次，丰年时多存些粮吧。`);
+      return true;
+    }
+    upd(); return false;
+  };
+  bStore.onclick=()=>{Music.sfx("click");stock+=20;year++;check();};
+  bOpen.onclick=()=>{Music.sfx("click");stock-=20;saved++;year++;check();};
+  upd();
+}
+function showFinale(){
+  const s=G.stat;
+  const total = s.faith+s.wisdom+s.loyal+s.love;
+  const rank = total>=320 ? "「心存纯全的人」· 蒙大恩的宰相"
+             : total>=260 ? "「心存应许的人」· 约瑟的同行者" : "「一路成长的人」· 还在路上";
+  openModal(`
+    <div class="big">🏆</div>
+    <h3>通关！你走完了约瑟的一生</h3>
+    <p>从迦南的彩衣少年，到埃及的粮仓与王宫，再到歌珊的团圆与宽恕——<br>你以约瑟的身份，把 10 道关卡都走过了。</p>
+    <div class="sum">
+      ✦ 信心：<b>${s.faith}</b>　📜 智慧：<b>${s.wisdom}</b><br>
+      🕊 忠心：<b>${s.loyal}</b>　💞 仁爱：<b>${s.love}</b><br>
+      评价：<b>${rank}</b>
+    </div>
+    <p style="font-size:13px">「你们的意思是要害我，但神的意思原是好的。」<br>—— 创世记 50:20</p>
+    <div style="display:flex;gap:10px;justify-content:center;margin-top:14px">
+      <button class="btn primary" id="finScroll">🗺 回看生平长卷</button>
+      <button class="btn" id="finClose">留在此页</button>
+    </div>`);
+  document.getElementById("finScroll").onclick=()=>{closeModal();switchSec("scroll");};
+  document.getElementById("finClose").onclick=closeModal;
+}
+function openModal(html){document.getElementById("modalBox").innerHTML=html;document.getElementById("modal").classList.add("show");}
+function closeModal(){document.getElementById("modal").classList.remove("show");}
+document.getElementById("modal").addEventListener("click",e=>{if(e.target.id==="modal")closeModal();});
+document.getElementById("resetGame").addEventListener("click",()=>{
+  G={unlocked:1,cleared:{},stat:{faith:50,wisdom:50,loyal:50,love:50}};
+  save();renderStats();renderLevels();openLevel(1);Music.sfx("click");
+});
+
+/* ============================================================
+   导航与初始化
+   ============================================================ */
+function switchSec(name){
+  document.querySelectorAll(".section").forEach(s=>s.classList.remove("show"));
+  document.getElementById(name).classList.add("show");
+  document.querySelectorAll("#nav button").forEach(b=>b.classList.toggle("active",b.dataset.sec===name));
+  if(name==="scroll") Music.setTheme(EVENTS[curEvent].theme);
+  if(name==="game") openLevel(Math.min(curLevel,G.unlocked));
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+document.querySelectorAll("#nav button").forEach(b=>b.addEventListener("click",()=>{
+  if(!Music.isOn()) Music.start(); // 首次交互启动音乐
+  Music.sfx("click");
+  switchSec(b.dataset.sec);
+}));
+
+buildTimeline();
+buildMapNodes();
+renderEventCard();
+renderCast();
+renderStats();
+renderLevels();
+selectEvent(0);
+</script>
+</body>
+</html>

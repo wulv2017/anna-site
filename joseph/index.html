@@ -93,6 +93,19 @@ a{color:inherit}
 .node .ring{transform-box:fill-box;transform-origin:center;transition:transform .2s}
 .node.active .ring{stroke:var(--red);stroke-width:3.5}
 .map-note{position:absolute;bottom:12px;left:16px;font-size:11px;color:var(--ink3);letter-spacing:1px;pointer-events:none}
+/* 地图红圈内的缩略经文 */
+.map-scrip{
+  width:100%;height:100%;box-sizing:border-box;
+  background:rgba(255,250,238,.93);border:1px solid var(--line);border-left:3px solid var(--gold);
+  border-radius:10px;padding:9px 12px;box-shadow:0 3px 12px rgba(90,61,30,.14);
+  font-size:15px;line-height:1.42;color:var(--ink);overflow:hidden;animation:fade .4s ease
+}
+.map-scrip .ms-head{font-size:13px;font-weight:900;color:var(--gold);letter-spacing:.5px;margin-bottom:6px;display:flex;justify-content:space-between;align-items:center}
+.map-scrip .ms-head .ms-src{font-size:12px;color:var(--ink3);font-weight:700}
+.map-scrip .ms-line{margin-bottom:4px;display:flex;gap:6px}
+.map-scrip .ms-line .vn{color:var(--red);font-weight:900;font-size:13px;flex:0 0 40px;font-family:Georgia,serif;padding-top:1px}
+.map-scrip .ms-line .tx{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.map-scrip .ms-more{font-size:12px;color:var(--ink3);margin-top:5px;border-top:1px dashed var(--line);padding-top:4px}
 
 /* 时间轴 */
 .timeline-wrap{margin:20px 0 8px}
@@ -420,7 +433,7 @@ footer a{color:var(--gold);text-decoration:none;font-weight:700}
           <!-- 站点由脚本生成 -->
           <g id="mapNodes"></g>
           <!-- 约瑟小人 -->
-          <g id="josephMarker" filter="url(#sh)" style="transform:translate(268px,226px);transition:transform .9s cubic-bezier(.4,0,.2,1)">
+          <g id="josephMarker" filter="url(#sh)" style="transform:translate(268px,226px);transition:transform 2s cubic-bezier(.35,0,.25,1)">
             <circle cx="0" cy="0" r="17" fill="#fff" stroke="#c58f2e" stroke-width="3"/>
             <text x="0" y="7" text-anchor="middle" font-size="20">🧥</text>
             <path d="M0 18 L-7 30 L7 30 Z" fill="#c58f2e"/>
@@ -431,6 +444,10 @@ footer a{color:var(--gold);text-decoration:none;font-weight:700}
             <path d="M0 -22 L6 0 L0 22 L-6 0 Z" fill="#b08a52"/><path d="M-22 0 L0 6 L22 0 L0 -6 Z" fill="#d8bf90"/>
             <text x="0" y="-32" text-anchor="middle" font-size="11" fill="#8a6a38" font-weight="800">N</text>
           </g>
+          <!-- 红圈内的缩略经文 -->
+          <foreignObject x="468" y="55" width="310" height="198">
+            <div xmlns="http://www.w3.org/1999/xhtml" class="map-scrip" id="mapScripture"></div>
+          </foreignObject>
         </svg>
       </div>
       <div class="map-note">点击站点或下方时间轴 · 约瑟会沿商路移动</div>
@@ -881,6 +898,14 @@ function buildMapNodes(){
     Music.sfx("click");
   }));
 }
+function renderMapScripture(){
+  const e=EVENTS[curEvent], sc=SCRIPTURES[e.n];
+  const lines=sc.lines.slice(0,3).map(([vn,t])=>`<div class="ms-line"><span class="vn">${vn}</span><span class="tx">${t}</span></div>`).join("");
+  document.getElementById("mapScripture").innerHTML=`
+    <div class="ms-head"><span>📖 本站经文</span><span class="ms-src">${sc.src}</span></div>
+    ${lines}
+    <div class="ms-more">第 ${e.n} 站 · 全文见下方事件卡 ↓</div>`;
+}
 function renderEventCard(){
   const e=EVENTS[curEvent];
   const cast=e.cast.map(k=>{const c=CHARACTERS[k];return `<span class="chip"><span class="av" style="background:${c.color}">${c.emoji}</span>${c.name}</span>`}).join("");
@@ -927,6 +952,7 @@ function selectEvent(i, user){
   // 高亮当前 active 节点
   const act=document.querySelector(`.node[data-n="${i+1}"] .ring`);
   if(act){act.setAttribute("stroke","var(--red)");act.setAttribute("stroke-width","3.5");}
+  renderMapScripture();
   renderEventCard();
   if(user){
     Music.sfx("click");
@@ -945,7 +971,7 @@ document.getElementById("autoPlay").addEventListener("click",()=>{
     if(curEvent>=EVENTS.length-1){stopAuto();return;}
     selectEvent(curEvent+1);
     document.querySelector(`.tl-item.active`)?.scrollIntoView({behavior:"smooth",inline:"center",block:"nearest"});
-  },4200);
+  },7200);
 });
 document.getElementById("toGame").addEventListener("click",()=>{
   stopAuto(); switchSec("game");

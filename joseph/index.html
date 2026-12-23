@@ -289,13 +289,6 @@ footer a{color:var(--gold);text-decoration:none;font-weight:700}
   padding:12px 22px;font-size:15px;line-height:1.6;text-align:center;min-height:52px;
   display:flex;align-items:center;justify-content:center}
 .subtitle-bar b{color:#ffd879}
-.speech-wrap{position:absolute;inset:0;pointer-events:none}
-.speech{position:absolute;background:#fffaf0;color:var(--ink);border:2px solid var(--gold);border-radius:14px;
-  padding:7px 13px;font-size:13px;font-weight:700;max-width:230px;box-shadow:0 8px 22px rgba(0,0,0,.35);
-  animation:pop .28s cubic-bezier(.2,1.4,.4,1)}
-@keyframes pop{from{opacity:0;transform:scale(.6) translateY(8px)}to{opacity:1;transform:scale(1) translateY(0)}}
-.speech .who{font-size:10px;color:var(--red);display:block;margin-bottom:1px}
-.speech::after{content:"";position:absolute;bottom:-9px;left:24px;border-width:9px 8px 0 8px;border-style:solid;border-color:var(--gold) transparent transparent transparent}
 .flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none;transition:opacity .5s}
 .flash.go{opacity:.85;transition:opacity .05s}
 /* SVG 动画类 */
@@ -470,7 +463,6 @@ footer a{color:var(--gold);text-decoration:none;font-weight:700}
         <div class="screen" id="screen">
           <svg id="animeSvg" viewBox="0 0 960 500" xmlns="http://www.w3.org/2000/svg"></svg>
           <div class="scene-badge" id="sceneBadge"></div>
-          <div class="speech-wrap" id="speechWrap"></div>
           <div class="flash" id="flash"></div>
         </div>
         <!-- 旁白/台词栏：独立于画面之外，绝不遮挡人物 -->
@@ -1472,77 +1464,77 @@ const Anime = (()=>{
     return "";
   }
 
-  /* 分镜剧本（纯《创世记》剧情人物 + 旁白） */
+  /* 分镜剧本（全程仅旁白叙述，无任何人物对白气泡） */
   const SCENES = [
     {title:"序章 · 迦南的少年",ref:"创世记 37:3",theme:"canaan",bg:"canaan",prop:"",
      actors:[{k:"jacob",x:340,y:430,pose:"stand"},{k:"josephBoy",x:520,y:430,pose:"wave"}],
      lines:[
       {w:"旁白",t:"在迦南地，住着雅各一家。雅各年老，最疼爱幼子<b>约瑟</b>，给他做了一件华美的彩衣。"},
-      {w:"约瑟",t:"父亲，我梦见了……禾捆、太阳、月亮和星星，都向我下拜。"},
+      {w:"旁白",t:"约瑟把梦告诉父亲：他梦见禾捆、太阳、月亮和十一颗星，都向他下拜。"},
       {w:"旁白",t:"少年约瑟还不知道，这一路等待他的，是坑、是旷野、是监牢，也是埃及的宝座。"}
      ]},
     {title:"彩衣与星月之梦",ref:"创世记 37:3–11",theme:"canaan",bg:"canaan",prop:"dream",
      actors:[{k:"jacob",x:250,y:430,pose:"stand"},{k:"josephBoy",x:440,y:430,pose:"armsup"},{k:"brother",x:610,y:430,pose:"stand",expr:"angry"},{k:"brother",x:730,y:430,pose:"stand",expr:"angry"}],
      lines:[
       {w:"旁白",t:"雅各给约瑟做了一件美丽的<b>彩衣</b>，爱他胜过众子。哥哥们看了，心里越发嫉妒。"},
-      {w:"约瑟",t:"我梦见禾捆向我的禾捆下拜，还梦见太阳、月亮和十一颗星都向我下拜……"},
-      {w:"哥哥",t:"哼，难道他真要作我们的王吗？",expr:"angry"},
+      {w:"旁白",t:"约瑟说，他梦见禾捆向我的禾捆下拜，还梦见太阳、月亮和十一颗星都向我下拜。"},
+      {w:"旁白",t:"哥哥们气愤地说：难道他真要作我们的王吗？"},
       {w:"旁白",t:"哥哥们听了他这两个梦，就越发嫉妒他。却不知这梦，日后竟一一应验。"}
      ]},
     {title:"多坍的深坑",ref:"创世记 37:20–28",theme:"sad",bg:"pit",prop:"",
      actors:[{k:"brother",x:250,y:400,pose:"stand",expr:"angry"},{k:"judah",x:350,y:400,pose:"stand"},{k:"josephBoy",x:480,y:448,pose:"stand",expr:"sad",s:.85},{k:"caravan",x:760,y:400,pose:"stand"}],
      lines:[
       {w:"旁白",t:"雅各打发约瑟去探望放羊的哥哥们。谁知哥哥们剥了他的彩衣，把他丢进一口<b>空坑</b>。"},
-      {w:"犹大",t:"不如把他卖给过路的商队，到底是我们兄弟，别亲手害他。"},
-      {w:"约瑟",t:"（坑底抬头）……为什么？父兄们，为什么这样待我？",expr:"sad"},
+      {w:"旁白",t:"犹大劝道：不如把他卖给过路的商队，到底是我们兄弟，别亲手害他。"},
+      {w:"旁白",t:"约瑟在坑底呼求，却无人搭理；父兄们，为何这样待他？"},
       {w:"旁白",t:"于是商队以二十舍客勒银子买了约瑟，把他带往埃及去了。"}
      ]},
     {title:"商队下埃及",ref:"创世记 39:1–6",theme:"egypt",bg:"desert",prop:"camel",
      actors:[{k:"caravan",x:300,y:410,pose:"stand"},{k:"joseph",x:430,y:410,pose:"stand",expr:"sad"},{k:"potiphar",x:640,y:410,pose:"stand"}],
      lines:[
       {w:"旁白",t:"商队穿过旷野，把约瑟带到埃及，卖给了法老的护卫长<b>波提乏</b>。"},
-      {w:"波提乏",t:"这少年做事忠心又稳妥，家里家外就交给他打理吧。"},
+      {w:"旁白",t:"波提乏见这少年忠心稳妥，便把家里家外都交给他打理。"},
       {w:"旁白",t:"耶和华与约瑟同在，凡他手所办的尽都顺利。可主母却看上了他……"},
-      {w:"约瑟",t:"我怎么能犯这大恶、得罪神呢？",expr:"sad"}
+      {w:"旁白",t:"约瑟却不肯：我怎么能犯这大恶、得罪神呢？"}
      ]},
     {title:"冤狱与牢中解梦",ref:"创世记 39:20；40:8–13",theme:"prison",bg:"prison",prop:"cup",
      actors:[{k:"joseph",x:340,y:420,pose:"stand"},{k:"butler",x:560,y:420,pose:"stand",expr:"sad"}],
      lines:[
       {w:"旁白",t:"约瑟被诬陷下监。铁窗之内，他遇见了愁容满面的<b>酒政</b>与膳长。"},
-      {w:"酒政",t:"我梦见葡萄树结了三串葡萄，我榨汁递给法老……这梦是什么意思？"},
-      {w:"约瑟",t:"解梦不是出于神吗？三天之内，法老必提你出监，叫你官复原职。"},
+      {w:"旁白",t:"酒政梦见葡萄树结了三串葡萄，他榨汁递给法老，却不知这梦是什么意思。"},
+      {w:"旁白",t:"约瑟说：解梦不是出于神吗？三天之内，法老必提你出监，叫你官复原职。"},
       {w:"旁白",t:"后来酒政果然复职，却把约瑟忘了，约瑟仍在监里又待了两年。"}
      ]},
     {title:"法老的双梦",ref:"创世记 41:1–36",theme:"royal",bg:"palace",prop:"cows",
      actors:[{k:"pharaoh",x:260,y:420,pose:"stand",expr:"shock"},{k:"joseph",x:470,y:420,pose:"armsup"}],
      lines:[
       {w:"旁白",t:"法老梦见七头肥牛被七头瘦牛吞吃、七个饱满麦穗被枯槁麦穗吞尽，无人能解。"},
-      {w:"法老",t:"听说你能解梦？快说给我听！",expr:"shock"},
-      {w:"约瑟",t:"这是神指示的：埃及必有<b>七个丰年</b>，随后是<b>七个大荒年</b>。当趁丰年储粮！"},
+      {w:"旁白",t:"有人想起狱中的约瑟，法老便急召他进宫，要他解这怪梦。"},
+      {w:"旁白",t:"约瑟说：这是神指示的，埃及必有<b>七个丰年</b>，随后是<b>七个大荒年</b>，当趁丰年储粮！"},
       {w:"旁白",t:"当年那个少年梦里的应许，就在这宫殿里，一步步开始应验。"}
      ]},
     {title:"七个丰年 · 储粮济荒",ref:"创世记 41:41–57",theme:"royal",bg:"granary",prop:"sheaves",
      actors:[{k:"pharaoh",x:250,y:420,pose:"stand"},{k:"joseph",x:480,y:420,pose:"wave"}],
      lines:[
       {w:"旁白",t:"法老立三十岁的约瑟治理全埃及，赐名「撒发那忒巴内亚」，又把亚西纳赐他为妻。"},
-      {w:"法老",t:"我派你治理埃及全地，唯独宝座上我比你大。"},
-      {w:"约瑟",t:"趁丰年积谷于各城，荒年来时，才能保全这许多人的性命。"},
+      {w:"旁白",t:"法老说：我派你治理埃及全地，唯独宝座上我比你大。"},
+      {w:"旁白",t:"约瑟趁丰年积谷于各城，荒年来时，才能保全这许多人的性命。"},
       {w:"旁白",t:"迦南也闹起饥荒，雅各便打发儿子们下埃及籴粮，没有人知道，那宰相就是他们失散多年的弟弟。"}
      ]},
     {title:"兄弟相认",ref:"创世记 44:18–45:15",theme:"joy",bg:"palace",prop:"",
      actors:[{k:"joseph",x:250,y:420,pose:"stand",expr:"cry"},{k:"judah",x:470,y:420,pose:"bow"},{k:"benjamin",x:620,y:420,pose:"stand",expr:"sad"},{k:"brother",x:740,y:420,pose:"bow"}],
      lines:[
       {w:"旁白",t:"哥哥们俯伏在约瑟面前籴粮，却认不出他。犹大甚至愿以自己顶替便雅悯为奴。"},
-      {w:"犹大",t:"求我主容仆人代这童子留下，让我父亲不至于悲绝……"},
-      {w:"约瑟",t:"（放声大哭）我是约瑟！我的父亲还在吗？不要自责，是神差我在你们以先来，为要保全生命。",expr:"cry"},
+      {w:"旁白",t:"犹大恳求我主容仆人代这童子留下，好让老父亲不至于悲绝。"},
+      {w:"旁白",t:"约瑟再也忍不住，放声大哭：我是约瑟！我的父亲还在吗？不要自责，是神差我在你们以先来，为要保全生命。"},
       {w:"旁白",t:"当年卖他的哥哥们，被他这几句话，全都赦免了。"}
      ]},
     {title:"歌珊团圆 · 宽恕",ref:"创世记 46:29；50:20",theme:"peace",bg:"goshen",prop:"",
      actors:[{k:"jacob",x:280,y:420,pose:"stand",expr:"cry"},{k:"joseph",x:430,y:420,pose:"stand",expr:"cry"},{k:"brother",x:610,y:420,pose:"bow"},{k:"benjamin",x:740,y:420,pose:"wave"}],
      lines:[
       {w:"旁白",t:"雅各带着全家七十口下到埃及。约瑟套车往<b>歌珊</b>去迎接父亲，伏在颈项上哭了许久。"},
-      {w:"雅各",t:"我既得见你的面，知道你还在，就是死我也甘心。",expr:"cry"},
-      {w:"约瑟",t:"不要害怕，我岂能代替神呢？从前你们的意思是要害我，但神的意思原是好的。"},
+      {w:"旁白",t:"雅各说：我既得见你的面，知道你还在，就是死我也甘心。"},
+      {w:"旁白",t:"约瑟安慰他们：不要害怕，我岂能代替神呢？从前你们的意思是要害我，但神的意思原是好的。"},
       {w:"旁白",t:"为要保全许多人的性命，成就今日的光景。—— 创世记 50:20"}
      ]}
   ];
@@ -1571,28 +1563,10 @@ const Anime = (()=>{
     $("animeProgress").innerHTML=SCENES.map((_,i)=>`<div class="seg ${i<idx?'done':''}" data-i="${i}"><i style="width:${i<idx?100:0}%"></i></div>`).join("");
     $("animeProgress").querySelectorAll(".seg").forEach(el=>el.onclick=()=>{idx=+el.dataset.i;lineIdx=0;drawScene();playLine();});
   }
-  function bubbleFor(who){
-    const sc=SCENES[idx];
-    const map={"约瑟":"joseph","小约瑟":"josephBoy","雅各":"jacob","哥哥":"brother","犹大":"judah",
-      "便雅悯":"benjamin","波提乏":"potiphar","主母":"mistress","酒政":"butler","法老":"pharaoh","商队":"caravan"};
-    let key=map[who];
-    let actor=(sc.actors||[]).find(a=>a.k===key);
-    if(!actor && key==="joseph"){ key="josephBoy"; actor=(sc.actors||[]).find(a=>a.k===key); }
-    if(!actor) return "";
-    const L=LOOK[key];
-    const left=Math.max(12,Math.min(720,actor.x-95));
-    const top=Math.max(52,actor.y-205);
-    return `<div class="speech" style="left:${left/960*100}%;top:${top/500*100}%">
-      <span class="who">${L.emoji} ${who}</span>${SCENES[idx].lines[lineIdx].t.replace(/<\/?b>/g,"")}</div>`;
-  }
   function playLine(){
     const sc=SCENES[idx], ln=sc.lines[lineIdx];
     if(!ln){ nextScene(); return; }
-    const whoColor = ln.w==="旁白" ? "#ffd879" : "";
-    $("subtitleBar").innerHTML = ln.w==="旁白"
-      ? `<b>📖 旁白</b>　${ln.t}`
-      : `<b style="${whoColor}">${ln.w}</b>　${ln.t}`;
-    $("speechWrap").innerHTML = ln.w==="旁白" ? "" : bubbleFor(ln.w);
+    $("subtitleBar").innerHTML = `<b>📖 旁白</b>　${ln.t}`;
     const seg=$("animeProgress").querySelectorAll(".seg")[idx];
     if(seg) seg.querySelector("i").style.width=((lineIdx+1)/sc.lines.length*100)+"%";
     if(playing){
@@ -1603,7 +1577,7 @@ const Anime = (()=>{
   function clearT(){ if(timer){clearTimeout(timer);timer=null;} }
   function nextScene(){
     if(idx<SCENES.length-1){ idx++; lineIdx=0; flash(); drawScene(); playLine(); }
-    else { playing=false; clearT(); $("animePlay").textContent="▶"; $("subtitleBar").innerHTML="<b>✨ 全剧终</b>　「你们的意思是要害我，但神的意思原是好的。」—— 创世记 50:20"; $("speechWrap").innerHTML=""; Music.sfx("win"); }
+    else { playing=false; clearT(); $("animePlay").textContent="▶"; $("subtitleBar").innerHTML="<b>✨ 全剧终</b>　「你们的意思是要害我，但神的意思原是好的。」—— 创世记 50:20"; Music.sfx("win"); }
   }
   function prevScene(){ idx=Math.max(0,idx-1); lineIdx=0; drawScene(); playLine(); }
   function flash(){ const f=$("flash"); f.classList.add("go"); setTimeout(()=>f.classList.remove("go"),60); }

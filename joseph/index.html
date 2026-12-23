@@ -276,40 +276,18 @@ footer a{color:var(--gold);text-decoration:none;font-weight:700}
 .modal-box .sum{text-align:left;background:var(--paper2);border:1px solid var(--line);border-radius:12px;padding:14px;margin:14px 0;font-size:13px;line-height:1.9}
 
 /* ===== 妙妙书动画剧场 ===== */
-.theater{background:var(--paper2);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden;position:relative}
-.book-cover{
-  min-height:480px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;
-  background:radial-gradient(circle at 50% 42%,#3a2a52 0%,#221936 55%,#140f24 100%);
-  position:relative;overflow:hidden;color:#f7e9c8;padding:30px 20px;text-align:center
-}
-.cover-glow{position:absolute;width:420px;height:420px;border-radius:50%;
-  background:radial-gradient(circle,rgba(255,214,110,.42),rgba(255,214,110,0) 68%);animation:pulse 3.4s ease-in-out infinite}
-@keyframes pulse{0%,100%{transform:scale(.92);opacity:.75}50%{transform:scale(1.12);opacity:1}}
-.book-3d{position:relative;width:220px;height:290px;perspective:900px;animation:floatBook 4s ease-in-out infinite;cursor:pointer}
-@keyframes floatBook{0%,100%{transform:translateY(0) rotateY(-10deg)}50%{transform:translateY(-12px) rotateY(10deg)}}
-.book-spine{position:absolute;left:-14px;top:6px;width:20px;height:278px;border-radius:6px 0 0 6px;
-  background:linear-gradient(180deg,#8a5a20,#5c3a12)}
-.book-front{position:absolute;inset:0;border-radius:6px 14px 14px 6px;
-  background:linear-gradient(145deg,#d9a441,#a86c1f 60%,#7d4c14);
-  border:3px solid #f0cf82;box-shadow:0 20px 45px rgba(0,0,0,.5),inset 0 0 0 6px rgba(255,235,175,.25);
-  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px}
-.book-sigil{font-size:46px;color:#fff2c4;text-shadow:0 0 18px #ffe08a;animation:sparkle 2s ease-in-out infinite}
-@keyframes sparkle{0%,100%{opacity:.85;transform:scale(1)}50%{opacity:1;transform:scale(1.15)}}
-.book-title{font-size:36px;font-weight:900;letter-spacing:8px;color:#fff6dc;text-shadow:0 2px 6px rgba(0,0,0,.3)}
-.book-sub{font-size:16px;letter-spacing:3px;color:#ffe6a8}
-.book-verse{font-size:11px;color:#f3dca5;margin-top:10px;border-top:1px solid rgba(255,235,175,.4);padding-top:10px}
-.guide-intro{font-size:14px;color:#e9d7b0;letter-spacing:1px}
-.guide-intro span{display:inline-block;background:rgba(255,255,255,.1);border:1px solid rgba(255,235,175,.3);
-  border-radius:999px;padding:3px 11px;margin:0 3px}
-
-.player{background:#1c1626}
+.theater{background:#171220;border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden;position:relative}
+.player{background:#171220}
 .screen{position:relative;width:100%;aspect-ratio:960/500;background:#221936;overflow:hidden}
 #animeSvg{display:block;width:100%;height:100%}
-.scene-badge{position:absolute;top:14px;left:16px;background:rgba(20,14,30,.72);color:#ffe2a0;
+.screen::after{content:"";position:absolute;inset:0;pointer-events:none;
+  box-shadow:inset 0 0 90px rgba(10,6,20,.45);border-radius:2px}
+.scene-badge{position:absolute;top:14px;left:16px;background:rgba(20,14,30,.68);color:#ffe2a0;
   border:1px solid rgba(255,214,110,.4);border-radius:999px;padding:5px 14px;font-size:12px;font-weight:800;letter-spacing:1px;backdrop-filter:blur(4px)}
-.subtitle-bar{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);width:min(88%,760px);
-  background:rgba(18,12,26,.82);color:#fff6e2;border:1px solid rgba(255,214,110,.35);border-radius:12px;
-  padding:9px 18px;font-size:14px;line-height:1.55;text-align:center;backdrop-filter:blur(5px);min-height:40px}
+.subtitle-bar{background:linear-gradient(180deg,#241b33,#1a1426);color:#fff6e2;
+  border-top:1px solid rgba(255,214,110,.28);border-bottom:1px solid rgba(255,214,110,.18);
+  padding:12px 22px;font-size:15px;line-height:1.6;text-align:center;min-height:52px;
+  display:flex;align-items:center;justify-content:center}
 .subtitle-bar b{color:#ffd879}
 .speech-wrap{position:absolute;inset:0;pointer-events:none}
 .speech{position:absolute;background:#fffaf0;color:var(--ink);border:2px solid var(--gold);border-radius:14px;
@@ -484,36 +462,19 @@ footer a{color:var(--gold);text-decoration:none;font-weight:700}
   <div class="wrap">
     <div class="game-top">
       <h2>🎬 妙妙书剧场 · 约瑟历险记</h2>
-      <p>翻开这本发光的神奇书，跟着两位小向导穿越到迦南与埃及，看约瑟的一生一幕幕演出来。</p>
+      <p>以《创世记》为剧本，一幕幕看约瑟从迦南牧童走到埃及宰相。</p>
     </div>
     <div class="theater" id="theater">
-      <!-- 封面：发光的书 -->
-      <div class="book-cover" id="bookCover">
-        <div class="cover-glow"></div>
-        <div class="book-3d">
-          <div class="book-spine"></div>
-          <div class="book-front">
-            <div class="book-sigil">✦</div>
-            <div class="book-title">妙妙书</div>
-            <div class="book-sub">约瑟历险记</div>
-            <div class="book-verse">「神的意思原是好的」</div>
-          </div>
-        </div>
-        <div class="guide-intro">
-          <span>🧒 小约</span><span>👧 小安</span><span>✨ 书灵</span> 陪你一起穿越
-        </div>
-        <button class="btn gold" id="openBook" style="font-size:16px;padding:12px 26px">📖 打开妙妙书，开始放映</button>
-      </div>
-
       <!-- 放映舞台 -->
-      <div class="player" id="player" style="display:none">
+      <div class="player" id="player">
         <div class="screen" id="screen">
           <svg id="animeSvg" viewBox="0 0 960 500" xmlns="http://www.w3.org/2000/svg"></svg>
           <div class="scene-badge" id="sceneBadge"></div>
-          <div class="subtitle-bar" id="subtitleBar"></div>
           <div class="speech-wrap" id="speechWrap"></div>
           <div class="flash" id="flash"></div>
         </div>
+        <!-- 旁白/台词栏：独立于画面之外，绝不遮挡人物 -->
+        <div class="subtitle-bar" id="subtitleBar"></div>
         <div class="controls">
           <button class="cbtn" id="animePrev" title="上一幕">⏮</button>
           <button class="cbtn play" id="animePlay" title="播放/暂停">⏸</button>
@@ -1399,28 +1360,33 @@ const Anime = (()=>{
     mistress:{name:"主母",skin:"#edc19a",hair:"#2b2118",robe:"#b5547a",emoji:"👗"},
     butler:{name:"酒政",skin:"#d9a97a",hair:"#2b2118",robe:"#7b5aa6",emoji:"🍷"},
     pharaoh:{name:"法老",skin:"#d7a572",hair:"#1f1a16",robe:"#f0d27a",crown:true,beard:true,emoji:"👑"},
-    caravan:{name:"商队",skin:"#c99566",hair:"#2b2118",robe:"#9c7a4a",emoji:"🐫"},
-    kid1:{name:"小约",skin:"#f4cba3",hair:"#3a2416",robe:"#4c8ec7",emoji:"🧒",small:true},
-    kid2:{name:"小安",skin:"#f4cba3",hair:"#5a321c",robe:"#e07aa0",emoji:"👧",small:true}
+    caravan:{name:"商队",skin:"#c99566",hair:"#2b2118",robe:"#9c7a4a",emoji:"🐫"}
   };
 
-  /* 卡通人物 SVG */
+  /* 卡通人物 SVG（柔和立体光影，仿 3D 动画质感） */
   function charSVG(a){
     const L=LOOK[a.k]||LOOK.joseph, s=a.s||1, x=a.x, y=a.y;
     const pose=a.pose||"stand", expr=a.expr||"smile";
     const sc = L.small ? 0.78 : 1;
     const S = s*sc;
     let body="", arms="", face="";
+    // 脚底投影
+    const shadow=`<ellipse cx="0" cy="4" rx="30" ry="8" fill="rgba(0,0,0,.28)"/>`;
     // 腿脚
     body+=`<rect x="-13" y="-22" width="10" height="24" rx="5" fill="#5a4230"/><rect x="3" y="-22" width="10" height="24" rx="5" fill="#5a4230"/>`;
-    // 袍身
-    body+=`<path d="M-22 -78 Q0 -84 22 -78 L28 -18 Q0 -12 -28 -18 Z" fill="${L.robe}" stroke="rgba(0,0,0,.18)" stroke-width="1.5"/>`;
+    // 袍身（保留角色配色 + 立体明暗叠加）
+    body+=`<path d="M-22 -78 Q0 -84 22 -78 L28 -18 Q0 -12 -28 -18 Z" fill="${L.robe}" stroke="rgba(0,0,0,.22)" stroke-width="1.5"/>`;
+    body+=`<path d="M-22 -78 Q0 -84 22 -78 L28 -18 Q0 -12 -28 -18 Z" fill="url(#robeShade)"/>`;
+    body+=`<path d="M-22 -78 Q0 -84 22 -78 L24 -60 Q0 -66 -24 -60 Z" fill="rgba(255,255,255,.22)"/>`;
+    body+=`<path d="M-24 -20 Q0 -14 26 -20 L28 -18 Q0 -12 -28 -18 Z" fill="rgba(0,0,0,.16)"/>`;
+    body+=`<path d="M-8 -74 Q-12 -44 -10 -18" stroke="rgba(0,0,0,.12)" stroke-width="3" fill="none"/>`;
     if(L.coat){
-      body+=`<path d="M-22 -78 Q0 -84 22 -78 L28 -18 Q0 -12 -28 -18 Z" fill="none" stroke="#e0b048" stroke-width="2.5"/>`;
-      body+=`<path d="M-14 -76 L-18 -18 M-3 -78 L-4 -15 M9 -77 L12 -17 M19 -74 L24 -20" stroke="#c85a3a" stroke-width="3.5" opacity=".85"/>`;
-      body+=`<path d="M-19 -60 Q0 -55 21 -60 M-22 -42 Q0 -37 25 -42" stroke="#3d8ec9" stroke-width="3" fill="none" opacity=".85"/>`;
+      body+=`<path d="M-22 -78 Q0 -84 22 -78 L28 -18 Q0 -12 -28 -18 Z" fill="none" stroke="#e6b84e" stroke-width="2.5"/>`;
+      body+=`<path d="M-14 -76 L-18 -18 M-3 -78 L-4 -15 M9 -77 L12 -17 M19 -74 L24 -20" stroke="#d15836" stroke-width="3.8" opacity=".9"/>`;
+      body+=`<path d="M-19 -60 Q0 -55 21 -60 M-22 -42 Q0 -37 25 -42" stroke="#4a9fd8" stroke-width="3.2" fill="none" opacity=".9"/>`;
+      body+=`<path d="M-14 -76 L-18 -18 M9 -77 L12 -17" stroke="#ffd98a" stroke-width="1" opacity=".7"/>`;
     }
-    if(L.crown){body+=`<path d="M-20 -104 L-20 -118 L-10 -110 L0 -122 L10 -110 L20 -118 L20 -104 Z" fill="#f6c945" stroke="#b8861e" stroke-width="1.5"/><circle cx="0" cy="-112" r="3" fill="#c0392b"/>`;}
+    if(L.crown){body+=`<path d="M-20 -104 L-20 -118 L-10 -110 L0 -122 L10 -110 L20 -118 L20 -104 Z" fill="url(#goldGrad)" stroke="#b8861e" stroke-width="1.5"/><circle cx="0" cy="-112" r="3" fill="#c0392b"/>`;}
     // 手臂
     if(pose==="wave"){
       arms=`<path class="a-wave" d="M-20 -70 Q-38 -64 -40 -88" stroke="${L.skin}" stroke-width="9" stroke-linecap="round" fill="none"/>
@@ -1436,9 +1402,12 @@ const Anime = (()=>{
       arms=`<path d="M-20 -70 Q-34 -52 -26 -36" stroke="${L.skin}" stroke-width="9" stroke-linecap="round" fill="none"/>
             <path d="M20 -70 Q34 -52 26 -36" stroke="${L.skin}" stroke-width="9" stroke-linecap="round" fill="none"/>`;
     }
-    // 头
-    let head=`<circle cx="0" cy="-100" r="23" fill="${L.skin}" stroke="rgba(0,0,0,.15)" stroke-width="1"/>`;
+    // 头（球面渐变 + 高光 + 腮红）
+    let head=`<circle cx="0" cy="-100" r="23" fill="url(#skinGrad)" stroke="rgba(0,0,0,.18)" stroke-width="1"/>`;
+    head+=`<ellipse cx="-7" cy="-110" rx="9" ry="6" fill="rgba(255,255,255,.22)" transform="rotate(-25 -7 -110)"/>`;
+    head+=`<ellipse cx="-14" cy="-94" rx="4" ry="2.5" fill="rgba(220,110,90,.28)"/><ellipse cx="14" cy="-94" rx="4" ry="2.5" fill="rgba(220,110,90,.28)"/>`;
     head+=`<path d="M-23 -103 Q-24 -128 0 -127 Q24 -128 23 -103 Q16 -114 0 -113 Q-16 -114 -23 -103 Z" fill="${L.hair}"/>`;
+    head+=`<path d="M-16 -118 Q0 -126 15 -118" stroke="rgba(255,255,255,.16)" stroke-width="2" fill="none"/>`;
     if(L.beard){head+=`<path d="M-18 -90 Q0 -72 18 -90 Q12 -80 0 -79 Q-12 -80 -18 -90 Z" fill="${L.hair}"/>`;}
     // 五官
     if(expr==="cry"){
@@ -1452,20 +1421,20 @@ const Anime = (()=>{
     } else if(expr==="sad"){
       face=`<circle cx="-8" cy="-102" r="2.4" fill="#2b1b10"/><circle cx="8" cy="-102" r="2.4" fill="#2b1b10"/><path d="M-7 -88 Q0 -95 7 -88" stroke="#2b1b10" stroke-width="2" fill="none"/>`;
     } else {
-      face=`<circle cx="-8" cy="-102" r="2.4" fill="#2b1b10"/><circle cx="8" cy="-102" r="2.4" fill="#2b1b10"/><path d="M-7 -91 Q0 -84 7 -91" stroke="#2b1b10" stroke-width="2" fill="none"/>`;
+      face=`<circle cx="-8" cy="-102" r="2.4" fill="#2b1b10"/><circle cx="8" cy="-102" r="2.4" fill="#2b1b10"/><circle cx="-8.6" cy="-102.8" r=".8" fill="#fff"/><circle cx="7.4" cy="-102.8" r=".8" fill="#fff"/><path d="M-7 -91 Q0 -84 7 -91" stroke="#2b1b10" stroke-width="2" fill="none"/>`;
     }
     const anim = a.still ? "" : (a.anim||"a-bob");
-    const label = a.hideLabel ? "" : `<text x="0" y="14" text-anchor="middle" font-size="12" font-weight="800" fill="#fff" stroke="rgba(0,0,0,.45)" stroke-width="2.6" paint-order="stroke">${L.name}</text>`;
-    return `<g transform="translate(${x},${y}) scale(${S})" class="${anim}">${body}${arms}${head}${face}${label}</g>`;
+    const label = a.hideLabel ? "" : `<text x="0" y="18" text-anchor="middle" font-size="12" font-weight="800" fill="#fff" stroke="rgba(0,0,0,.5)" stroke-width="2.6" paint-order="stroke">${L.name}</text>`;
+    return `<g transform="translate(${x},${y}) scale(${S})" class="${anim}" filter="url(#ash)">${shadow}${body}${arms}${head}${face}${label}</g>`;
   }
 
   const star=(x,y,r=4)=>`<text x="${x}" y="${y}" font-size="${r*5}" fill="#ffe680" class="a-twinkle">✦</text>`;
-  /* 场景背景 */
+  /* 场景背景（多层渐变、云朵、柔光，仿 3D 动画质感） */
   function bg(type){
-    const sky=(c1,c2)=>`<defs><linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${c1}"/><stop offset="1" stop-color="${c2}"/></linearGradient></defs><rect width="960" height="500" fill="url(#sk)"/>`;
-    const sun=(x,y,c="#ffe9a0")=>`<circle cx="${x}" cy="${y}" r="34" fill="${c}" opacity=".85" class="a-glow"/>`;
-    const dunes=(c1,c2)=>`<path d="M0 360 Q160 320 320 358 T640 350 T960 355 L960 500 L0 500 Z" fill="${c1}"/><path d="M0 400 Q200 370 420 405 T960 395 L960 500 L0 500 Z" fill="${c2}"/>`;
-    const grass=`<path d="M0 355 Q180 320 380 352 T960 345 L960 500 L0 500 Z" fill="#8fb562"/><path d="M0 410 Q240 385 500 415 T960 405 L960 500 L0 500 Z" fill="#6f9a4a"/>`;
+    const sky=(c1,c2)=>`<defs><linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${c1}"/><stop offset="1" stop-color="${c2}"/></linearGradient><radialGradient id="sunGlow"><stop offset="0" stop-color="#fff7d6" stop-opacity=".7"/><stop offset="1" stop-color="#fff7d6" stop-opacity="0"/></radialGradient></defs><rect width="960" height="500" fill="url(#sk)"/><g opacity=".5" fill="#fff"><ellipse cx="165" cy="90" rx="64" ry="15"/><ellipse cx="205" cy="82" rx="42" ry="14"/><ellipse cx="560" cy="135" rx="78" ry="14"/><ellipse cx="605" cy="127" rx="46" ry="12"/></g>`;
+    const sun=(x,y,c="#ffe9a0")=>`<circle cx="${x}" cy="${y}" r="98" fill="url(#sunGlow)"/><circle cx="${x}" cy="${y}" r="32" fill="${c}" opacity=".92" class="a-glow"/>`;
+    const dunes=(c1,c2)=>`<path d="M0 360 Q160 320 320 358 T640 350 T960 355 L960 500 L0 500 Z" fill="${c1}"/><path d="M0 360 Q160 320 320 358 T640 350 T960 355" fill="none" stroke="rgba(255,245,210,.4)" stroke-width="3"/><path d="M0 400 Q200 370 420 405 T960 395 L960 500 L0 500 Z" fill="${c2}"/><path d="M0 452 Q240 432 480 455 T960 448 L960 500 L0 500 Z" fill="rgba(0,0,0,.1)"/>`;
+    const grass=`<path d="M0 355 Q180 320 380 352 T960 345 L960 500 L0 500 Z" fill="#8fb562"/><path d="M0 355 Q180 320 380 352 T960 345" fill="none" stroke="rgba(255,250,210,.45)" stroke-width="3"/><path d="M0 410 Q240 385 500 415 T960 405 L960 500 L0 500 Z" fill="#6f9a4a"/><path d="M0 458 Q260 438 520 460 T960 452 L960 500 L0 500 Z" fill="#5c843d"/>`;
     const palm=(x,y)=>`<g transform="translate(${x},${y})"><path d="M0 0 Q-6 -60 4 -110" stroke="#8a6238" stroke-width="9" fill="none"/><path d="M4 -110 Q-40 -130 -60 -105 M4 -110 Q-20 -145 -30 -150 M4 -110 Q45 -140 62 -112 M4 -110 Q30 -150 42 -152 M4 -110 Q0 -155 -4 -158" stroke="#4f8a45" stroke-width="8" stroke-linecap="round" fill="none"/></g>`;
     const pyramid=(x,y,s=1)=>`<g transform="translate(${x},${y}) scale(${s})"><path d="M0 0 L70 -110 L140 0 Z" fill="#dcb976"/><path d="M70 -110 L140 0 L76 0 Z" fill="#b99252"/></g>`;
     const sheep=(x,y)=>`<g transform="translate(${x},${y})" class="a-bob"><ellipse cx="0" cy="0" rx="20" ry="13" fill="#f6f1e4" stroke="#d8cfb8"/><circle cx="18" cy="-6" r="9" fill="#e8dec8"/><circle cx="21" cy="-7" r="1.5" fill="#332"/><rect x="-14" y="9" width="4" height="12" fill="#8a7050"/><rect x="7" y="9" width="4" height="12" fill="#8a7050"/></g>`;
@@ -1500,30 +1469,17 @@ const Anime = (()=>{
     if(type==="cows") return `<g transform="translate(680,360)"><g transform="translate(0,0)"><ellipse cx="0" cy="0" rx="42" ry="24" fill="#f4ede0"/><path d="M-40 -10 Q-58 -20 -62 -4" fill="#f4ede0"/><circle cx="38" cy="-12" r="14" fill="#f4ede0"/><rect x="-28" y="20" width="8" height="22" fill="#d9cdb8"/><rect x="16" y="20" width="8" height="22" fill="#d9cdb8"/></g><text x="108" y="20" font-size="34">➜</text><g transform="translate(190,0)"><ellipse cx="0" cy="0" rx="42" ry="22" fill="#8a6b4a"/><circle cx="38" cy="-12" r="13" fill="#8a6b4a"/><rect x="-28" y="18" width="8" height="22" fill="#6b5036"/><rect x="16" y="18" width="8" height="22" fill="#6b5036"/></g></g>`;
     if(type==="sheaves") return `<g transform="translate(120,395)">${Array.from({length:5},(_,i)=>`<g transform="translate(${i*38},0)"><path d="M0 0 L-14 -55 M0 0 L0 -60 M0 0 L14 -55" stroke="#e0b84e" stroke-width="4" stroke-linecap="round"/><path d="M-16 -30 L16 -30" stroke="#b8862e" stroke-width="4"/></g>`).join("")}</g>`;
     if(type==="cup") return `<text x="690" y="340" font-size="52" class="a-bob">🍇</text>`;
-    if(type==="portal") return `<g transform="translate(480,250)" class="a-glow"><circle r="150" fill="none" stroke="#ffe08a" stroke-width="4" stroke-dasharray="12 10"/><circle r="110" fill="rgba(255,224,138,.18)"/>${star(-120,-90,4)}${star(130,-70,3)}${star(-90,120,3)}${star(110,110,4)}<text x="0" y="20" text-anchor="middle" font-size="72">📖</text></g>`;
     return "";
   }
-  /* 两位小向导（妙妙书味） */
-  function guides(){
-    return `<g opacity=".95">
-      <rect x="16" y="392" width="230" height="92" rx="14" fill="rgba(28,20,44,.78)" stroke="rgba(255,214,110,.45)"/>
-      <text x="30" y="414" font-size="11" fill="#ffd879" font-weight="800">✨ 妙妙书小向导</text>
-      ${charSVG({k:"kid1",x:66,y:472,s:.62,still:true,hideLabel:true})}
-      ${charSVG({k:"kid2",x:126,y:472,s:.62,still:true,hideLabel:true})}
-      <text x="164" y="446" font-size="12" fill="#fff0d0">小约</text>
-      <text x="164" y="466" font-size="12" fill="#fff0d0">小安</text>
-    </g>`;
-  }
 
-  /* 分镜剧本 */
+  /* 分镜剧本（纯《创世记》剧情人物 + 旁白） */
   const SCENES = [
-    {title:"序章 · 翻开妙妙书",ref:"创世记 37 章",theme:"canaan",bg:"canaan",prop:"portal",
-     actors:[{k:"josephBoy",x:480,y:430,pose:"wave"}],
+    {title:"序章 · 迦南的少年",ref:"创世记 37:3",theme:"canaan",bg:"canaan",prop:"",
+     actors:[{k:"jacob",x:340,y:430,pose:"stand"},{k:"josephBoy",x:520,y:430,pose:"wave"}],
      lines:[
-      {w:"旁白",t:"很久很久以前，在迦南地，有一个叫<b>约瑟</b>的少年。他的人生，会带我们走过一段又一段奇妙的路。"},
-      {w:"小约",t:"哇！这本书发光了……我们又要穿越了吗？"},
-      {w:"小安",t:"快看，前面那个穿彩衣的，就是约瑟吧！"},
-      {w:"书灵",t:"翻开下一页，去听听他的第一个梦吧 ✨"}
+      {w:"旁白",t:"在迦南地，住着雅各一家。雅各年老，最疼爱幼子<b>约瑟</b>，给他做了一件华美的彩衣。"},
+      {w:"约瑟",t:"父亲，我梦见了……禾捆、太阳、月亮和星星，都向我下拜。"},
+      {w:"旁白",t:"少年约瑟还不知道，这一路等待他的，是坑、是旷野、是监牢，也是埃及的宝座。"}
      ]},
     {title:"彩衣与星月之梦",ref:"创世记 37:3–11",theme:"canaan",bg:"canaan",prop:"dream",
      actors:[{k:"jacob",x:250,y:430,pose:"stand"},{k:"josephBoy",x:440,y:430,pose:"armsup"},{k:"brother",x:610,y:430,pose:"stand",expr:"angry"},{k:"brother",x:730,y:430,pose:"stand",expr:"angry"}],
@@ -1531,7 +1487,7 @@ const Anime = (()=>{
       {w:"旁白",t:"雅各给约瑟做了一件美丽的<b>彩衣</b>，爱他胜过众子。哥哥们看了，心里越发嫉妒。"},
       {w:"约瑟",t:"我梦见禾捆向我的禾捆下拜，还梦见太阳、月亮和十一颗星都向我下拜……"},
       {w:"哥哥",t:"哼，难道他真要作我们的王吗？",expr:"angry"},
-      {w:"小安",t:"哥哥们脸都沉下来了……这个梦，恐怕要惹出大事。"}
+      {w:"旁白",t:"哥哥们听了他这两个梦，就越发嫉妒他。却不知这梦，日后竟一一应验。"}
      ]},
     {title:"多坍的深坑",ref:"创世记 37:20–28",theme:"sad",bg:"pit",prop:"",
      actors:[{k:"brother",x:250,y:400,pose:"stand",expr:"angry"},{k:"judah",x:350,y:400,pose:"stand"},{k:"josephBoy",x:480,y:448,pose:"stand",expr:"sad",s:.85},{k:"caravan",x:760,y:400,pose:"stand"}],
@@ -1539,7 +1495,7 @@ const Anime = (()=>{
       {w:"旁白",t:"雅各打发约瑟去探望放羊的哥哥们。谁知哥哥们剥了他的彩衣，把他丢进一口<b>空坑</b>。"},
       {w:"犹大",t:"不如把他卖给过路的商队，到底是我们兄弟，别亲手害他。"},
       {w:"约瑟",t:"（坑底抬头）……为什么？父兄们，为什么这样待我？",expr:"sad"},
-      {w:"小约",t:"二十舍客勒银子……就这样，约瑟被带往埃及去了。"}
+      {w:"旁白",t:"于是商队以二十舍客勒银子买了约瑟，把他带往埃及去了。"}
      ]},
     {title:"商队下埃及",ref:"创世记 39:1–6",theme:"egypt",bg:"desert",prop:"camel",
      actors:[{k:"caravan",x:300,y:410,pose:"stand"},{k:"joseph",x:430,y:410,pose:"stand",expr:"sad"},{k:"potiphar",x:640,y:410,pose:"stand"}],
@@ -1555,7 +1511,7 @@ const Anime = (()=>{
       {w:"旁白",t:"约瑟被诬陷下监。铁窗之内，他遇见了愁容满面的<b>酒政</b>与膳长。"},
       {w:"酒政",t:"我梦见葡萄树结了三串葡萄，我榨汁递给法老……这梦是什么意思？"},
       {w:"约瑟",t:"解梦不是出于神吗？三天之内，法老必提你出监，叫你官复原职。"},
-      {w:"小安",t:"后来酒政果然复职，却把约瑟忘了……要再等两年呢。"}
+      {w:"旁白",t:"后来酒政果然复职，却把约瑟忘了，约瑟仍在监里又待了两年。"}
      ]},
     {title:"法老的双梦",ref:"创世记 41:1–36",theme:"royal",bg:"palace",prop:"cows",
      actors:[{k:"pharaoh",x:260,y:420,pose:"stand",expr:"shock"},{k:"joseph",x:470,y:420,pose:"armsup"}],
@@ -1563,7 +1519,7 @@ const Anime = (()=>{
       {w:"旁白",t:"法老梦见七头肥牛被七头瘦牛吞吃、七个饱满麦穗被枯槁麦穗吞尽，无人能解。"},
       {w:"法老",t:"听说你能解梦？快说给我听！",expr:"shock"},
       {w:"约瑟",t:"这是神指示的：埃及必有<b>七个丰年</b>，随后是<b>七个大荒年</b>。当趁丰年储粮！"},
-      {w:"小约",t:"这不就是当年那个梦的应许开始应验了吗！"}
+      {w:"旁白",t:"当年那个少年梦里的应许，就在这宫殿里，一步步开始应验。"}
      ]},
     {title:"七个丰年 · 储粮济荒",ref:"创世记 41:41–57",theme:"royal",bg:"granary",prop:"sheaves",
      actors:[{k:"pharaoh",x:250,y:420,pose:"stand"},{k:"joseph",x:480,y:420,pose:"wave"}],
@@ -1571,7 +1527,7 @@ const Anime = (()=>{
       {w:"旁白",t:"法老立三十岁的约瑟治理全埃及，赐名「撒发那忒巴内亚」，又把亚西纳赐他为妻。"},
       {w:"法老",t:"我派你治理埃及全地，唯独宝座上我比你大。"},
       {w:"约瑟",t:"趁丰年积谷于各城，荒年来时，才能保全这许多人的性命。"},
-      {w:"小安",t:"连迦南闹饥荒时，雅各也叫儿子们下埃及籴粮了！"}
+      {w:"旁白",t:"迦南也闹起饥荒，雅各便打发儿子们下埃及籴粮，没有人知道，那宰相就是他们失散多年的弟弟。"}
      ]},
     {title:"兄弟相认",ref:"创世记 44:18–45:15",theme:"joy",bg:"palace",prop:"",
      actors:[{k:"joseph",x:250,y:420,pose:"stand",expr:"cry"},{k:"judah",x:470,y:420,pose:"bow"},{k:"benjamin",x:620,y:420,pose:"stand",expr:"sad"},{k:"brother",x:740,y:420,pose:"bow"}],
@@ -1579,15 +1535,15 @@ const Anime = (()=>{
       {w:"旁白",t:"哥哥们俯伏在约瑟面前籴粮，却认不出他。犹大甚至愿以自己顶替便雅悯为奴。"},
       {w:"犹大",t:"求我主容仆人代这童子留下，让我父亲不至于悲绝……"},
       {w:"约瑟",t:"（放声大哭）我是约瑟！我的父亲还在吗？不要自责，是神差我在你们以先来，为要保全生命。",expr:"cry"},
-      {w:"小约",t:"当年卖他的哥哥，如今被他这些话全都赦免了……"}
+      {w:"旁白",t:"当年卖他的哥哥们，被他这几句话，全都赦免了。"}
      ]},
     {title:"歌珊团圆 · 宽恕",ref:"创世记 46:29；50:20",theme:"peace",bg:"goshen",prop:"",
      actors:[{k:"jacob",x:280,y:420,pose:"stand",expr:"cry"},{k:"joseph",x:430,y:420,pose:"stand",expr:"cry"},{k:"brother",x:610,y:420,pose:"bow"},{k:"benjamin",x:740,y:420,pose:"wave"}],
      lines:[
       {w:"旁白",t:"雅各带着全家七十口下到埃及。约瑟套车往<b>歌珊</b>去迎接父亲，伏在颈项上哭了许久。"},
       {w:"雅各",t:"我既得见你的面，知道你还在，就是死我也甘心。",expr:"cry"},
-      {w:"约瑟",t:"不要害怕，我岂能代替神呢？你们的意思是要害我，但神的意思原是好的。"},
-      {w:"书灵",t:"从彩衣少年到埃及宰相，约瑟的一生告诉我们：即便在等待里，神也一直看顾 ✨"}
+      {w:"约瑟",t:"不要害怕，我岂能代替神呢？从前你们的意思是要害我，但神的意思原是好的。"},
+      {w:"旁白",t:"为要保全许多人的性命，成就今日的光景。—— 创世记 50:20"}
      ]}
   ];
 
@@ -1597,10 +1553,14 @@ const Anime = (()=>{
   function drawScene(){
     const sc=SCENES[idx];
     Music.setTheme(sc.theme);
-    let svg=`<defs><filter id="ash"><feDropShadow dx="0" dy="4" stdDeviation="3" flood-color="#000" flood-opacity=".3"/></filter></defs>`;
+    let svg=`<defs>
+      <filter id="ash"><feDropShadow dx="0" dy="4" stdDeviation="3" flood-color="#000" flood-opacity=".28"/></filter>
+      <linearGradient id="robeShade" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#000" stop-opacity=".22"/><stop offset=".42" stop-color="#fff" stop-opacity=".18"/><stop offset="1" stop-color="#000" stop-opacity=".2"/></linearGradient>
+      <radialGradient id="skinGrad" cx=".35" cy=".3" r=".75"><stop offset="0" stop-color="#f9dcb6"/><stop offset="1" stop-color="#d9a678"/></radialGradient>
+      <linearGradient id="goldGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe37a"/><stop offset="1" stop-color="#c89024"/></linearGradient>
+    </defs>`;
     svg+=bg(sc.bg)+props(sc.prop);
     (sc.actors||[]).forEach(a=>{svg+=charSVG(a);});
-    svg+=guides();
     $("animeSvg").innerHTML=svg;
     $("sceneBadge").textContent=`第 ${idx+1} / ${SCENES.length} 幕 · ${sc.title}　|　${sc.ref}`;
     $("animeCounter").textContent=`${idx+1}/${SCENES.length}`;
@@ -1632,7 +1592,7 @@ const Anime = (()=>{
     $("subtitleBar").innerHTML = ln.w==="旁白"
       ? `<b>📖 旁白</b>　${ln.t}`
       : `<b style="${whoColor}">${ln.w}</b>　${ln.t}`;
-    $("speechWrap").innerHTML = (ln.w==="旁白"||ln.w==="书灵") ? "" : bubbleFor(ln.w);
+    $("speechWrap").innerHTML = ln.w==="旁白" ? "" : bubbleFor(ln.w);
     const seg=$("animeProgress").querySelectorAll(".seg")[idx];
     if(seg) seg.querySelector("i").style.width=((lineIdx+1)/sc.lines.length*100)+"%";
     if(playing){
@@ -1648,16 +1608,16 @@ const Anime = (()=>{
   function prevScene(){ idx=Math.max(0,idx-1); lineIdx=0; drawScene(); playLine(); }
   function flash(){ const f=$("flash"); f.classList.add("go"); setTimeout(()=>f.classList.remove("go"),60); }
 
+  function start(){
+    if(started) return;
+    started=true;
+    if(!Music.isOn()) Music.start();
+    playing=true; $("animePlay").textContent="⏸";
+    idx=0; lineIdx=0; flash(); drawScene(); playLine();
+  }
   function init(){
-    $("openBook").onclick=()=>{
-      started=true;
-      $("bookCover").style.display="none";
-      $("player").style.display="block";
-      if(!Music.isOn()) Music.start();
-      Music.setTheme(SCENES[0].theme);
-      playing=true; $("animePlay").textContent="⏸";
-      idx=0; lineIdx=0; flash(); drawScene(); playLine();
-    };
+    drawScene();
+    playLine();
     $("animePlay").onclick=()=>{
       playing=!playing; $("animePlay").textContent=playing?"⏸":"▶";
       clearT(); if(playing) playLine();
@@ -1666,7 +1626,7 @@ const Anime = (()=>{
     $("animePrev").onclick=()=>{clearT(); prevScene();};
     $("animeReplay").onclick=()=>{clearT();idx=0;lineIdx=0;playing=true;$("animePlay").textContent="⏸";flash();drawScene();playLine();};
   }
-  return {init};
+  return {init,start};
 })();
 
 /* ============================================================
@@ -1679,6 +1639,7 @@ function switchSec(name){
   document.querySelectorAll("#nav button").forEach(b=>b.classList.toggle("active",b.dataset.sec===name));
   if(name==="scroll") Music.setTheme(EVENTS[curEvent].theme);
   if(name==="game") openLevel(Math.min(curLevel,G.unlocked));
+  if(name==="anime") Anime.start();
   window.scrollTo({top:0,behavior:"smooth"});
 }
 document.querySelectorAll("#nav button").forEach(b=>b.addEventListener("click",()=>{

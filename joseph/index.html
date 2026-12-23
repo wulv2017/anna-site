@@ -288,7 +288,7 @@ footer a{color:var(--gold);text-decoration:none;font-weight:700}
 .modal-box .big{font-size:44px;margin:6px 0 12px}
 .modal-box .sum{text-align:left;background:var(--paper2);border:1px solid var(--line);border-radius:12px;padding:14px;margin:14px 0;font-size:13px;line-height:1.9}
 
-/* ===== 妙妙书动画剧场 ===== */
+/* ===== 圣经动画剧场 ===== */
 .theater{background:#171220;border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden;position:relative}
 .player{background:#171220}
 .screen{position:relative;width:100%;aspect-ratio:960/500;background:#221936;overflow:hidden}
@@ -355,7 +355,7 @@ footer a{color:var(--gold);text-decoration:none;font-weight:700}
   <div class="brand"><span class="sigil">✦</span> 约瑟 · 生平长卷</div>
   <div class="nav" id="nav">
     <button data-sec="scroll" class="active">🗺 生平长卷</button>
-    <button data-sec="anime">🎬 妙妙书动画</button>
+    <button data-sec="anime">🎬 圣经动画</button>
     <button data-sec="game">🎮 闯关游戏</button>
     <button data-sec="cast">👥 人物谱</button>
   </div>
@@ -467,11 +467,11 @@ footer a{color:var(--gold);text-decoration:none;font-weight:700}
   </div>
 </section>
 
-<!-- ================= 妙妙书动画剧场 ================= -->
+<!-- ================= 圣经动画剧场 ================= -->
 <section class="section" id="anime">
   <div class="wrap">
     <div class="game-top">
-      <h2>🎬 妙妙书剧场 · 约瑟历险记</h2>
+      <h2>🎬 圣经动画 · 约瑟历险记</h2>
       <p>以《创世记》为剧本，一幕幕看约瑟从迦南牧童走到埃及宰相。</p>
     </div>
     <div class="theater" id="theater">
@@ -1364,7 +1364,7 @@ document.getElementById("resetGame").addEventListener("click",()=>{
 });
 
 /* ============================================================
-   妙妙书动画剧场：SVG 卡通分镜 + 逐句台词播放
+   圣经动画剧场：SVG 卡通分镜 + 逐句旁白播放
    ============================================================ */
 const Anime = (()=>{
   const LOOK = {
@@ -1596,7 +1596,7 @@ const Anime = (()=>{
     const seg=$("animeProgress").querySelectorAll(".seg")[idx];
     if(seg) seg.querySelector("i").style.width=((lineIdx+1)/sc.lines.length*100)+"%";
     if(playing){
-      const dur=Math.max(2400, Math.min(5200, ln.t.replace(/<[^>]+>/g,"").length*95+1200));
+      const dur=Math.max(4800, Math.min(9500, ln.t.replace(/<[^>]+>/g,"").length*175+2400));
       timer=setTimeout(()=>{lineIdx++; if(lineIdx>=sc.lines.length){ nextScene(); } else { playLine(); }},dur);
     }
   }

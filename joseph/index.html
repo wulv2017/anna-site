@@ -142,6 +142,23 @@ a{color:inherit}
   border-radius:0 8px 8px 0;font-size:13px;color:var(--ink2);margin-top:12px
 }
 .verse b{color:var(--red)}
+.scripture{
+  background:#fffaf0;border:1px solid var(--line);border-left:4px solid var(--gold);
+  border-radius:0 10px 10px 0;padding:13px 16px;margin:12px 0 14px;
+  animation:fade .4s ease
+}
+.scripture .sc-head{
+  font-size:12px;font-weight:900;color:var(--gold);letter-spacing:1px;margin-bottom:8px;
+  display:flex;justify-content:space-between;align-items:center
+}
+.scripture .sc-head .sc-src{font-size:11px;color:var(--ink3);font-weight:700;letter-spacing:0}
+.scripture .sc-line{font-size:14px;line-height:1.9;color:var(--ink);margin-bottom:5px;display:flex;gap:9px}
+.scripture .sc-line:last-of-type{margin-bottom:0}
+.scripture .sc-line .vn{
+  color:var(--red);font-weight:900;font-size:12px;flex:0 0 42px;
+  font-family:Georgia,serif;padding-top:2px
+}
+.scripture .sc-note{font-size:11px;color:var(--ink3);margin-top:9px;border-top:1px dashed var(--line);padding-top:7px}
 .ec-side{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:16px}
 .ec-side h4{font-size:13px;letter-spacing:1px;color:var(--gold);margin-bottom:10px}
 .cast{display:flex;flex-wrap:wrap;gap:8px}
@@ -550,6 +567,95 @@ const EVENTS = [
   }
 ];
 
+/* 每一站对应的圣经经文原文（《创世记》和合本，逐节摘录） */
+const SCRIPTURES = {
+  1:{src:"创世记 37:3–11", lines:[
+    ["37:3","雅各爱约瑟过于爱他的众子，因为约瑟是他年老生的；他给约瑟做了一件彩衣。"],
+    ["37:5","约瑟做了一梦，告诉他哥哥们，他们就越发恨他。"],
+    ["37:7","我们在田里捆禾稼，我的捆起来站着，你们的捆来围着我的捆下拜。"],
+    ["37:9","看哪，我又做了一梦，向日、月与十一颗星都向我下拜。"],
+    ["37:11","哥哥们就嫉妒他；他父亲却把这话存记在心。"]
+  ]},
+  2:{src:"创世记 37:12–22", lines:[
+    ["37:13","雅各对约瑟说：你哥哥们不是在示剑放羊吗？你来，我打发你往他们那里去。"],
+    ["37:14","雅各说：你且去探探你哥哥们和羊群平平安安不，回来报我。于是打发他出希伯仑谷，他就往示剑去了。"],
+    ["37:18","约瑟远远看见他们，他们就彼此商量要杀他。"],
+    ["37:20","来吧，我们把他杀了，丢在一个坑里，就说有猛兽把他吃了。我们且看他的梦将来怎么样。"],
+    ["37:21","流便听见了，要救他脱离他们的手，就说：我们不可害他的性命……不可流他的血。"]
+  ]},
+  3:{src:"创世记 37:23–35", lines:[
+    ["37:23","约瑟到了他哥哥们那里，他们就剥了他的外衣，就是他穿的那件彩衣，"],
+    ["37:24","把他丢在坑里；那坑是空的，里头没有水。"],
+    ["37:27","他到底是我们的兄弟，不可害他……不如把他卖给以实玛利人，手不沾血。众弟兄就听从了。"],
+    ["37:28","讲定二十舍客勒银子，把约瑟卖给以实玛利人。他们就把约瑟带到埃及去了。"],
+    ["37:34","雅各便撕裂衣服，腰间束了麻布，为儿子哀哭了许多日子。"]
+  ]},
+  4:{src:"创世记 39:1–6", lines:[
+    ["39:1","约瑟被带下埃及去。有一个埃及人，是法老的内臣、护卫长波提乏，买去了他。"],
+    ["39:2","约瑟住在他主人埃及人的家中，耶和华与他同在，他就百事顺利。"],
+    ["39:4","约瑟就在主人眼前蒙恩，伺候他主人，并且主人派他管理家务，把一切所有的都交在他手里。"],
+    ["39:5","自从主人派约瑟管理家务和他一切所有的，耶和华就因约瑟的缘故赐福与那埃及人的家。"],
+    ["39:6","波提乏将一切所有的都交在约瑟的手中，除了自己所吃的饭，别的事一概不知。"]
+  ]},
+  5:{src:"创世记 39:7–20", lines:[
+    ["39:7","约瑟主人的妻以目送情给约瑟，说：你与我同寝吧！"],
+    ["39:9","我主人……把一切所有的都交在我手里……我怎么能犯这大恶，得罪神呢？"],
+    ["39:12","妇人拉住约瑟的衣裳，说：你与我同寝吧！约瑟把衣裳丢在妇人手里，跑到外边去了。"],
+    ["39:19","约瑟的主人听见他妻对他所说的……就怒气发作，"],
+    ["39:20","把约瑟下在监里，就是王的囚犯被拘禁的地方。约瑟就在那里坐监。"]
+  ]},
+  6:{src:"创世记 40:1–23", lines:[
+    ["40:5","他们二人同夜各做一梦，各梦都有讲解。"],
+    ["40:8","约瑟说：解梦不是出于神吗？请你们把所梦的告诉我。"],
+    ["40:11","我拿杯在手里，就把葡萄汁挤在法老的杯中，将杯递在他手里。"],
+    ["40:13","三天之内，法老必提你出监，叫你官复原职……"],
+    ["40:23","酒政却不记念约瑟，竟忘了他。"]
+  ]},
+  7:{src:"创世记 41:1–45", lines:[
+    ["41:2","看哪，有七头肥牛从河里上来，在芦荻旁吃草。"],
+    ["41:3","随后又有七头瘦牛从河里上来，站在那七头肥牛旁边，"],
+    ["41:4","那七头瘦牛吃了那七头肥牛……法老就醒了。"],
+    ["41:25","约瑟对法老说：法老的梦乃是一个，神已将所要做的事指示法老了。"],
+    ["41:41","法老又对约瑟说：我派你治理埃及全地。"],
+    ["41:45","法老赐名给约瑟，叫撒发那忒巴内亚，又将安城祭司波提非拉的女儿亚西纳给他为妻。"]
+  ]},
+  8:{src:"创世记 41:46–57；42:1–5", lines:[
+    ["41:46","约瑟见埃及王法老的时候年三十岁。他从法老面前出去，遍行埃及全地。"],
+    ["41:48","约瑟聚敛埃及地七个丰年一切的谷物，把粮食积存在各城里。"],
+    ["41:54","七个荒年就来了……埃及全地就有了饥荒。"],
+    ["41:57","列国的人都往埃及去，到约瑟那里籴粮，因为饥荒甚重。"],
+    ["42:2","我听见埃及有粮，你们可以下去，从那里为我们籴些来，使我们可以存活，不至于死。"]
+  ]},
+  9:{src:"创世记 42:6–24；43:11", lines:[
+    ["42:6","当时治理埃及地的是约瑟；粜粮给那地众民的就是他。约瑟的哥哥们来了，脸伏于地，向他下拜。"],
+    ["42:8","约瑟认得他哥哥们，他们却不认得他。"],
+    ["42:9","约瑟想起从前所做的那两个梦，就对他们说：你们是奸细，来探这地的虚实罢。"],
+    ["42:20","把你们最小的兄弟带到我这里来，你们的言语才信服，你们就不至于死。"],
+    ["42:24","约瑟转身退去，哭了一场，又回来对他们说话……就留下西缅在他们面前。"]
+  ]},
+  10:{src:"创世记 44:18–34；45:1–15", lines:[
+    ["44:33","我仆人便情愿留在这里作我主的奴仆，求你容童子同他哥哥们上去吧。"],
+    ["45:1","约瑟在左右站着的人面前情不自禁，吩咐一声说：人都要离开我出去！"],
+    ["45:2","他就放声大哭，埃及人和法老家中的人都听见了。"],
+    ["45:3","约瑟对他弟兄们说：我是约瑟！我的父亲还在吗？他弟兄们不能回答，都惊慌了。"],
+    ["45:5","现在，不要因为你们把我卖到这里而自忧自恨。这是神差我在你们以先来，为要保全生命。"]
+  ]},
+  11:{src:"创世记 46:28–34；47:7–9", lines:[
+    ["46:28","雅各打发犹大先去见约瑟，请派人引路往歌珊去；于是他们来到歌珊地。"],
+    ["46:29","约瑟套车往歌珊去，迎接他父亲以色列，及至见了面，就伏在父亲的颈项上，哭了许久。"],
+    ["46:30","以色列对约瑟说：我既得见你的面，知道你还在，就是死我也甘心。"],
+    ["47:8","法老问雅各说：你平生的年日是多少呢？"],
+    ["47:9","雅各对法老说：我寄居在世的年日是一百四十七岁……"]
+  ]},
+  12:{src:"创世记 49:29–32；50:14–26", lines:[
+    ["49:29","雅各……嘱咐他们说：我快要归到列祖那里去了，"],
+    ["50:14","约瑟葬了他父亲以后，就和众弟兄……都回埃及去了。"],
+    ["50:20","从前你们的意思是要害我，但神的意思原是好的，要保全许多人的性命，成就今日的光景。"],
+    ["50:22","约瑟和他父亲的眷属都住在埃及。约瑟活了一百一十岁。"],
+    ["50:25","约瑟……说：神必定看顾你们，你们要把我的骸骨从这里搬上去。"]
+  ]}
+};
+
 /* 地图站点：12 个事件按真实地理分布，稍作错位避免遮挡 */
 const MAP_STOPS = [
   {n:1,x:268,y:252,label:"希伯仑"},
@@ -697,6 +803,12 @@ function buildMapNodes(){
 function renderEventCard(){
   const e=EVENTS[curEvent];
   const cast=e.cast.map(k=>{const c=CHARACTERS[k];return `<span class="chip"><span class="av" style="background:${c.color}">${c.emoji}</span>${c.name}</span>`}).join("");
+  const sc=SCRIPTURES[e.n];
+  const scHTML=`<div class="scripture">
+      <div class="sc-head"><span>📖 本站经文 · 发生了什么</span><span class="sc-src">${sc.src}</span></div>
+      ${sc.lines.map(([vn,t])=>`<div class="sc-line"><span class="vn">${vn}</span><span>${t}</span></div>`).join("")}
+      <div class="sc-note"><b>${e.ref}</b>　${e.verse}</div>
+    </div>`;
   document.getElementById("eventCard").innerHTML=`
     <div>
       <div class="ec-tag">
@@ -705,8 +817,8 @@ function renderEventCard(){
         <span class="age">${e.age}</span>
       </div>
       <h3>${e.title}</h3>
-      <p>${e.text}</p>
-      <div class="verse"><b>${e.ref}</b>　${e.verse}</div>
+      ${scHTML}
+      <p><span style="font-size:12px;color:var(--gold);font-weight:800;letter-spacing:1px">故事脉络　</span>${e.text}</p>
     </div>
     <div class="ec-side">
       <h4>🎭 这一站登场的配角</h4>
@@ -735,7 +847,10 @@ function selectEvent(i, user){
   const act=document.querySelector(`.node[data-n="${i+1}"] .ring`);
   if(act){act.setAttribute("stroke","var(--red)");act.setAttribute("stroke-width","3.5");}
   renderEventCard();
-  if(user) Music.sfx("click");
+  if(user){
+    Music.sfx("click");
+    document.getElementById("eventCard").scrollIntoView({behavior:"smooth",block:"nearest"});
+  }
 }
 function stopAuto(){
   if(autoTimer){clearInterval(autoTimer);autoTimer=null;document.getElementById("autoPlay").textContent="▶ 自动巡礼";}

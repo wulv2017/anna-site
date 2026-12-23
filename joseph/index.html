@@ -1459,6 +1459,7 @@ const Anime = (()=>{
     return `<g transform="translate(${x},${y}) scale(${S})" class="${anim}">${body}${arms}${head}${face}${label}</g>`;
   }
 
+  const star=(x,y,r=4)=>`<text x="${x}" y="${y}" font-size="${r*5}" fill="#ffe680" class="a-twinkle">✦</text>`;
   /* 场景背景 */
   function bg(type){
     const sky=(c1,c2)=>`<defs><linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${c1}"/><stop offset="1" stop-color="${c2}"/></linearGradient></defs><rect width="960" height="500" fill="url(#sk)"/>`;
@@ -1468,7 +1469,6 @@ const Anime = (()=>{
     const palm=(x,y)=>`<g transform="translate(${x},${y})"><path d="M0 0 Q-6 -60 4 -110" stroke="#8a6238" stroke-width="9" fill="none"/><path d="M4 -110 Q-40 -130 -60 -105 M4 -110 Q-20 -145 -30 -150 M4 -110 Q45 -140 62 -112 M4 -110 Q30 -150 42 -152 M4 -110 Q0 -155 -4 -158" stroke="#4f8a45" stroke-width="8" stroke-linecap="round" fill="none"/></g>`;
     const pyramid=(x,y,s=1)=>`<g transform="translate(${x},${y}) scale(${s})"><path d="M0 0 L70 -110 L140 0 Z" fill="#dcb976"/><path d="M70 -110 L140 0 L76 0 Z" fill="#b99252"/></g>`;
     const sheep=(x,y)=>`<g transform="translate(${x},${y})" class="a-bob"><ellipse cx="0" cy="0" rx="20" ry="13" fill="#f6f1e4" stroke="#d8cfb8"/><circle cx="18" cy="-6" r="9" fill="#e8dec8"/><circle cx="21" cy="-7" r="1.5" fill="#332"/><rect x="-14" y="9" width="4" height="12" fill="#8a7050"/><rect x="7" y="9" width="4" height="12" fill="#8a7050"/></g>`;
-    const star=(x,y,r=4)=>`<text x="${x}" y="${y}" font-size="${r*5}" fill="#ffe680" class="a-twinkle">✦</text>`;
     switch(type){
       case "canaan": return sky("#8cc9e8","#e8f3d8")+sun(820,90)+grass+`<g opacity=".7"><path d="M40 355 l40 -60 l40 60 M120 355 l50 -70 l50 70" fill="#7a9a62"/></g>`+sheep(150,405)+sheep(215,415)+palm(880,360);
       case "pit": return sky("#d9b98a","#f2dfb8")+sun(780,80)+dunes("#d2ab72","#b98c55")+`<ellipse cx="480" cy="420" rx="95" ry="30" fill="#5c4329"/><ellipse cx="480" cy="415" rx="78" ry="20" fill="#2d2014"/><path d="M402 415 L402 470 M558 415 L558 470" stroke="#7b5a35" stroke-width="6"/>`;

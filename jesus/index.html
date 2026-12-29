@@ -1,0 +1,1207 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>耶稣 · 福音书彩绘手抄本</title>
+<style>
+:root{
+  --vellum:#f5ecd6; --vellum2:#ecdec0; --vellum3:#dec89e;
+  --ink:#2b1f14; --ink2:#5a452d; --ink3:#8b714c;
+  --gold:#b08224; --gold2:#d8b45c; --gold3:#f2dfa0;
+  --lapis:#24447d; --lapis2:#3a63a9;
+  --vermilion:#a43024; --vermilion2:#c14b3c;
+  --emerald:#2c6849; --purple:#5d3b72;
+  --serif:"STSong","Songti SC","SimSun","Noto Serif CJK SC",Georgia,serif;
+  --kai:"STKaiti","Kaiti SC","KaiTi","楷体",var(--serif);
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  font-family:var(--serif); color:var(--ink);
+  background:
+    radial-gradient(ellipse at 18% 8%,rgba(255,250,232,.8),transparent 55%),
+    radial-gradient(ellipse at 88% 92%,rgba(176,130,36,.16),transparent 55%),
+    radial-gradient(ellipse at 50% 50%,rgba(255,255,255,.25),transparent 70%),
+    repeating-linear-gradient(0deg,rgba(139,113,76,.022) 0 2px,transparent 2px 6px),
+    var(--vellum);
+  min-height:100vh; overflow-x:hidden;
+}
+body::before{
+  content:""; position:fixed; inset:0; pointer-events:none; z-index:99; opacity:.2;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='.32'/%3E%3C/svg%3E");
+}
+::selection{background:var(--gold2);color:var(--ink)}
+
+/* ===== 顶部手写本头冠 ===== */
+.crown{
+  max-width:1180px; margin:0 auto; padding:26px 20px 8px; text-align:center; position:relative;
+}
+.ornament{display:flex;align-items:center;justify-content:center;gap:14px;color:var(--gold);font-size:20px;letter-spacing:2px}
+.ornament .line{height:1px;width:110px;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+.ornament svg{width:34px;height:34px}
+.hero-title{
+  font-family:var(--kai); font-size:clamp(38px,6vw,64px); font-weight:700;
+  letter-spacing:.14em; margin:6px 0 2px; color:var(--vermilion);
+  text-shadow:0 1px 0 var(--gold3),0 2px 6px rgba(90,50,20,.15);
+}
+.hero-sub{font-size:15px;color:var(--ink2);letter-spacing:.22em;margin:0 0 4px}
+.hero-meta{font-size:12.5px;color:var(--ink3);letter-spacing:.08em;margin-top:8px}
+.hero-meta b{color:var(--lapis);font-weight:600}
+
+/* ===== 音乐控制条 ===== */
+.musicbar{
+  max-width:1180px;margin:10px auto 0;padding:0 20px;display:flex;justify-content:center;gap:10px;flex-wrap:wrap;align-items:center;
+}
+.mbtn{
+  font-family:var(--serif);cursor:pointer;border:1px solid var(--gold);background:linear-gradient(180deg,var(--vellum),var(--vellum2));
+  color:var(--ink);padding:8px 15px;border-radius:3px;font-size:13px;letter-spacing:.06em;
+  box-shadow:inset 0 0 0 2px rgba(255,255,255,.45),0 2px 5px rgba(80,55,20,.12);transition:.2s;
+}
+.mbtn:hover{border-color:var(--vermilion);color:var(--vermilion)}
+.mbtn.on{background:linear-gradient(180deg,var(--lapis2),var(--lapis));color:#fff;border-color:var(--gold);text-shadow:0 1px 2px rgba(0,0,0,.3)}
+.mbtn button{cursor:pointer}
+.vol{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--ink2)}
+.vol input{width:88px;accent-color:var(--gold);cursor:pointer}
+
+/* ===== 四栏导航：彩绘书签 ===== */
+.tabs{
+  max-width:1180px;margin:18px auto 0;padding:0 20px;display:flex;gap:8px;justify-content:center;flex-wrap:wrap;
+}
+.tab{
+  font-family:var(--kai);cursor:pointer;font-size:17px;letter-spacing:.08em;
+  padding:11px 22px;border:1.5px solid var(--gold);border-radius:4px 4px 0 0;
+  background:linear-gradient(180deg,var(--vellum2),var(--vellum3));color:var(--ink2);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 3px 6px rgba(80,55,20,.12);transition:.2s;position:relative;
+}
+.tab:hover{color:var(--vermilion);transform:translateY(-2px)}
+.tab.active{
+  background:linear-gradient(180deg,var(--vermilion2),var(--vermilion));color:#fff8e6;
+  border-color:var(--gold2);box-shadow:inset 0 0 0 2px rgba(255,235,175,.35),0 4px 10px rgba(120,40,25,.28);
+}
+.tab.active::after{content:"❦";position:absolute;bottom:-13px;left:50%;transform:translateX(-50%);color:var(--gold);font-size:15px}
+
+/* ===== 羊皮纸对开本 ===== */
+.folio{
+  max-width:1180px;margin:0 auto 46px;padding:0 20px;
+}
+.sheet{
+  position:relative;border:2px solid var(--gold);border-radius:5px;
+  background:linear-gradient(120deg,rgba(255,252,240,.75),rgba(236,222,192,.55));
+  box-shadow:inset 0 0 0 4px var(--vellum),inset 0 0 0 5px var(--gold2),0 18px 44px rgba(70,45,15,.2);
+  padding:26px 30px 30px;
+}
+.sheet::before,.sheet::after{
+  content:"❧";position:absolute;color:var(--gold);font-size:22px;line-height:1;
+}
+.sheet::before{top:10px;left:12px}
+.sheet::after{bottom:10px;right:12px;transform:rotate(180deg)}
+.sec{display:none;animation:fade .45s ease}
+.sec.active{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.sec-head{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;border-bottom:1.5px solid var(--gold2);padding-bottom:10px;margin-bottom:20px}
+.sec-head h2{font-family:var(--kai);font-size:26px;color:var(--vermilion);margin:0;letter-spacing:.1em}
+.sec-head .sub{font-size:13px;color:var(--ink3);letter-spacing:.06em}
+.sec-head .rubric{margin-left:auto;font-size:12px;color:var(--lapis);font-style:italic}
+
+/* ===== 圣迹长卷 ===== */
+.scroll-layout{display:grid;grid-template-columns:200px 1fr;gap:20px}
+.timeline{max-height:640px;overflow-y:auto;padding-right:6px;scrollbar-width:thin;scrollbar-color:var(--gold2) transparent}
+.tl-item{
+  cursor:pointer;display:flex;gap:10px;align-items:flex-start;padding:9px 10px;margin-bottom:5px;
+  border-left:3px solid transparent;border-radius:0 4px 4px 0;transition:.2s;position:relative;
+}
+.tl-item:hover{background:rgba(184,137,42,.12)}
+.tl-item.active{background:linear-gradient(90deg,rgba(164,48,36,.14),rgba(184,137,42,.06));border-left-color:var(--vermilion)}
+.tl-num{
+  flex:none;width:26px;height:26px;border-radius:50%;border:1.5px solid var(--gold);
+  display:grid;place-items:center;font-size:12px;color:var(--gold);background:var(--vellum);font-weight:700;
+}
+.tl-item.active .tl-num{background:var(--vermilion);color:#fff5e0;border-color:var(--gold2)}
+.tl-info b{display:block;font-family:var(--kai);font-size:15px;color:var(--ink)}
+.tl-item.active .tl-info b{color:var(--vermilion)}
+.tl-info small{font-size:11.5px;color:var(--ink3)}
+.tl-place{font-size:11px;color:var(--lapis)}
+.auto-row{display:flex;gap:6px;margin-bottom:10px}
+.auto-row .mbtn{flex:1;padding:7px 6px;font-size:12px}
+
+/* 地图 */
+.map-wrap{position:relative;border:2px solid var(--gold2);border-radius:4px;overflow:hidden;background:var(--vellum)}
+#mapSvg{display:block;width:100%;height:auto}
+.map-scrip{
+  width:100%;height:100%;font-family:var(--serif);color:var(--ink);padding:10px 12px;overflow:hidden;
+  background:linear-gradient(160deg,rgba(255,251,238,.96),rgba(238,224,192,.94));
+  border:1.5px solid var(--gold);border-radius:3px;box-shadow:inset 0 0 0 2px rgba(255,255,255,.6),0 2px 8px rgba(60,40,15,.18);
+}
+.ms-head{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--gold2);padding-bottom:5px;margin-bottom:6px;font-size:12px;color:var(--vermilion);font-weight:700}
+.ms-src{color:var(--lapis);font-weight:400;font-size:11px}
+.ms-line{display:flex;gap:6px;font-size:11.3px;line-height:1.55;margin-bottom:4px}
+.ms-line .vn{color:var(--vermilion);font-weight:700;flex:none}
+.ms-line .tx{color:var(--ink)}
+.ms-more{font-size:10.5px;color:var(--ink3);text-align:right;margin-top:4px;font-style:italic}
+#jesusMarker{transition:transform 2.2s cubic-bezier(.32,0,.24,1)}
+.mp-dot{cursor:pointer;transition:.2s}
+.mp-dot:hover circle.outer{stroke:var(--vermilion);stroke-width:3}
+.mp-dot.active circle.outer{fill:var(--vermilion);stroke:var(--gold3)}
+.mp-dot.active text.num{fill:#fff5e0}
+
+/* 事件卡 */
+.event-card{margin-top:18px;border:1.5px solid var(--gold2);border-radius:4px;padding:20px 24px;background:linear-gradient(180deg,rgba(255,252,242,.9),rgba(240,229,203,.75));position:relative}
+.event-card::first-letter{}
+.e-top{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:8px}
+.e-badge{font-family:var(--kai);font-size:13px;background:var(--lapis);color:#fff6e2;padding:3px 11px;border-radius:2px;letter-spacing:.08em;border:1px solid var(--gold2)}
+.e-yr{font-size:12px;color:var(--ink3)}
+.e-place{font-size:12px;color:var(--emerald);font-weight:600}
+.e-title{font-family:var(--kai);font-size:27px;color:var(--vermilion);margin:4px 0 10px;letter-spacing:.06em}
+.e-text{font-size:14.5px;line-height:1.95;color:var(--ink);margin:0 0 14px;text-indent:2em}
+.e-text::first-letter{font-family:var(--kai);font-size:30px;color:var(--vermilion);float:left;line-height:1;margin:2px 6px 0 0}
+.scripture-box{border-left:3px solid var(--gold);background:rgba(184,137,42,.09);padding:12px 16px;border-radius:0 4px 4px 0}
+.scripture-box .sb-head{font-size:12.5px;color:var(--lapis);font-weight:700;margin-bottom:7px;letter-spacing:.05em}
+.sc-line{display:flex;gap:8px;font-size:13.5px;line-height:1.85;margin-bottom:4px}
+.sc-line .vn{color:var(--vermilion);font-weight:700;flex:none;min-width:52px}
+.e-cast{margin-top:12px;font-size:12px;color:var(--ink3);display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.e-cast span{background:rgba(44,104,73,.1);border:1px solid rgba(44,104,73,.3);color:var(--emerald);padding:2px 8px;border-radius:2px}
+.e-note{margin-top:9px;font-size:12.5px;color:var(--ink2);font-style:italic;border-top:1px dashed var(--gold2);padding-top:8px}
+.e-nav{display:flex;justify-content:space-between;gap:10px;margin-top:16px}
+.e-nav .mbtn{min-width:118px}
+
+/* ===== 彩绘圣剧 ===== */
+.anime-stage{position:relative;border:3px solid var(--gold);border-radius:4px;overflow:hidden;box-shadow:inset 0 0 0 3px var(--vellum),0 10px 30px rgba(60,40,15,.25);background:#1d1710}
+#animeSvg{display:block;width:100%;height:auto}
+.subtitle-bar{
+  margin-top:0;background:linear-gradient(180deg,#2b2015,#1d150d);color:#f6ead0;
+  border:1.5px solid var(--gold);border-top:none;border-radius:0 0 4px 4px;padding:16px 24px;min-height:82px;
+  display:flex;flex-direction:column;justify-content:center;
+}
+.sub-title{font-family:var(--kai);font-size:15px;color:var(--gold2);letter-spacing:.12em;margin-bottom:5px}
+.sub-line{font-size:15.5px;line-height:1.7;letter-spacing:.03em}
+.sub-line b{color:var(--gold3)}
+.anime-ctrl{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:14px}
+.anime-dots{display:flex;gap:6px;justify-content:center;margin-top:12px;flex-wrap:wrap}
+.adot{width:11px;height:11px;border-radius:50%;border:1px solid var(--gold);background:var(--vellum2);cursor:pointer;transition:.2s}
+.adot.active{background:var(--vermilion);transform:scale(1.25)}
+
+/* ===== 灵程试炼 ===== */
+.game-top{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-bottom:16px}
+.stat{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--ink2);border:1px solid var(--gold2);border-radius:3px;padding:6px 12px;background:rgba(255,252,240,.7)}
+.stat b{color:var(--vermilion);font-size:15px}
+.stat .ico{font-size:15px}
+.gauge{flex:1;min-width:160px;height:9px;background:var(--vellum3);border:1px solid var(--gold);border-radius:5px;overflow:hidden;max-width:240px}
+.gauge i{display:block;height:100%;background:linear-gradient(90deg,var(--gold),var(--vermilion));width:0;transition:width .5s}
+.q-card{border:1.5px solid var(--gold2);border-radius:4px;padding:22px 26px;background:rgba(255,252,240,.85);min-height:300px}
+.q-kicker{font-size:12px;color:var(--lapis);letter-spacing:.1em;margin-bottom:6px}
+.q-title{font-family:var(--kai);font-size:22px;color:var(--vermilion);margin:0 0 14px}
+.q-desc{font-size:14px;line-height:1.8;color:var(--ink2);margin:0 0 16px}
+.opts{display:grid;gap:9px}
+.opt{
+  cursor:pointer;text-align:left;font-family:var(--serif);font-size:14.5px;line-height:1.6;
+  padding:11px 15px;border:1.5px solid var(--gold2);border-radius:3px;background:var(--vellum);
+  color:var(--ink);transition:.18s;display:flex;gap:10px;align-items:center;
+}
+.opt:hover:not(.lock){border-color:var(--vermilion);background:rgba(164,48,36,.06);transform:translateX(3px)}
+.opt .key{width:24px;height:24px;flex:none;border-radius:50%;border:1px solid var(--gold);display:grid;place-items:center;font-size:12px;color:var(--gold);font-weight:700}
+.opt.ok{border-color:var(--emerald);background:rgba(44,104,73,.16);color:var(--emerald);font-weight:600}
+.opt.ok .key{background:var(--emerald);color:#fff;border-color:var(--emerald)}
+.opt.no{border-color:var(--vermilion);background:rgba(164,48,36,.12);color:var(--vermilion)}
+.opt.no .key{background:var(--vermilion);color:#fff;border-color:var(--vermilion)}
+.opt.lock{cursor:default}
+.feedback{margin-top:14px;font-size:13.5px;line-height:1.7;padding:10px 14px;border-radius:3px;display:none}
+.feedback.show{display:block}
+.feedback.good{background:rgba(44,104,73,.12);border-left:3px solid var(--emerald);color:#1f5038}
+.feedback.bad{background:rgba(164,48,36,.1);border-left:3px solid var(--vermilion);color:#7d241b}
+.q-foot{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:16px}
+.q-foot .mbtn{min-width:110px}
+.hint{font-size:12px;color:var(--ink3);font-style:italic}
+/* 配对 & 小游戏 */
+.match-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:8px}
+.match-col{display:grid;gap:8px}
+.match-h{font-size:12px;color:var(--lapis);letter-spacing:.08em;margin-bottom:2px}
+.mitem{cursor:pointer;padding:10px 13px;border:1.5px solid var(--gold2);border-radius:3px;background:var(--vellum);font-size:13.5px;transition:.18s}
+.mitem:hover:not(.done){border-color:var(--vermilion)}
+.mitem.sel{background:var(--lapis);color:#fff5e0;border-color:var(--gold2)}
+.mitem.done{background:rgba(44,104,73,.14);border-color:var(--emerald);color:var(--emerald);cursor:default}
+.loaves{display:flex;gap:18px;justify-content:center;flex-wrap:wrap;margin:12px 0}
+.loaf{font-size:40px;cursor:pointer;padding:8px 12px;border:2px solid transparent;border-radius:8px;transition:.2s;filter:drop-shadow(0 3px 4px rgba(80,50,20,.2))}
+.loaf:hover{transform:scale(1.12)}
+.loaf.used{opacity:.28;transform:scale(.8);cursor:default}
+.loaf.glow{border-color:var(--gold2);background:rgba(242,223,160,.45)}
+.step-list{display:grid;gap:7px;margin-top:10px}
+.step{display:flex;align-items:center;gap:10px;font-size:13.5px;padding:8px 12px;border:1px dashed var(--gold2);border-radius:3px;color:var(--ink3)}
+.step.cur{border:1.5px solid var(--vermilion);color:var(--vermilion);background:rgba(164,48,36,.07);font-weight:600}
+.step.done{border-color:var(--emerald);color:var(--emerald)}
+.result{text-align:center;padding:20px}
+.result .seal{font-size:56px;color:var(--gold);margin-bottom:8px}
+.result h3{font-family:var(--kai);font-size:28px;color:var(--vermilion);margin:6px 0}
+.result p{font-size:14.5px;line-height:1.9;color:var(--ink2);max-width:560px;margin:8px auto}
+
+/* ===== 圣卷人物 ===== */
+.cast-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(238px,1fr));gap:14px}
+.cast-card{
+  cursor:pointer;border:1.5px solid var(--gold2);border-radius:4px;padding:14px 16px;
+  background:linear-gradient(160deg,rgba(255,252,240,.9),rgba(238,224,192,.72));transition:.22s;position:relative;
+}
+.cast-card:hover{transform:translateY(-3px);border-color:var(--vermilion);box-shadow:0 8px 20px rgba(80,50,20,.16)}
+.cast-top{display:flex;align-items:center;gap:11px;margin-bottom:7px}
+.cast-ico{width:42px;height:42px;flex:none;border-radius:50%;border:2px solid var(--gold);display:grid;place-items:center;font-size:21px;background:radial-gradient(circle at 35% 30%,var(--gold3),var(--vellum3));box-shadow:inset 0 0 0 2px rgba(255,255,255,.5)}
+.cast-name{font-family:var(--kai);font-size:18px;color:var(--vermilion);line-height:1.2}
+.cast-role{font-size:11.5px;color:var(--lapis);margin-top:2px}
+.cast-brief{font-size:12.5px;line-height:1.7;color:var(--ink2)}
+.cast-detail{display:none;margin-top:9px;padding-top:9px;border-top:1px dashed var(--gold2);font-size:12.5px;line-height:1.75;color:var(--ink)}
+.cast-card.open .cast-detail{display:block}
+.cast-detail .v{color:var(--emerald);font-style:italic}
+.cast-station{font-size:11px;color:var(--ink3);margin-top:6px}
+
+/* ===== 页脚 ===== */
+.foot{max-width:1180px;margin:0 auto;padding:18px 20px 40px;text-align:center;color:var(--ink3);font-size:12.5px;line-height:1.9;border-top:1px solid var(--gold2)}
+.foot .fl{color:var(--gold);font-size:16px;letter-spacing:6px}
+.foot b{color:var(--lapis)}
+@media(max-width:820px){
+  .scroll-layout{grid-template-columns:1fr}
+  .timeline{max-height:190px;display:flex;gap:8px;overflow-x:auto;overflow-y:hidden;padding-bottom:6px}
+  .tl-item{min-width:132px;border-left:none;border-bottom:3px solid transparent;border-radius:4px}
+  .tl-item.active{border-bottom-color:var(--vermilion)}
+  .sheet{padding:20px 16px 24px}
+  .match-grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<header class="crown">
+  <div class="ornament">
+    <span class="line"></span>
+    <svg viewBox="0 0 40 40" aria-hidden="true">
+      <circle cx="20" cy="20" r="17" fill="none" stroke="#b08224" stroke-width="1.5"/>
+      <circle cx="20" cy="20" r="14" fill="none" stroke="#d8b45c" stroke-width="1" stroke-dasharray="2 3"/>
+      <path d="M20 7 L20 33 M12 16 L28 16" stroke="#a43024" stroke-width="2.4" stroke-linecap="round"/>
+      <path d="M20 7 q3 3 0 6 q-3-3 0-6 M20 7 q-3 3 0 6 q3-3 0-6" fill="#d8b45c"/>
+    </svg>
+    <span class="line"></span>
+  </div>
+  <h1 class="hero-title">耶 稣 · 福 音 书 彩 绘 手 抄 本</h1>
+  <p class="hero-sub">从伯利恒的马槽，到橄榄山的晨光</p>
+  <p class="hero-meta">四福音书合参 · 十二站圣迹长卷 · 彩绘圣剧 · 灵程试炼 &nbsp;|&nbsp; 编纂 <b>Anna2017</b> · <b>Anna20170124@163.com</b></p>
+</header>
+
+<div class="musicbar">
+  <button class="mbtn" id="musicToggle">♪ 开启圣咏配乐</button>
+  <button class="mbtn" id="modeToggle">调式：多利亚</button>
+  <label class="vol">音量 <input type="range" id="vol" min="0" max="100" value="45"></label>
+</div>
+
+<nav class="tabs">
+  <button class="tab active" data-sec="scroll">📜 圣迹长卷</button>
+  <button class="tab" data-sec="anime">🎨 彩绘圣剧</button>
+  <button class="tab" data-sec="game">⚔ 灵程试炼</button>
+  <button class="tab" data-sec="cast">👥 圣卷人物</button>
+</nav>
+
+<div class="folio">
+<div class="sheet">
+
+<!-- ============ 圣迹长卷 ============ -->
+<section class="sec active" id="sec-scroll">
+  <div class="sec-head">
+    <h2>📜 圣迹长卷</h2>
+    <span class="sub">十二站圣迹 · 事件发展与地理变迁并存</span>
+    <span class="rubric">In principio erat Verbum</span>
+  </div>
+  <div class="scroll-layout">
+    <div>
+      <div class="auto-row">
+        <button class="mbtn" id="autoBtn">▶ 自动巡礼</button>
+        <button class="mbtn" id="resetBtn">↺ 重置</button>
+      </div>
+      <div class="timeline" id="timeline"></div>
+    </div>
+    <div>
+      <div class="map-wrap">
+        <svg id="mapSvg" viewBox="0 0 1040 560" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <radialGradient id="sea" cx="40%" cy="35%" r="80%">
+              <stop offset="0%" stop-color="#5d86b8"/><stop offset="100%" stop-color="#2b4c7c"/>
+            </radialGradient>
+            <linearGradient id="land" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#f6ecd4"/><stop offset="100%" stop-color="#e5d1a8"/>
+            </linearGradient>
+            <filter id="soft"><feDropShadow dx="0" dy="2" stdDeviation="2" flood-color="#4a3215" flood-opacity=".35"/></filter>
+            <pattern id="waves" width="26" height="18" patternUnits="userSpaceOnUse">
+              <path d="M0 9 q6.5 -6 13 0 t13 0" fill="none" stroke="#a8c6e6" stroke-width="1" opacity=".45"/>
+            </pattern>
+          </defs>
+          <!-- 羊皮纸底 -->
+          <rect x="0" y="0" width="1040" height="560" fill="url(#land)"/>
+          <rect x="8" y="8" width="1024" height="544" fill="none" stroke="#b08224" stroke-width="2"/>
+          <rect x="14" y="14" width="1012" height="532" fill="none" stroke="#d8b45c" stroke-width="1" stroke-dasharray="5 4"/>
+          <!-- 地中海 -->
+          <path d="M16 16 L250 16 Q210 120 175 200 Q140 280 120 400 Q100 500 60 544 L16 544 Z" fill="url(#sea)"/>
+          <path d="M16 16 L250 16 Q210 120 175 200 Q140 280 120 400 Q100 500 60 544 L16 544 Z" fill="url(#waves)"/>
+          <!-- 加利利海 -->
+          <ellipse cx="500" cy="158" rx="24" ry="34" fill="url(#sea)"/>
+          <ellipse cx="500" cy="158" rx="24" ry="34" fill="url(#waves)"/>
+          <!-- 约旦河 -->
+          <path d="M512 120 Q535 180 540 235 Q548 285 590 330 Q620 370 640 430" fill="none" stroke="#4f7db3" stroke-width="4" stroke-linecap="round" opacity=".75"/>
+          <path d="M512 120 Q535 180 540 235 Q548 285 590 330 Q620 370 640 430" fill="none" stroke="#a8c6e6" stroke-width="1.4" stroke-dasharray="6 6"/>
+          <!--  decorations -->
+          <g fill="#8b714c" opacity=".55" font-family="Georgia,serif" font-style="italic">
+            <text x="52" y="300" font-size="17" transform="rotate(-90 52 300)">MARE · MEDITERRANEUM</text>
+            <text x="466" y="120" font-size="10">加利利海</text>
+          </g>
+          <g fill="#6b5330" opacity=".45">
+            <path d="M300 120 l6 -12 l6 12 z M322 130 l5 -10 l5 10 z M620 150 l7 -14 l7 14 z"/>
+            <path d="M250 500 q10 -12 20 0 q-10 -6 -20 0 M280 510 q10 -12 20 0 q-10 -6 -20 0"/>
+          </g>
+          <!-- 耶路撒冷城墙示意 -->
+          <g transform="translate(455,335)" opacity=".8">
+            <rect x="-15" y="-10" width="30" height="20" fill="none" stroke="#a43024" stroke-width="1.6" stroke-dasharray="4 2"/>
+            <path d="M-15 -10 l4 -5 l4 5 l4 -5 l4 5 l4 -5 l4 5 l4 -5 l4 5" fill="none" stroke="#a43024" stroke-width="1.4"/>
+          </g>
+          <text x="470" y="352" font-size="11" fill="#a43024" font-family="Georgia,serif" font-style="italic">Hierosolyma</text>
+          <!-- 行程路线 -->
+          <path id="routePath" d="M430 385 L215 440 L395 165 L525 230 L620 260 L455 195 L495 160 L575 115 L455 335 L350 300 L430 275 L530 290"
+            fill="none" stroke="#a43024" stroke-width="2.2" stroke-dasharray="7 6" opacity=".72"/>
+          <!-- 站点由 JS 注入 -->
+          <g id="mapStops"></g>
+          <!-- 耶稣行迹 marker -->
+          <g id="jesusMarker" filter="url(#soft)" style="transform:translate(430px,385px)">
+            <circle r="18" fill="#f2dfa0" opacity=".55"/>
+            <circle r="12" fill="none" stroke="#a43024" stroke-width="2"/>
+            <circle r="7" fill="#a43024"/>
+            <path d="M0 -5 L0 5 M-4 -1.5 L4 -1.5" stroke="#fff5e0" stroke-width="2.2" stroke-linecap="round"/>
+          </g>
+          <!-- 缩略经文框 -->
+          <foreignObject x="690" y="46" width="336" height="204">
+            <div xmlns="http://www.w3.org/1999/xhtml" class="map-scrip" id="mapScripture"></div>
+          </foreignObject>
+          <!-- 罗盘玫瑰 -->
+          <g transform="translate(860,410)" opacity=".85">
+            <circle r="42" fill="none" stroke="#b08224" stroke-width="1.5"/>
+            <circle r="34" fill="none" stroke="#d8b45c" stroke-width="1" stroke-dasharray="2 3"/>
+            <path d="M0 -38 L8 -8 L38 0 L8 8 L0 38 L-8 8 L-38 0 L-8 -8 Z" fill="#d8b45c" stroke="#b08224" stroke-width="1"/>
+            <path d="M0 -38 L8 -8 L0 0 Z M0 38 L-8 8 L0 0 Z" fill="#a43024"/>
+            <text x="0" y="-45" text-anchor="middle" font-size="12" fill="#a43024" font-family="Georgia,serif">N</text>
+            <text x="0" y="56" text-anchor="middle" font-size="11" fill="#8b714c" font-family="Georgia,serif">S</text>
+            <text x="52" y="4" text-anchor="middle" font-size="11" fill="#8b714c" font-family="Georgia,serif">E</text>
+            <text x="-52" y="4" text-anchor="middle" font-size="11" fill="#8b714c" font-family="Georgia,serif">W</text>
+          </g>
+          <g font-size="11" fill="#8b714c" font-family="Georgia,serif" font-style="italic">
+            <text x="700" y="300">❦ Tabula Sancta</text>
+            <text x="700" y="320">加利利 · 撒玛利亚 · 犹大</text>
+            <text x="700" y="340">依四福音书行程绘制</text>
+          </g>
+          <g transform="translate(720,470)" font-size="11" fill="#5a452d" font-family="var(--serif)">
+            <circle cx="0" cy="0" r="7" fill="#a43024" stroke="#f2dfa0"/><text x="14" y="4">当前驻足</text>
+            <circle cx="0" cy="24" r="7" fill="#f5ecd6" stroke="#b08224" stroke-width="2"/><text x="14" y="28">圣迹站点（可点）</text>
+          </g>
+        </svg>
+      </div>
+      <div class="event-card" id="eventCard"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 彩绘圣剧 ============ -->
+<section class="sec" id="sec-anime">
+  <div class="sec-head">
+    <h2>🎨 彩绘圣剧</h2>
+    <span class="sub">古卷圣像分镜 · 纯旁白叙述 · 每幕久驻</span>
+    <span class="rubric">Vita Christi in imaginibus</span>
+  </div>
+  <div class="anime-stage">
+    <svg id="animeSvg" viewBox="0 0 900 510" xmlns="http://www.w3.org/2000/svg"></svg>
+    <div class="subtitle-bar">
+      <div class="sub-title" id="animeTitle"></div>
+      <div class="sub-line" id="animeLine"></div>
+    </div>
+  </div>
+  <div class="anime-ctrl">
+    <button class="mbtn" id="animePrev">◀ 上一幕</button>
+    <button class="mbtn" id="animePlay">⏸ 暂停</button>
+    <button class="mbtn" id="animeNext">下一幕 ▶</button>
+  </div>
+  <div class="anime-dots" id="animeDots"></div>
+</section>
+
+<!-- ============ 灵程试炼 ============ -->
+<section class="sec" id="sec-game">
+  <div class="sec-head">
+    <h2>⚔ 灵程试炼</h2>
+    <span class="sub">十关圣迹问答 · 配对 · 五饼二鱼分饼</span>
+    <span class="rubric">Probatio fidei</span>
+  </div>
+  <div class="game-top">
+    <div class="stat"><span class="ico">❤</span>仁爱 <b id="stLove">0</b></div>
+    <div class="stat"><span class="ico">✦</span>权能 <b id="stPower">0</b></div>
+    <div class="stat"><span class="ico">✝</span>谦卑 <b id="stHumble">0</b></div>
+    <div class="stat"><span class="ico">🕊</span>信德 <b id="stFaith">0</b></div>
+    <div class="gauge"><i id="gameGauge"></i></div>
+    <span class="stat" style="border:none;background:none">第 <b id="gameStep">1</b> / 10 关</span>
+  </div>
+  <div class="q-card" id="qCard"></div>
+</section>
+
+<!-- ============ 圣卷人物 ============ -->
+<section class="sec" id="sec-cast">
+  <div class="sec-head">
+    <h2>👥 圣卷人物</h2>
+    <span class="sub">福音书里的十二位同行者 · 点开细读</span>
+    <span class="rubric">Testes et comites</span>
+  </div>
+  <div class="cast-grid" id="castGrid"></div>
+</section>
+
+</div>
+</div>
+
+<footer class="foot">
+  <div class="fl">✠ ❦ ✠</div>
+  <div>经文引自《圣经》和合本 · 圣迹依马太、马可、路加、约翰四福音书合参编纂</div>
+  <div>编纂与制作：<b>Anna2017</b> · <b>Anna20170124@163.com</b> · 愿这卷彩绘手抄本，伴你走过从马槽到空坟墓的路</div>
+</footer>
+
+<script>
+/* ================= 十二站圣迹 ================= */
+const EVENTS=[
+  {n:1,yr:"约公元前4年",age:"婴孩",place:"伯利恒",x:430,y:385,theme:"降生",title:"马槽里的救主",
+   text:"凯撒奥古斯都下诏普查户口，约瑟带着临产的马利亚从拿撒勒回到祖籍伯利恒。客店里没有地方，马利亚便在马槽里生了头胎的儿子。当夜，耶和华的使者向野地里的牧羊人报大喜的信息，说大卫城里生了救主，就是主基督；众天兵同声赞美，东方博士也循着星来到，献上黄金、乳香与没药。",
+   ref:"路加福音 2:7,10-11；马太福音 2:11",cast:["马利亚","约瑟","牧羊人","东方博士"],
+   note:"「道成了肉身，住在我们中间」——救主以最卑微的姿态进入人间。"},
+  {n:2,yr:"约公元前4年",age:"婴孩",place:"埃及",x:215,y:440,theme:"避难",title:"夜奔埃及地",
+   text:"希律王听见有孩子生下来作犹太人的王，心中不安，差人将伯利恒城内外两岁以下的男孩尽行杀戮。耶和华的使者在梦中吩咐约瑟，连夜带着孩子和母亲逃往埃及，直住到希律死了。这应验了先知何西阿的话：「我从埃及召出我的儿子来。」",
+   ref:"马太福音 2:13-15",cast:["约瑟","马利亚","希律"],
+   note:"连逃亡也落在圣经的预言里；神在暗夜中仍保守他的爱子。"},
+  {n:3,yr:"约公元前1年",age:"少年",place:"拿撒勒",x:395,y:165,theme:"成长",title:"拿撒勒的隐秘岁月",
+   text:"希律死后，约瑟一家返回以色列地，因怕亚基老作王，便往加利利的拿撒勒居住。孩子在木匠家里渐渐长大，强健起来，充满智慧，又有神的恩在他身上。十二岁那年，父母在耶路撒冷圣殿寻回他，他反问：「岂不知我应当以我父的事为念吗？」",
+   ref:"路加福音 2:40,49,52",cast:["马利亚","约瑟"],
+   note:"三十年的安静预备，为的是让公开事工在父所定的时候显明。"},
+  {n:4,yr:"约公元30年",age:"约30岁",place:"约旦河",x:525,y:230,theme:"受洗",title:"约旦河的水与鸽",
+   text:"耶稣从加利利来到约旦河，要受施洗约翰的洗。约翰起初拦阻，说反倒需要受他的洗，耶稣答：「你暂且许我，因为我们理当这样尽诸般的义。」受洗上来时，天忽然开了，神的灵仿佛鸽子降下落在他身上，天上有声音说：「这是我的爱子，我所喜悦的。」",
+   ref:"马太福音 3:13-17",cast:["施洗约翰"],
+   note:"弥赛亚公开事工的起点，是谦卑地站进悔改者的水池。"},
+  {n:5,yr:"约公元30年",age:"约30岁",place:"旷野",x:620,y:260,theme:"试探",title:"旷野四十昼夜",
+   text:"耶稣被圣灵引到旷野，禁食四十昼夜，后来就饿了。试探者来，叫他把石头变成食物、从殿顶跳下、拜他得万国荣华，耶稣都以「经上记着说」回应。最后他说：「撒但，退去吧！当拜主你的神，单要侍奉他。」于是天使来伺候他。",
+   ref:"马太福音 4:1-11",cast:["天使"],
+   note:"旷野的得胜，不是靠奇迹，而是靠顺服父的话。"},
+  {n:6,yr:"约公元30年",age:"约30岁",place:"迦拿",x:455,y:195,theme:"神迹",title:"迦拿婚宴的头一件神迹",
+   text:"加利利的迦拿有娶亲的筵席，耶稣与门徒同去。酒用尽了，马利亚对管筵席的说「他告诉你们什么，你们就照着办」。六口石缸照犹太人洁净的规矩摆着，耶稣吩咐仆人盛满水，舀给管筵席的，竟成了好酒。这是耶稣所行的头一件神迹，显出他的荣耀，门徒就信他了。随后他沿加利利海呼召彼得、安得烈、雅各、约翰跟从他。",
+   ref:"约翰福音 2:1-11；马太福音 4:18-22",cast:["马利亚","彼得","安得烈","雅各","约翰"],
+   note:"「你倒把好酒留到如今」——旧约的洁净之水，成了新约欢宴之酒。"},
+  {n:7,yr:"约公元31年",age:"约31岁",place:"加利利海",x:495,y:160,theme:"供给",title:"五饼二鱼与海上行走",
+   text:"众人跟到旷野，门徒说「我们这里只有五个饼、两条鱼」。耶稣拿起饼和鱼，望天祝谢，擘开递给门徒分给众人，五千男丁吃饱，零碎装满十二个篮子。夜里门徒渡海遇风浪，耶稣在第四更天踏海而来，说：「你们放心！是我，不要怕！」彼得也走下水面，却因见风就怕，主伸手拉住他。",
+   ref:"马太福音 14:13-33",cast:["彼得","众门徒"],
+   note:"五饼二鱼显出权能，踏海而来显出同在；一饭一浪皆是恩典。"},
+  {n:8,yr:"约公元32年",age:"约32岁",place:"该撒利亚腓立比",x:575,y:115,theme:"认信",title:"磐石上的认信与变像",
+   text:"耶稣问门徒「人说我是谁」，彼得答：「你是基督，是永生神的儿子。」耶稣说这不是属血肉指示他，乃是天上的父指示的，并应许把天国的钥匙给他。六日后，耶稣带彼得、雅各、约翰上一座高山，在他们面前变了形像，脸面明亮如日头，衣裳洁白如光，摩西与以利亚同他说话，云中有声音说：「这是我的爱子，我所喜悦的，你们要听他！」",
+   ref:"马太福音 16:13-28；17:1-8",cast:["彼得","雅各","约翰","摩西","以利亚"],
+   note:"认信是恩典的启示；荣耀的山巅，通往的是十字架的山谷。"},
+  {n:9,yr:"约公元33年",age:"约33岁",place:"耶路撒冷",x:455,y:335,theme:"荣入",title:"骑驴进入圣城",
+   text:"耶稣快到耶路撒冷，打发两个门徒去牵一匹驴驹和驴，说「主要用它」。门徒铺衣服在驴上，耶稣骑着进去，正是应验撒迦利亚书「你的王来到你这里，温柔地骑着驴」。众人把衣服和棕树枝铺在路上，前后呼喊：「和散那归于大卫的子孙！奉主名来的，是应当称颂的！」",
+   ref:"马太福音 21:1-11；撒迦利亚书 9:9",cast:["众门徒","群众"],
+   note:"君王不以刀剑，却以温柔进入自己的城；赞美的呼声，数日后转为呼喊。"},
+  {n:10,yr:"约公元33年",age:"约33岁",place:"客西马尼",x:350,y:300,theme:"祷告",title:"楼上的晚餐与园中的祷告",
+   text:"逾越节筵席上，耶稣拿起饼祝谢擘开说「这是我的身体」，又端起杯说「这是我立约的血，为多人流出来，使罪得赦」。饭后他们往橄榄山旁的客西马尼园去，耶稣俯伏祷告：「我父啊，倘若可行，求你叫这杯离开我；然而，不要照我的意思，只要照你的意思。」门徒却都睡着了。",
+   ref:"马太福音 26:17-46",cast:["十二门徒","彼得","雅各","约翰"],
+   note:"最深的孤独里，他仍把意志交托给父——「父啊，愿你的旨意成就」。"},
+  {n:11,yr:"约公元33年",age:"约33岁",place:"各各他",x:430,y:275,theme:"受难",title:"各各他的十字架",
+   text:"耶稣被带到处以十字架的各各他，兵丁给他喝苦胆调的醋，把他的衣服拈阄分了。约在申初，他大声喊：「以利！以利！拉马撒巴各大尼？」就是「我的神！我的神！为什么离弃我？」殿里的幔子从上到下裂为两半，地震石裂。耶稣又大声喊叫，灵就交托了父；百夫长和众人见这般情形，就惧怕说：「这真是神的儿子了！」",
+   ref:"马太福音 27:32-56；路加福音 23:46",cast:["百夫长","抹大拉的马利亚","马利亚","约翰"],
+   note:"裂开的幔子，为万人敞开了进到神面前的路。"},
+  {n:12,yr:"约公元33年",age:"复活",place:"橄榄山／空坟墓",x:530,y:290,theme:"复活",title:"空坟墓与升天的祝福",
+   text:"七日的头一日，天使从天降下，滚开墓门，对来探墓的妇人说：「他不在那里，已经复活了，正如他所说的一样。」复活的主向门徒显现，赐下大使命：「天上地下所有的权柄都赐给我了……凡我所吩咐你们的，都教训他们遵守，我就常与你们同在，直到世界的末了。」四十日后，他在伯大尼对面举手祝福门徒，被接升天。",
+   ref:"马太福音 28:1-20；路加福音 24:50-53",cast:["抹大拉的马利亚","众门徒","天使"],
+   note:"故事止于空墓与升天，而「我常与你们同在」的话，一直延续到今日。"}
+];
+
+/* ================= 逐节经文（和合本） ================= */
+const SCRIPTURES={
+ 1:{src:"路加福音 2:7,10-11",lines:[["2:7","就生了头胎的儿子，用布包起来，放在马槽里，因为客店里没有地方。"],["2:10","那天使对他们说：不要惧怕！我报给你们大喜的信息，是关乎万民的。"],["2:11","因今天在大卫的城里，为你们生了救主，就是主基督。"]],
+   full:[["2:7","就生了头胎的儿子，用布包起来，放在马槽里，因为客店里没有地方。"],["2:10","那天使对他们说：不要惧怕！我报给你们大喜的信息，是关乎万民的。"],["2:11","因今天在大卫的城里，为你们生了救主，就是主基督。"],["太2:11","进了屋子，看见孩子和他母亲马利亚，就俯伏拜他，揭开宝盒，拿黄金、乳香、没药为礼物献给他。"]]},
+ 2:{src:"马太福音 2:13-15",lines:[["2:13","起来！带着孩子和他母亲往埃及去，住在那里，等我吩咐你。"],["2:14","约瑟就起来，夜间带着孩子和他母亲往埃及去。"],["2:15","我从埃及召出我的儿子来。"]],
+   full:[["2:13","他们走了以后，耶和华的使者在梦中向约瑟显现，说：起来！带着孩子和他母亲往埃及去，住在那里，等我吩咐你，因为希律必寻找小孩子，要除灭他。"],["2:14","约瑟就起来，夜间带着孩子和他母亲往埃及去。"],["2:15","他们在那里一直到希律死的时候，这就应验了主借先知所说的话：我从埃及召出我的儿子来。"]]},
+ 3:{src:"路加福音 2:40,49,52",lines:[["2:40","孩子渐渐长大，强健起来，充满智慧，又有神的恩在他身上。"],["2:49","岂不知我应当以我父的事为念吗？"],["2:52","耶稣的智慧和身量，并神和人喜爱他的心，都一齐增长。"]],
+   full:[["2:40","孩子渐渐长大，强健起来，充满智慧，又有神的恩在他身上。"],["2:49","耶稣说：为什么找我呢？岂不知我应当以我父的事为念吗？"],["2:52","耶稣的智慧和身量，并神和人喜爱他的心，都一齐增长。"]]},
+ 4:{src:"马太福音 3:16-17",lines:[["3:16","天忽然为他开了，他就看见神的灵仿佛鸽子降下，落在他身上。"],["3:17","从天上有声音说：这是我的爱子，我所喜悦的。"],["3:13","当下，耶稣从加利利来到约旦河，见了约翰，要受他的洗。"]],
+   full:[["3:13","当下，耶稣从加利利来到约旦河，见了约翰，要受他的洗。"],["3:16","耶稣受了洗，随即从水里上来。天忽然为他开了，他就看见神的灵仿佛鸽子降下，落在他身上。"],["3:17","从天上有声音说：这是我的爱子，我所喜悦的。"]]},
+ 5:{src:"马太福音 4:2,4,10",lines:[["4:2","他禁食四十昼夜，后来就饿了。"],["4:4","人活着，不是单靠面包，乃是靠神口里所出的一切话。"],["4:10","当拜主你的神，单要侍奉他。"]],
+   full:[["4:2","他禁食四十昼夜，后来就饿了。"],["4:4","耶稣回答：经上记着说：人活着，不是单靠面包，乃是靠神口里所出的一切话。"],["4:10","耶稣说：撒但，退去吧！因为经上记着说：当拜主你的神，单要侍奉他。"]]},
+ 6:{src:"约翰福音 2:10-11",lines:[["2:10","你倒把好酒留到如今。"],["2:11","耶稣在加利利的迦拿行这头一件神迹，显出他的荣耀来，他的门徒就信他了。"],["太4:19","来，跟从我！我要叫你们得人如得鱼一样。"]],
+   full:[["2:10","管筵席的尝了那水变的酒，并不知道是哪里来的……就叫新郎来，对他说：人都是先摆上好酒，等客喝足了，才摆上次的，你倒把好酒留到如今。"],["2:11","耶稣在加利利的迦拿行这头一件神迹，显出他的荣耀来，他的门徒就信他了。"],["太4:19","耶稣对他们说：来，跟从我！我要叫你们得人如得鱼一样。"]]},
+ 7:{src:"马太福音 14:17,20,27",lines:[["14:17","我们这里只有五个饼、两条鱼。"],["14:20","众人都吃饱了，所剩下的零碎，装满了十二个篮子。"],["14:27","你们放心！是我，不要怕！"]],
+   full:[["14:17","门徒对耶稣说：我们这里只有五个饼、两条鱼。"],["14:20","众人都吃饱了，所剩下的零碎，装满了十二个篮子。"],["14:27","但耶稣连忙对他们说：你们放心！是我，不要怕！"]]},
+ 8:{src:"马太福音 16:16-17；17:2",lines:[["16:16","你是基督，是永生神的儿子。"],["16:17","这不是属血肉的指示你的，乃是我在天上的父指示的。"],["17:2","脸面明亮如日头，衣裳洁白如光。"]],
+   full:[["16:16","西门彼得回答说：你是基督，是永生神的儿子。"],["16:17","耶稣对他说：西门巴约拿，你是有福的！因为这不是属血肉的指示你的，乃是我在天上的父指示的。"],["17:2","就在他们面前变了形像，脸面明亮如日头，衣裳洁白如光。"]]},
+ 9:{src:"马太福音 21:8-9",lines:[["21:8","众人多半把衣服铺在路上，还有人砍下树枝来铺在路上。"],["21:9","和散那归于大卫的子孙！奉主名来的，是应当称颂的！"],["亚9:9","看哪，你的王来到你这里，是温柔的，骑着驴。"]],
+   full:[["21:8","众人多半把衣服铺在路上，还有人砍下树枝来铺在路上。"],["21:9","前后同行的人喊着说：和散那归于大卫的子孙！奉主名来的，是应当称颂的！高高在上和散那！"],["亚9:9","看哪，你的王来到你这里，是温柔的，骑着驴，骑着驴驹。"]]},
+ 10:{src:"马太福音 26:26,28,39",lines:[["26:26","你们拿着吃，这是我的身体。"],["26:28","这是我立约的血，为多人流出来，使罪得赦。"],["26:39","不要照我的意思，只要照你的意思。"]],
+   full:[["26:26","耶稣拿起饼来，祝谢了，就擘开，递给门徒，说：你们拿着吃，这是我的身体。"],["26:28","因为这是我立约的血，为多人流出来，使罪得赦。"],["26:39","我父啊，倘若可行，求你叫这杯离开我；然而，不要照我的意思，只要照你的意思。"]]},
+ 11:{src:"马太福音 27:46,50",lines:[["27:46","以利！以利！拉马撒巴各大尼？"],["27:46","我的神！我的神！为什么离弃我？"],["路23:46","父啊，我将我的灵魂交在你手里！"]],
+   full:[["27:46","约在申初，耶稣大声喊着说：以利！以利！拉马撒巴各大尼？就是说：我的神！我的神！为什么离弃我？"],["27:50","耶稣又大声喊叫，灵就交托了他的父。"],["路23:46","耶稣大声喊着说：父啊，我将我的灵魂交在你手里！说了这话，气就断了。"]]},
+ 12:{src:"马太福音 28:6,18,20",lines:[["28:6","他不在那里，已经复活了，正如他所说的一样。"],["28:18","天上地下所有的权柄都赐给我了。"],["28:20","我就常与你们同在，直到世界的末了。"]],
+   full:[["28:6","他不在那里，已经复活了，正如他所说的一样。来，看主安放身体的地方。"],["28:18","耶稣进前来，对他们说：天上地下所有的权柄都赐给我了。"],["28:20","凡我所吩咐你们的，都教训他们遵守，我就常与你们同在，直到世界的末了。"]]}
+};
+
+/* ================= 圣卷人物 ================= */
+const CAST=[
+  {ico:"✿",name:"马利亚",role:"主母 · 伯利恒与迦拿",brief:"顺服的童贞女，从马槽到十字架始终站立。",detail:"她以「我子是顺服的」领受天使的报喜，在迦拿婚宴上说出那句「他告诉你们什么，你们就照着办」，又在十字架下被主托付为约翰的母亲。",v:"「马利亚却把这一切事存在心里，反复思想。」（路加福音 2:19）",station:"第 1、6、11 站"},
+  {ico:"⚒",name:"约瑟",role:"木匠 · 养父",brief:"义人，两次在梦中领受指引，护佑圣婴。",detail:"他本想暗暗休妻，却因天使的梦而娶了马利亚；又连夜带全家逃往埃及，回来后定居拿撒勒，以木匠的手艺抚养耶稣长大。",v:"「约瑟是个义人，不愿意明明白白地羞辱她。」（马太福音 1:19）",station:"第 1、2、3 站"},
+  {ico:"🌊",name:"施洗约翰",role:"先锋 · 旷野的呼喊者",brief:"在约旦河为耶稣施洗，预备主的路。",detail:"身穿骆驼毛的衣服，吃蝗虫野蜜，在旷野呼喊「悔改吧」。他自认不是基督，只是那声音，用手指着来说：「看哪，神的羔羊！」",v:"「我是用水给你们施洗，他却要用圣灵与火给你们施洗。」（马太福音 3:11）",station:"第 4 站"},
+  {ico:"🔑",name:"彼得",role:"门徒之首 · 磐石",brief:"最先认信，也曾三次不认主，后被主三次嘱托喂养羊群。",detail:"西门被主改名为彼得（石头）。他认出「你是基督，是永生神的儿子」，却在客西马尼后因怕而否认主；复活后主三次问他「你爱我吗」，并托付他坚固弟兄、牧养群羊。",v:"「主啊，你知道一切，你知道我爱你。」（约翰福音 21:17）",station:"第 6、7、8、10 站"},
+  {ico:"🐟",name:"安得烈",role:"门徒 · 带人见主的人",brief:"先把哥哥彼得领到耶稣面前。",detail:"原是施洗约翰的门徒，听见老师说「看哪，神的羔羊」便跟从了耶稣，第一件事就是去找哥哥西门，带他来见主。五饼二鱼时，也是他把那个带饼和鱼的孩童领到主前。",v:"「他先找着自己的哥哥西门，对他说：我们遇见弥赛亚了。」（约翰福音 1:41）",station:"第 6、7 站"},
+  {ico:"⛰",name:"雅各",role:"门徒 · 西庇阿之子",brief:"与弟弟约翰同被呼召，同登变像之山。",detail:"在加利利海边放下渔网跟从主，与彼得、约翰同为主最亲近的三位门徒，亲眼见登山变像与客西马尼的祷告，后来成为耶路撒冷教会柱石之一。",v:"「他们就立刻舍了网，跟从了他。」（马太福音 4:20）",station:"第 6、8、10 站"},
+  {ico:"🕊",name:"约翰",role:"门徒 · 蒙爱者",brief:"写第四卷福音书，在十字架下受托照看马利亚。",detail:"原是渔夫，也被称作「主所爱的门徒」。他在最后的晚餐靠主胸前，十字架下被主交付「看哪，你的儿子」「看哪，你的母亲」，晚年写成满含爱意的约翰福音。",v:"「你们要彼此相爱，像我爱你们一样。」（约翰福音 15:12）",station:"第 6、8、10、11 站"},
+  {ico:"🍞",name:"马太",role:"门徒 · 税吏",brief:"放下税关跟从主，写下马太福音。",detail:"原名利未，本为罗马政府收税，被主一句「跟从我」呼召，立刻起来跟从，还在家中为主摆设大筵席。他的福音书以家谱与五段讲论，详实记载主的事迹与教训。",v:"「他起来，就撇下所有的，跟从了耶稣。」（路加福音 5:28）",station:"第 6、7 站"},
+  {ico:"🏠",name:"马大",role:"伯大尼的姊妹",brief:"殷勤服事，也听见主说「我复活」。",detail:"在伯大尼家中接待耶稣，常为许多事操心忙碌；拉撒路死后，她迎主于城外，说出「主啊，你若早在这里，我兄弟必不死」，随后亲耳听见那句「我是复活，我是生命」。",v:"「主啊，我信！我信你是基督，是神的儿子。」（约翰福音 11:27）",station:"第 9、11 站"},
+  {ico:"🌿",name:"马利亚（伯大尼）",role:"伯大尼的姊妹",brief:"坐在主脚前听道，以香膏膏主。",detail:"她甘心选择「那上好的福分」，在筵席上打破玉瓶，把极贵的真哪哒香膏浇在主头上和脚上，抹干主脚的头发，为主预备安葬；主说她所行的必被记念。",v:"「她所作的是尽她所能的，是为我安葬的事。」（马可福音 14:8）",station:"第 9、10 站"},
+  {ico:"⚰",name:"拉撒路",role:"伯大尼的朋友",brief:"死里复活，成为主权能的活证。",detail:"主所爱的朋友患病而死，四日后已发臭，耶稣在众人前大声呼喊「拉撒路出来！」，他就带着裹尸布走出来。这神迹直接引动了圣城宗教领袖的杀意，也预表主自己的复活。",v:"「拉撒路出来！那死人就出来了。」（约翰福音 11:43-44）",station:"第 9 站"},
+  {ico:"💧",name:"抹大拉的马利亚",role:"忠心的门徒",brief:"从主得医治，第一批来到空坟墓并遇见复活主。",detail:"曾被主赶出七个鬼，从此跟从并服事他。十字架下她站到最后，安息日一过便带着香料清早来探墓，成为第一个看见空坟墓、第一个听见「他已复活」并传报门徒的人。",v:"「我已看见主，他就对我说了这些话。」（约翰福音 20:18）",station:"第 11、12 站"}
+];
+
+/* ================= 音乐：教会调式圣咏 ================= */
+const Music={
+  ctx:null,on:false,vol:.45,timer:null,idx:0,mode:0,drone:[],
+  modes:[
+    {name:"多利亚",notes:[293.66,329.63,349.23,392,440,493.88,523.25,587.33],root:146.83,fifth:220},
+    {name:"弗里几亚",notes:[293.66,311.13,349.23,392,440,466.16,523.25,587.33],root:146.83,fifth:220},
+    {name:"利底亚",notes:[293.66,329.63,369.99,392,440,493.88,554.37,587.33],root:146.83,fifth:220},
+    {name:"混合利底亚",notes:[293.66,329.63,349.23,392,440,493.88,523.25,587.33],root:146.83,fifth:220}
+  ],
+  phrase:[0,2,3,4,3,2,1,0,2,4,5,4,3,2,1,0],
+  init(){
+    if(this.ctx)return;
+    const AC=window.AudioContext||window.webkitAudioContext; if(!AC)return;
+    this.ctx=new AC();
+  },
+  tone(f,t,dur,gain,type){
+    const c=this.ctx,o=c.createOscillator(),g=c.createGain();
+    o.type=type||"triangle"; o.frequency.value=f;
+    g.gain.setValueAtTime(.0001,t);
+    g.gain.exponentialRampToValueAtTime(gain,t+.08);
+    g.gain.exponentialRampToValueAtTime(.0001,t+dur);
+    o.connect(g); g.connect(c.destination); o.start(t); o.stop(t+dur+.05);
+  },
+  bell(f,t,gain){
+    const c=this.ctx;
+    [1,2.01,3.02].forEach((m,i)=>{
+      const o=c.createOscillator(),g=c.createGain();
+      o.type="sine"; o.frequency.value=f*m;
+      g.gain.setValueAtTime(.0001,t);
+      g.gain.exponentialRampToValueAtTime(gain/(i+1.6),t+.02);
+      g.gain.exponentialRampToValueAtTime(.0001,t+2.4);
+      o.connect(g); g.connect(c.destination); o.start(t); o.stop(t+2.5);
+    });
+  },
+  startDrone(){
+    this.stopDrone(); const c=this.ctx,m=this.modes[this.mode];
+    [m.root,m.fifth].forEach((f,i)=>{
+      const o=c.createOscillator(),g=c.createGain();
+      o.type="sine"; o.frequency.value=f;
+      g.gain.value=this.vol*(i===0?.045:.025);
+      o.connect(g); g.connect(c.destination); o.start();
+      this.drone.push({o,g});
+    });
+  },
+  stopDrone(){this.drone.forEach(d=>{try{d.o.stop()}catch(e){}});this.drone=[]},
+  tick(){
+    const c=this.ctx,m=this.modes[this.mode],t=c.currentTime+.02;
+    const step=this.phrase[this.idx%this.phrase.length];
+    const f=m.notes[step];
+    this.tone(f,t,1.7,this.vol*.11,"triangle");
+    this.tone(f*2,t+.02,1.2,this.vol*.028,"sine");
+    if(this.idx%8===0)this.bell(m.root*2,t,this.vol*.05);
+    if(this.idx%4===2)this.tone(m.fifth,t+.35,1.1,this.vol*.04,"sine");
+    this.idx++;
+  },
+  start(){
+    this.init(); if(!this.ctx)return;
+    this.ctx.resume(); this.on=true; this.startDrone();
+    this.tick(); this.timer=setInterval(()=>this.tick(),1050);
+  },
+  stop(){
+    this.on=false; clearInterval(this.timer);this.timer=null;this.stopDrone();
+  },
+  setVol(v){this.vol=v;this.drone.forEach((d,i)=>d.g.gain.value=v*(i===0?.045:.025))},
+  cycleMode(){
+    this.mode=(this.mode+1)%this.modes.length;
+    if(this.on)this.startDrone();
+    return this.modes[this.mode].name;
+  }
+};
+
+/* ================= 圣迹长卷 ================= */
+let curEvent=0, autoTimer=null;
+const tl=document.getElementById("timeline"), stops=document.getElementById("mapStops");
+const marker=document.getElementById("jesusMarker");
+
+function buildScroll(){
+  tl.innerHTML=EVENTS.map((e,i)=>`
+    <div class="tl-item ${i===0?"active":""}" data-i="${i}">
+      <span class="tl-num">${e.n}</span>
+      <span class="tl-info"><b>${e.title}</b><span class="tl-place">${e.place} · ${e.theme}</span><small>${e.yr}</small></span>
+    </div>`).join("");
+  tl.querySelectorAll(".tl-item").forEach(el=>el.onclick=()=>{
+    stopAuto(); selectEvent(+el.dataset.i);
+  });
+  stops.innerHTML=EVENTS.map((e,i)=>{
+    const ns="http://www.w3.org/2000/svg";
+    return `<g class="mp-dot ${i===0?"active":""}" data-i="${i}" transform="translate(${e.x},${e.y})">
+      <circle class="outer" r="11" fill="#f5ecd6" stroke="#b08224" stroke-width="2" filter="url(#soft)"/>
+      <text class="num" x="0" y="4" text-anchor="middle" font-size="11" font-weight="700" fill="#b08224">${e.n}</text>
+      <title>第 ${e.n} 站 · ${e.place}：${e.title}</title>
+    </g>`;
+  }).join("")+EVENTS.map((e,i)=>{
+    const dx = e.x>560? 16 : (e.x<300? -14 : 0);
+    const anchor = e.x>560? "start" : (e.x<300? "end" : "middle");
+    const dy = (i===10||i===11)? 26 : -16;
+    return `<text x="${e.x+dx}" y="${e.y+dy}" text-anchor="${anchor}" font-size="11" fill="#5a452d" font-family="STSong,serif" pointer-events="none">${e.place}</text>`;
+  }).join("");
+  stops.querySelectorAll(".mp-dot").forEach(el=>el.onclick=()=>{
+    stopAuto(); selectEvent(+el.dataset.i);
+  });
+}
+function renderMapScripture(){
+  const e=EVENTS[curEvent],sc=SCRIPTURES[e.n];
+  const lines=sc.lines.slice(0,3).map(([vn,t])=>
+    `<div class="ms-line"><span class="vn">${vn}</span><span class="tx">${t}</span></div>`).join("");
+  document.getElementById("mapScripture").innerHTML=
+    `<div class="ms-head"><span>📖 本站经文</span><span class="ms-src">${sc.src}</span></div>${lines}<div class="ms-more">第 ${e.n} 站 · 全文见下方事件卡 ↓</div>`;
+}
+function renderEvent(){
+  const e=EVENTS[curEvent],sc=SCRIPTURES[e.n];
+  const lines=sc.full.map(([vn,t])=>`<div class="sc-line"><span class="vn">${vn}</span><span>${t}</span></div>`).join("");
+  document.getElementById("eventCard").innerHTML=`
+    <div class="e-top"><span class="e-badge">第 ${e.n} 站 · ${e.theme}</span>
+      <span class="e-yr">${e.yr}</span><span class="e-place">📍 ${e.place}</span><span class="e-yr">${e.age}</span></div>
+    <div class="e-title">${e.title}</div>
+    <div class="e-text">${e.text}</div>
+    <div class="scripture-box"><div class="sb-head">📖 经文 · ${sc.src}</div>${lines}</div>
+    <div class="e-cast">同行人物：${e.cast.map(c=>`<span>${c}</span>`).join("")}</div>
+    <div class="e-note">✦ ${e.note}</div>
+    <div class="e-nav">
+      <button class="mbtn" id="evPrev" ${curEvent===0?"disabled":""}>◀ 上一站</button>
+      <button class="mbtn" id="evNext" ${curEvent===EVENTS.length-1?"disabled":""}>下一站 ▶</button>
+    </div>`;
+  document.getElementById("evPrev").onclick=()=>selectEvent(curEvent-1);
+  document.getElementById("evNext").onclick=()=>selectEvent(curEvent+1);
+}
+function selectEvent(i){
+  if(i<0||i>=EVENTS.length)return;
+  curEvent=i; const e=EVENTS[i];
+  tl.querySelectorAll(".tl-item").forEach((el,k)=>el.classList.toggle("active",k===i));
+  stops.querySelectorAll(".mp-dot").forEach((el,k)=>el.classList.toggle("active",k===i));
+  marker.style.transform=`translate(${e.x}px,${e.y}px)`;
+  renderMapScripture(); renderEvent();
+}
+function stopAuto(){clearInterval(autoTimer);autoTimer=null;document.getElementById("autoBtn").textContent="▶ 自动巡礼"}
+function startAuto(){
+  stopAuto();document.getElementById("autoBtn").textContent="⏸ 暂停巡礼";
+  autoTimer=setInterval(()=>{
+    if(curEvent>=EVENTS.length-1){stopAuto();return;}
+    selectEvent(curEvent+1);
+    tl.querySelector(".tl-item.active")?.scrollIntoView({behavior:"smooth",block:"nearest"});
+  },8200);
+}
+document.getElementById("autoBtn").onclick=()=>autoTimer?stopAuto():startAuto();
+document.getElementById("resetBtn").onclick=()=>{stopAuto();selectEvent(0);tl.scrollTop=0};
+
+/* ================= 彩绘圣剧 ================= */
+const ANIME=[
+  {title:"第一幕 · 伯利恒的星与马槽",bg:"#1b2b4a",gold:"#e6c66a",
+   lines:[
+     "夜色笼罩伯利恒，客店里已经没有空房。",
+     "马利亚用布包起头胎的儿子，轻轻放在马槽里——<b>因为客店里没有地方</b>。",
+     "野地里有牧羊人看守羊群，耶和华的使者忽然站在他们身旁，荣光四面照着，他们说：<b>不要惧怕，我报给你们大喜的信息，是关乎万民的</b>。",
+     "那天夜里，天兵同声赞美；东方博士循着一颗星，带着黄金、乳香与没药，俯伏拜那马槽里的婴孩。"
+   ],
+   draw(g){
+     g.appendChild(rect(0,0,900,510,"#1b2b4a"));
+     g.appendChild(rect(20,20,860,470,"none","#d8b45c",3));
+     g.appendChild(rect(28,28,844,454,"none","#e6c66a",1));
+     // 星
+     star(g,690,95,26,"#f7e6a8");
+     g.appendChild(txt(690,152,"伯利恒之星","#e6c66a",14,"middle"));
+     // 金光放射
+     for(let a=0;a<16;a++){const r=a*Math.PI/8;g.appendChild(line(450,290,450+Math.cos(r)*380,290+Math.sin(r)*380,"#e6c66a",.6,.18))}
+     // 马槽
+     g.appendChild(rect(360,360,180,60,"#8a5a2b","#e6c66a",2));
+     g.appendChild(ellipse(450,360,90,16,"#d9b56e"));
+     // 婴孩光环
+     g.appendChild(circle(450,325,34,"none","#f7e6a8",3));
+     g.appendChild(ellipse(450,338,18,12,"#f5e6c8"));
+     // 马利亚、约瑟
+     figure(g,350,340,"#24447d","#e6c66a",true);
+     figure(g,560,340,"#7a2e28","#e6c66a",true);
+     // 牧羊人
+     figure(g,190,395,"#3a5a3a","#e6c66a",false);
+     figure(g,250,410,"#4a4a68","#e6c66a",false);
+     g.appendChild(txt(450,470,"「因今天在大卫的城里，为你们生了救主，就是主基督。」","#f5e6c8",16,"middle"));
+   }},
+  {title:"第二幕 · 约旦河的鸽子与天声",bg:"#1d3b52",gold:"#e6c66a",
+   lines:[
+     "耶稣从加利利来到约旦河，站在施洗约翰面前，要受他的洗。",
+     "约翰拦阻说：「我本该受你的洗，你反倒来就我吗？」耶稣回答：<b>「你暂且许我，因为我们理当这样尽诸般的义。」</b>",
+     "受洗上来时，天忽然开了，神的灵仿佛<b>鸽子</b>降下，落在他身上。",
+     "从天上有声音说：<b>「这是我的爱子，我所喜悦的。」</b>"
+   ],
+   draw(g){
+     g.appendChild(rect(0,0,900,510,"#1d3b52"));
+     g.appendChild(rect(20,20,860,470,"none","#d8b45c",3));
+     g.appendChild(path("M0 370 Q225 340 450 370 T900 370 L900 510 L0 510 Z","#2c6a92"));
+     g.appendChild(path("M0 395 Q225 370 450 395 T900 395","none","#8fc6e0",2));
+     g.appendChild(path("M0 430 Q225 410 450 430 T900 430","none","#8fc6e0",1.5));
+     // 天开光束
+     g.appendChild(path("M450 30 L320 300 L580 300 Z","#f7e6a8","none",0,.16));
+     // 鸽子
+     g.appendChild(ellipse(450,120,22,12,"#fff8e6"));
+     g.appendChild(path("M440 118 Q420 100 405 112 Q425 120 440 122","#fff8e6"));
+     g.appendChild(path("M460 118 Q480 100 495 112 Q475 120 460 122","#fff8e6"));
+     // 耶稣
+     figure(g,450,305,"#f5ecd6","#e6c66a",true);
+     // 约翰
+     figure(g,610,300,"#7a5a32","#d8b45c",true);
+     g.appendChild(txt(450,470,"「这是我的爱子，我所喜悦的。」（马太福音 3:17）","#f5e6c8",16,"middle"));
+   }},
+  {title:"第三幕 · 旷野四十天",bg:"#6b4f2a",gold:"#f0d689",
+   lines:[
+     "圣灵把耶稣引到旷野，禁食四十昼夜，后来就饿了。",
+     "试探者说：「吩咐这石头变成食物吧。」耶稣回答：<b>「人活着，不是单靠面包，乃是靠神口里所出的一切话。」</b>",
+     "又说：「你若俯伏拜我，我就把这一切都赐给你。」耶稣说：<b>「撒但，退去吧！当拜主你的神，单要侍奉他。」</b>",
+     "天使便来伺候他。旷野的得胜，是顺服父的话。"
+   ],
+   draw(g){
+     g.appendChild(rect(0,0,900,510,"#8a6a3a"));
+     g.appendChild(rect(0,310,900,200,"#b8935a"));
+     g.appendChild(path("M0 310 L160 200 L300 310 L470 170 L650 310 L800 220 L900 310 Z","#75552c"));
+     g.appendChild(rect(20,20,860,470,"none","#e6c66a",2));
+     g.appendChild(circle(720,110,44,"#f7e6a8"));
+     // 耶稣
+     figure(g,430,340,"#f5ecd6","#f7e6a8",true);
+     // 石头
+     g.appendChild(ellipse(280,415,28,16,"#6b5330","#4a3a20",1));
+     g.appendChild(ellipse(320,425,20,12,"#6b5330"));
+     // 天使
+     g.appendChild(ellipse(620,220,18,10,"#fff8e6"));
+     g.appendChild(path("M602 218 Q575 185 560 205 Q585 222 602 222 M638 218 Q665 185 680 205 Q655 222 638 222","#fff8e6"));
+     g.appendChild(circle(620,205,10,"none","#f7e6a8",2));
+     g.appendChild(txt(450,470,"「当拜主你的神，单要侍奉他。」（马太福音 4:10）","#fff5e0",16,"middle"));
+   }},
+  {title:"第四幕 · 迦拿的六口石缸",bg:"#5d2b2b",gold:"#e6c66a",
+   lines:[
+     "加利利的迦拿有娶亲的筵席，酒用尽了。",
+     "马利亚对仆人说：<b>「他告诉你们什么，你们就照着办。」</b>",
+     "照犹太人洁净规矩摆着的六口石缸，被盛满了水；耶稣吩咐舀给管筵席的，水竟成了好酒。",
+     "管筵席的尝了，叫来新郎说：<b>「人都是先摆上好酒……你倒把好酒留到如今。」</b>这是耶稣所行的头一件神迹。"
+   ],
+   draw(g){
+     g.appendChild(rect(0,0,900,510,"#5d2b2b"));
+     g.appendChild(rect(20,20,860,470,"none","#d8b45c",3));
+     // 拱门
+     g.appendChild(path("M250 440 L250 180 Q450 60 650 180 L650 440 Z","#7a3b34","#e6c66a",2));
+     g.appendChild(rect(0,440,900,70,"#4a2222"));
+     // 六口石缸
+     for(let r=0;r<2;r++)for(let c=0;c<3;c++){
+       const x=330+c*100,y=330+r*70;
+       g.appendChild(rect(x,y,58,60,"#c9b48c","#e6c66a",2));
+       g.appendChild(ellipse(x+29,y,29,8,"#8e2f2f"));
+     }
+     // 耶稣与马利亚
+     figure(g,220,360,"#f5ecd6","#f7e6a8",true);
+     figure(g,700,360,"#24447d","#f7e6a8",true);
+     g.appendChild(txt(450,485,"「你倒把好酒留到如今。」（约翰福音 2:10）","#fff5e0",16,"middle"));
+   }},
+  {title:"第五幕 · 五饼二鱼",bg:"#234a3a",gold:"#f0d689",
+   lines:[
+     "傍晚，门徒来报告：「这里旷野，众人散去吧，好自己买吃的。」",
+     "耶稣说：「不用他们去，你们给他们吃吧。」门徒答：<b>「我们这里只有五个饼、两条鱼。」</b>",
+     "耶稣拿起饼和鱼，望天祝谢，擘开递给门徒分给众人。五千男丁都吃饱了，<b>剩下的零碎装满十二个篮子</b>。",
+     "这不是单为肚腹的饱足，乃是要显出那能供给万有的权能。"
+   ],
+   draw(g){
+     g.appendChild(rect(0,0,900,510,"#234a3a"));
+     g.appendChild(rect(0,360,900,150,"#3a6b4a"));
+     g.appendChild(rect(20,20,860,470,"none","#d8b45c",3));
+     g.appendChild(circle(450,110,50,"#f7e6a8","none",0,.25));
+     // 耶稣居中举手
+     figure(g,450,300,"#f5ecd6","#f7e6a8",true);
+     g.appendChild(line(415,255,385,215,"#f5ecd6",6));
+     g.appendChild(line(485,255,515,215,"#f5ecd6",6));
+     // 饼
+     for(let i=0;i<5;i++)g.appendChild(ellipse(300+i*75,350,26,16,"#e0b96e","#a47530",1.5));
+     // 鱼
+     fish(g,270,395,1); fish(g,630,395,-1);
+     // 十二篮
+     for(let i=0;i<6;i++){g.appendChild(rect(160+i*100,430,44,26,"#a47530","#e6c66a",1))}
+     // 人群剪影
+     for(let i=0;i<9;i++)if(i!==4)g.appendChild(circle(120+i*82,410,12,"#1d3328"));
+     g.appendChild(txt(450,480,"「众人都吃饱了，所剩下的零碎，装满了十二个篮子。」","#fff5e0",15,"middle"));
+   }},
+  {title:"第六幕 · 踏海而来",bg:"#152a45",gold:"#e6c66a",
+   lines:[
+     "夜里，门徒乘船渡加利利海，风浪大作，船被浪摇撼。",
+     "第四更天，耶稣在海面上行走，向他们走来。门徒惊慌喊叫：<b>「是个鬼怪！」</b>",
+     "耶稣连忙说：<b>「你们放心！是我，不要怕！」</b>",
+     "彼得说「主，若是是你，就吩咐我从水上走到你那里」，于是也踏水而行；一见风大就害怕，主立刻伸手拉住他，说：<b>「小信的人哪，为什么疑惑呢？」</b>"
+   ],
+   draw(g){
+     g.appendChild(rect(0,0,900,510,"#152a45"));
+     g.appendChild(rect(0,330,900,180,"#1d4a72"));
+     for(let i=0;i<5;i++)g.appendChild(path(`M0 ${350+i*32} Q225 ${330+i*32} 450 ${350+i*32} T900 ${350+i*32}`,"none","#8fc6e0",1.5,.55));
+     g.appendChild(rect(20,20,860,470,"none","#d8b45c",3));
+     // 船
+     g.appendChild(path("M120 340 L360 340 L330 385 L150 385 Z","#7a4a24","#e6c66a",2));
+     g.appendChild(line(240,340,240,250,"#e6c66a",3));
+     g.appendChild(path("M240 255 L315 320 L240 320 Z","#f5ecd6"));
+     // 耶稣踏浪
+     figure(g,560,300,"#f5ecd6","#f7e6a8",true);
+     // 彼得下水
+     figure(g,440,335,"#3a5a7a","#e6c66a",false);
+     g.appendChild(txt(450,480,"「你们放心！是我，不要怕！」（马太福音 14:27）","#fff5e0",16,"middle"));
+   }},
+  {title:"第七幕 · 登山变像",bg:"#26355c",gold:"#f7e6a8",
+   lines:[
+     "六日后，耶稣带着彼得、雅各、约翰上一座极高的山，独自在他们面前变了形像。",
+     "<b>脸面明亮如日头，衣裳洁白如光</b>；摩西和以利亚忽然显现，同他说话。",
+     "彼得提议搭三座棚，话还没说完，<b>一朵光云遮住他们</b>，云里有声音说：",
+     "<b>「这是我的爱子，我所喜悦的，你们要听他！」</b>门徒俯伏在地，起来时只见耶稣一人。"
+   ],
+   draw(g){
+     g.appendChild(rect(0,0,900,510,"#26355c"));
+     g.appendChild(path("M120 440 L450 130 L780 440 Z","#43527a"));
+     g.appendChild(path("M450 130 L450 440","none","#8fa0c8",1,.4));
+     g.appendChild(rect(20,20,860,470,"none","#f7e6a8",3));
+     // 荣耀光轮
+     g.appendChild(circle(450,240,90,"#f7e6a8","none",0,.22));
+     g.appendChild(circle(450,240,60,"none","#fff8d8",3));
+     figure(g,450,270,"#fff8e6","#f7e6a8",true);
+     // 摩西与以利亚
+     figure(g,300,295,"#e6c66a","#f7e6a8",true);
+     figure(g,600,295,"#c8b48a","#f7e6a8",true);
+     // 俯伏的门徒
+     g.appendChild(ellipse(230,420,34,12,"#7a4a24"));
+     g.appendChild(ellipse(450,430,34,12,"#7a4a24"));
+     g.appendChild(ellipse(670,420,34,12,"#7a4a24"));
+     g.appendChild(txt(450,478,"「这是我的爱子，我所喜悦的，你们要听他！」","#fff5e0",15,"middle"));
+   }},
+  {title:"第八幕 · 骑驴荣入圣城",bg:"#7a3b2a",gold:"#f0d689",
+   lines:[
+     "耶稣打发两个门徒去牵一匹驴驹来，说：「主要用它。」",
+     "门徒把衣服铺在驴背上，耶稣骑着进入耶路撒冷，正应验先知的话：<b>「看哪，你的王来到你这里，是温柔的，骑着驴。」</b>",
+     "众人把衣服和砍下的棕树枝铺在路上，前后呼喊：<b>「和散那归于大卫的子孙！奉主名来的，是应当称颂的！」</b>",
+     "可这欢呼，几日之后便在同样的城里变了调。"
+   ],
+   draw(g){
+     g.appendChild(rect(0,0,900,510,"#9a6440"));
+     g.appendChild(rect(0,370,900,140,"#c9a672"));
+     g.appendChild(rect(20,20,860,470,"none","#e6c66a",3));
+     // 城门
+     g.appendChild(rect(640,220,200,190,"#7a5230","#e6c66a",2));
+     g.appendChild(path("M690 410 L690 310 Q740 260 790 310 L790 410 Z","#3b2414"));
+     // 驴与耶稣
+     g.appendChild(ellipse(360,375,70,34,"#8c7350"));
+     g.appendChild(ellipse(425,345,20,26,"#8c7350"));
+     g.appendChild(line(320,400,320,435,"#6b5330",6));
+     g.appendChild(line(400,400,400,435,"#6b5330",6));
+     figure(g,355,300,"#f5ecd6","#f7e6a8",true);
+     // 棕树枝
+     for(let i=0;i<6;i++){
+       const x=100+i*80;
+       g.appendChild(path(`M${x} 430 Q${x+15} 380 ${x+30} 350`,"none","#2c6849",3));
+       g.appendChild(path(`M${x+30} 350 q-15 -8 -22 4 M${x+30} 350 q15 -8 22 4 M${x+30} 350 q0 -18 10 -20`,"none","#2c6849",2));
+     }
+     g.appendChild(txt(450,480,"「和散那归于大卫的子孙！」（马太福音 21:9）","#fff5e0",16,"middle"));
+   }},
+  {title:"第九幕 · 各各他的十字架",bg:"#1e1b2a",gold:"#d8b45c",
+   lines:[
+     "他们把耶稣带到处以十字架的各各他，兵丁拈阄分他的衣服。",
+     "约在申初，耶稣大声喊着：<b>「以利！以利！拉马撒巴各大尼？」</b>就是「我的神！我的神！为什么离弃我？」",
+     "<b>殿里的幔子从上到下裂为两半</b>，地震，磐石崩裂，坟墓也开了。",
+     "耶稣又大声喊叫，灵就交托了父。百夫长见这情形，说：<b>「这真是神的儿子了！」</b>"
+   ],
+   draw(g){
+     g.appendChild(rect(0,0,900,510,"#1e1b2a"));
+     g.appendChild(rect(0,420,900,90,"#2b2230"));
+     g.appendChild(rect(20,20,860,470,"none","#d8b45c",3));
+     // 十字架
+     g.appendChild(rect(432,150,36,270,"#6b4423","#d8b45c",1.5));
+     g.appendChild(rect(370,205,160,30,"#6b4423","#d8b45c",1.5));
+     // 圣光
+     g.appendChild(circle(450,220,105,"#d8b45c","none",0,.1));
+     // 人体剪影
+     g.appendChild(line(450,215,450,330,"#f5ecd6",8));
+     g.appendChild(line(392,220,508,220,"#f5ecd6",7));
+     g.appendChild(circle(450,198,16,"#f5ecd6"));
+     // 裂开的幔子意象
+     g.appendChild(path("M120 60 L120 400 M780 60 L780 400","none","#a43024",2));
+     g.appendChild(path("M120 240 L190 270 L150 310 M780 240 L710 270 L750 310","none","#a43024",2));
+     g.appendChild(txt(450,480,"「父啊，我将我的灵魂交在你手里！」（路加福音 23:46）","#f5e6c8",15,"middle"));
+   }},
+  {title:"第十幕 · 空坟墓与晨光",bg:"#2c4a63",gold:"#f7e6a8",
+   lines:[
+     "七日的头一日，天还黑着，抹大拉的马利亚和别的妇人带着香料来到坟墓。",
+     "忽然地动，<b>耶和华的使者从天降下，滚开墓门</b>，坐在上面，面貌如闪电，衣服洁白如雪。",
+     "天使对妇人说：<b>「不要害怕！我知道你们是寻找那钉十字架的耶稣。他不在那里，已经复活了，正如他所说的一样。」</b>",
+     "复活的主后来在加利利山、在海边、在楼上向门徒显现，赐下大使命，并于橄榄山举手祝福，被接升天——<b>「我就常与你们同在，直到世界的末了。」</b>"
+   ],
+   draw(g){
+     g.appendChild(rect(0,0,900,510,"#2c4a63"));
+     g.appendChild(circle(450,150,90,"#f7e6a8","none",0,.3));
+     g.appendChild(rect(0,380,900,130,"#3a6b54"));
+     g.appendChild(rect(20,20,860,470,"none","#f7e6a8",3));
+     // 石墓
+     g.appendChild(path("M330 390 L330 260 Q450 190 570 260 L570 390 Z","#8e8a80","#f7e6a8",2));
+     g.appendChild(path("M400 390 L400 290 Q450 255 500 290 L500 390 Z","#1a1e26"));
+     // 滚开的石门
+     g.appendChild(ellipse(620,380,42,24,"#b0aca0","#f7e6a8",2));
+     // 天使
+     g.appendChild(ellipse(450,285,20,11,"#fff8e6"));
+     g.appendChild(path("M430 282 Q395 235 378 258 Q410 285 430 288 M470 282 Q505 235 522 258 Q490 285 470 288","#fff8e6"));
+     g.appendChild(circle(450,268,14,"none","#f7e6a8",3));
+     // 妇人
+     figure(g,210,375,"#7a3550","#f7e6a8",true);
+     figure(g,270,382,"#24447d","#f7e6a8",true);
+     g.appendChild(txt(450,478,"「他不在那里，已经复活了，正如他所说的一样。」（马太福音 28:6）","#fff5e0",15,"middle"));
+   }}
+];
+function rect(x,y,w,h,f,s,sw,op){const e=document.createElementNS("http://www.w3.org/2000/svg","rect");Object.assign(e,{x,y,width:w,height:h,fill:f,stroke:s||"none","stroke-width":sw||0,opacity:op==null?1:op});return e}
+function circle(x,y,r,f,s,sw,op){const e=document.createElementNS("http://www.w3.org/2000/svg","circle");Object.assign(e,{cx:x,cy:y,r,fill:f,stroke:s||"none","stroke-width":sw||0,opacity:op==null?1:op});return e}
+function ellipse(x,y,rx,ry,f,s,sw,op){const e=document.createElementNS("http://www.w3.org/2000/svg","ellipse");Object.assign(e,{cx:x,cy:y,rx,ry,fill:f,stroke:s||"none","stroke-width":sw||0,opacity:op==null?1:op});return e}
+function line(x1,y1,x2,y2,s,sw,op){const e=document.createElementNS("http://www.w3.org/2000/svg","line");Object.assign(e,{x1,y1,x2,y2,stroke:s,"stroke-width":sw||1,opacity:op==null?1:op});return e}
+function path(d,f,s,sw,op){const e=document.createElementNS("http://www.w3.org/2000/svg","path");Object.assign(e,{d,fill:f,stroke:s||"none","stroke-width":sw||0,opacity:op==null?1:op});return e}
+function txt(x,y,t,f,size,anchor){const e=document.createElementNS("http://www.w3.org/2000/svg","text");Object.assign(e,{x,y,fill:f,"font-size":size||14,"text-anchor":anchor||"start","font-family":"STSong,serif"});e.textContent=t;return e}
+function star(g,x,y,r,f){g.appendChild(path(`M${x} ${y-r} L${x+r*.26} ${y-r*.26} L${x+r} ${y} L${x+r*.26} ${y+r*.26} L${x} ${y+r} L${x-r*.26} ${y+r*.26} L${x-r} ${y} L${x-r*.26} ${y-r*.26} Z`,f))}
+function fish(g,x,y,dir){
+  g.appendChild(ellipse(x,y,26,13,"#e0b96e","#a47530",1.5));
+  g.appendChild(path(`M${x+dir*24} ${y} L${x+dir*46} ${y-14} L${x+dir*46} ${y+14} Z`,"#e0b96e","#a47530",1.5));
+  g.appendChild(circle(x-dir*12,y-3,2,"#3b2414"));
+}
+function figure(g,x,y,robe,halo,withHalo){
+  if(withHalo){g.appendChild(circle(x,y-76,24,"none",halo,2.5))}
+  g.appendChild(path(`M${x-24} ${y+35} Q${x-22} ${y-42} ${x} ${y-48} Q${x+22} ${y-42} ${x+24} ${y+35} Z`,robe,halo,1.2));
+  g.appendChild(circle(x,y-64,16,"#f0d8b0",halo,1));
+  g.appendChild(path(`M${x-16} ${y-70} Q${x} ${y-90} ${x+16} ${y-70}`,"#5a3a20"));
+}
+const Anime={
+  idx:0,line:0,playing:false,timer:null,
+  start(){this.playing=true;this.render();this.schedule();document.getElementById("animePlay").textContent="⏸ 暂停"},
+  stop(){this.playing=false;clearTimeout(this.timer);this.timer=null;document.getElementById("animePlay").textContent="▶ 播放"},
+  render(){
+    const a=ANIME[this.idx],svg=document.getElementById("animeSvg");
+    svg.innerHTML=""; a.draw(svg);
+    document.getElementById("animeTitle").textContent=a.title;
+    document.getElementById("animeLine").innerHTML="📖 旁白　"+a.lines[this.line];
+    document.querySelectorAll(".adot").forEach((d,i)=>d.classList.toggle("active",i===this.idx));
+  },
+  schedule(){
+    clearTimeout(this.timer);
+    const a=ANIME[this.idx],t=a.lines[this.line].replace(/<[^>]+>/g,"");
+    const dur=Math.max(5800,Math.min(11200,t.length*195+3000));
+    this.timer=setTimeout(()=>{
+      if(this.line<a.lines.length-1){this.line++;this.render();this.schedule()}
+      else if(this.idx<ANIME.length-1){this.idx++;this.line=0;this.render();this.schedule()}
+      else{this.stop()}
+    },dur);
+  },
+  go(i){this.idx=(i+ANIME.length)%ANIME.length;this.line=0;this.render();if(this.playing)this.schedule()}
+};
+document.getElementById("animePrev").onclick=()=>Anime.go(Anime.idx-1);
+document.getElementById("animeNext").onclick=()=>Anime.go(Anime.idx+1);
+document.getElementById("animePlay").onclick=()=>Anime.playing?Anime.stop():Anime.start();
+document.getElementById("animeDots").innerHTML=ANIME.map((a,i)=>`<span class="adot ${i===0?"active":""}" data-i="${i}" title="${a.title}"></span>`).join("");
+document.querySelectorAll(".adot").forEach(d=>d.onclick=()=>Anime.go(+d.dataset.i));
+
+/* ================= 灵程试炼（10关，全新设计） ================= */
+const LEVELS=[
+  {kind:"choice",kicker:"第一关 · 降生",title:"伯利恒的礼物",attr:"faith",
+   desc:"东方博士循星来到马槽前，俯伏拜耶稣，揭开宝盒献上礼物。下列哪一项<b>不是</b>他们所献的？",
+   opts:["乳香","黄金","没药","橄榄油"],ok:3,
+   good:"答对了！博士献上的是黄金、乳香、没药（马太福音 2:11）。",bad:"是「橄榄油」哦——博士献的是黄金、乳香与没药（马太福音 2:11）。"},
+  {kind:"choice",kicker:"第二关 · 受洗",title:"谁为耶稣施洗",attr:"humble",
+   desc:"耶稣从加利利来到约旦河，要受那人的洗；那人起初拦阻，说：「我本该受你的洗。」他是谁？",
+   opts:["以利亚","施洗约翰","耶稣的门徒","祭司长"],ok:1,
+   good:"正是施洗约翰。弥赛亚以谦卑受洗，尽诸般的义。",bad:"是施洗约翰（马太福音 3:13-17），他自称只是旷野里呼喊的声音。"},
+  {kind:"choice",kicker:"第三关 · 旷野",title:"胜试探的兵器",attr:"faith",
+   desc:"旷野四十天，试探者三番试探耶稣，耶稣每一次都以同一句话回应。他靠什么得胜？",
+   opts:["「经上记着说」神的话","行神迹显能","禁食到第七日","呼求天使"],ok:0,
+   good:"对！「人活着，不是单靠面包，乃是靠神口里所出的一切话。」",bad:"是他以「经上记着说」引用神的话得胜（马太福音 4:1-11）。"},
+  {kind:"match",kicker:"第四关 · 神迹与地",title:"把神迹领回它的地方",attr:"power",
+   desc:"点选左边一处地点，再点选右边对应的头一件或著名神迹。",
+   pairs:[["迦拿","水变好酒"],["加利利海","五饼二鱼"],["伯大尼","叫拉撒路复活"]],
+   good:"配对无误！主的神迹，总在具体的地名与人群里显明。",bad:"再想想：迦拿是婚宴水变酒，加利利海旁五饼二鱼，伯大尼拉撒路复活。"},
+  {kind:"loaves",kicker:"第五关 · 五饼二鱼",title:"亲手分饼",attr:"love",
+   desc:"眼前只有五个饼、两条鱼，却要喂饱五千人。请按主所行的顺序，一步步把饼分出去。",
+   good:"分饼完成！主祝谢、擘开、交给门徒，零碎竟装满十二篮。",bad:""},
+  {kind:"choice",kicker:"第六关 · 认信",title:"磐石的告白",attr:"faith",
+   desc:"彼得认出「你是基督，是永生神的儿子」。耶稣说，这启示是从哪里来的？",
+   opts:["从血肉与人的教导","从天上的父","从旧约预言自行推演","从天使梦中告知"],ok:1,
+   good:"对！「这不是属血肉的指示你的，乃是我在天上的父指示的。」",bad:"是从天上的父指示的（马太福音 16:17），认信本身也是恩典。"},
+  {kind:"choice",kicker:"第七关 · 变像",title:"山上同显的旧约人物",attr:"power",
+   desc:"登山变像时，与变了形像的耶稣一同显现、并同他说话的是哪两位？",
+   opts:["亚伯拉罕与以撒","摩西与以利亚","大卫与所罗门","以诺与挪亚"],ok:1,
+   good:"正是摩西（律法）与以利亚（先知），同主谈论他将要成就的事。",bad:"是摩西与以利亚（马太福音 17:3），代表律法与先知都指向基督。"},
+  {kind:"choice",kicker:"第八关 · 荣入",title:"君王如何进城",attr:"humble",
+   desc:"应验撒迦利亚书「你的王来到你这里，是温柔的」，耶稣骑着什么进入耶路撒冷？",
+   opts:["战马","骆驼","驴驹","车辇"],ok:2,
+   good:"答对了！他骑着驴驹，以温柔而非刀剑进入圣城。",bad:"是驴和驴驹（马太福音 21:2-5）——温柔的君王。"},
+  {kind:"match",kicker:"第九关 · 晚餐",title:"圣餐的记号",attr:"love",
+   desc:"最后的晚餐上，主把饼与杯交给了门徒。请把记号与含义配起来。",
+   pairs:[["饼","我的身体，为你们擘开"],["杯","我立约的血，使罪得赦"]],
+   good:"配对正确！「你们应当如此行，为的是记念我。」",bad:"再细读马太福音 26:26-28：饼是身体，杯是立约的血。"},
+  {kind:"choice",kicker:"第十关 · 复活",title:"三次问，三次托付",attr:"love",
+   desc:"复活后，耶稣在加利利海边三次问彼得同一个问题，随后三次嘱咐他什么？",
+   opts:["「你爱我吗」／「喂养我的羊」","「你信我吗」／「建我的殿」","「你跟从我吗」／「舍掉所有」","「你祷告吗」／「守我的道」"],ok:0,
+   good:"正确！「你爱我吗？……你喂养我的羊。」（约翰福音 21:15-17）",bad:"是「你爱我吗」与「喂养我的羊」（约翰福音 21:15-17），爱是牧养的根。"}
+];
+const ATTR={
+  faith:{name:"信德",el:"stFaith"},power:{name:"权能",el:"stPower"},
+  humble:{name:"谦卑",el:"stHumble"},love:{name:"仁爱",el:"stLove"}
+};
+const scores={faith:0,power:0,humble:0,love:0};
+let gIdx=0, answered=false, matchSel=null, matchDone=[], loafStep=0;
+
+function updateStats(){
+  Object.keys(ATTR).forEach(k=>document.getElementById(ATTR[k].el).textContent=scores[k]);
+  document.getElementById("gameStep").textContent=Math.min(gIdx+1,LEVELS.length);
+  document.getElementById("gameGauge").style.width=(gIdx/LEVELS.length*100)+"%";
+}
+function award(attr,good){if(good)scores[attr]+=1;updateStats()}
+function renderGame(){
+  updateStats(); const L=LEVELS[gIdx],card=document.getElementById("qCard");
+  if(!L){renderResult();return}
+  let body="";
+  if(L.kind==="choice"){
+    // 固定打乱，避免正确答案扎堆某一字母
+    const perm=[[0,1,2,3],[1,2,3,0],[2,3,0,1],[3,0,1,2],[2,0,3,1],[1,3,0,2],[3,1,2,0],[0,2,1,3],[1,0,2,3],[0,3,2,1]][gIdx];
+    body=`<div class="opts">${perm.map((oi,k)=>`<button class="opt" data-oi="${oi}"><span class="key">${"ABCD"[k]}</span><span>${L.opts[oi]}</span></button>`).join("")}</div>`;
+  }else if(L.kind==="match"){
+    matchSel=null;matchDone=[];
+    body=`<div class="match-grid">
+      <div class="match-col"><div class="match-h">地点／记号</div>${L.pairs.map((p,i)=>`<div class="mitem left" data-i="${i}">${p[0]}</div>`).join("")}</div>
+      <div class="match-col"><div class="match-h">神迹／含义</div>${L.pairs.map((p,i)=>`<div class="mitem right" data-j="${i}">${p[1]}</div>`).join("")}</div>
+    </div><div class="hint">提示：先点左边，再点右边；配对正确会变绿。</div>`;
+  }else if(L.kind==="loaves"){
+    loafStep=0;
+    body=`<div class="loaves">
+      ${Array.from({length:5},(_,i)=>`<span class="loaf" data-t="b${i}">🫓</span>`).join("")}
+      ${Array.from({length:2},(_,i)=>`<span class="loaf" data-t="f${i}">🐟</span>`).join("")}
+    </div>
+    <div class="hint">先把五饼二鱼都点一遍收拢到主手中，再依次完成下面的步骤。</div>
+    <div class="step-list">
+      <div class="step cur" data-s="0">① 拿起五饼二鱼，望天祝谢</div>
+      <div class="step" data-s="1">② 擘开，递给门徒</div>
+      <div class="step" data-s="2">③ 门徒分给众人，都吃饱了</div>
+      <div class="step" data-s="3">④ 收拾剩下的零碎，装满十二篮</div>
+    </div>
+    <div style="margin-top:14px;text-align:center"><button class="mbtn" id="loafAct">进行下一步 ✦</button></div>`;
+  }
+  card.innerHTML=`<div class="q-kicker">${L.kicker}</div><h3 class="q-title">${L.title}</h3>
+    <p class="q-desc">${L.desc}</p>${body}
+    <div class="feedback" id="fb"></div>
+    <div class="q-foot"><span class="hint">本关修炼：${ATTR[L.attr].name}</span>
+      <button class="mbtn" id="nextQ" style="display:none">${gIdx===LEVELS.length-1?"查看试炼结果 ▶":"下一关 ▶"}</button></div>`;
+  bindGame(L);
+}
+function fb(ok,text){
+  const el=document.getElementById("fb");el.className="feedback show "+(ok?"good":"bad");el.innerHTML=(ok?"✦ ":"✧ ")+text;
+  document.getElementById("nextQ").style.display="inline-block";
+}
+function bindGame(L){
+  const card=document.getElementById("qCard");
+  if(L.kind==="choice"){
+    card.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{
+      if(answered)return; answered=true;
+      const oi=+b.dataset.oi,good=oi===L.ok;
+      b.classList.add(good?"ok":"no");
+      card.querySelectorAll(".opt").forEach(x=>x.classList.add("lock"));
+      if(!good)card.querySelector(`.opt[data-oi="${L.ok}"]`)?.classList.add("ok");
+      award(L.attr,good); fb(good,good?L.good:L.bad);
+    });
+  }else if(L.kind==="match"){
+    const pairs=L.pairs;
+    card.querySelectorAll(".left").forEach(b=>b.onclick=()=>{
+      if(matchDone.includes(+b.dataset.i))return;
+      card.querySelectorAll(".left").forEach(x=>x.classList.remove("sel"));
+      b.classList.add("sel");matchSel=+b.dataset.i;
+    });
+    card.querySelectorAll(".right").forEach(b=>b.onclick=()=>{
+      if(matchSel===null||matchDone.includes(matchSel))return;
+      const j=+b.dataset.j;
+      if(j===matchSel){
+        matchDone.push(matchSel);
+        card.querySelector(`.left[data-i="${matchSel}"]`).classList.add("done");
+        b.classList.add("done");matchSel=null;
+        if(matchDone.length===pairs.length){answered=true;award(L.attr,true);fb(true,L.good)}
+      }else{award(L.attr,false);fb(false,L.bad)}
+    });
+  }else if(L.kind==="loaves"){
+    let gathered=new Set();
+    card.querySelectorAll(".loaf").forEach(el=>el.onclick=()=>{
+      if(el.classList.contains("used")||loafStep>0)return;
+      el.classList.add("used");gathered.add(el.dataset.t);
+      if(gathered.size===7){
+        loafStep=1;highlightStep();
+        card.querySelector(".hint").textContent="五饼二鱼已收拢到主手中。点「进行下一步」继续。";
+      }
+    });
+    document.getElementById("loafAct").onclick=()=>{
+      const steps=card.querySelectorAll(".step");
+      if(loafStep===0){fb(false,"先把五个饼、两条鱼都点一遍，交到主手里吧。");return}
+      if(loafStep>=1&&loafStep<=4){
+        steps[loafStep-1].classList.remove("cur");steps[loafStep-1].classList.add("done");
+        if(loafStep<4){loafStep++;highlightStep();document.getElementById("loafAct").textContent="进行下一步 ✦"}
+        else{answered=true;award(L.attr,true);fb(true,L.good);document.getElementById("loafAct").style.display="none"}
+      }
+    };
+    function highlightStep(){card.querySelectorAll(".step").forEach((s,i)=>s.classList.toggle("cur",i===loafStep-1))}
+  }
+  document.getElementById("nextQ").onclick=()=>{answered=false;gIdx++;renderGame()};
+}
+function renderResult(){
+  document.getElementById("gameGauge").style.width="100%";
+  const total=Object.values(scores).reduce((a,b)=>a+b,0);
+  const max=Object.keys(scores).reduce((a,b)=>scores[a]>scores[b]?a:b);
+  const titles={faith:"信德坚立者",power:"权能见证者",humble:"谦卑追随者",love:"仁爱门徒"};
+  document.getElementById("qCard").innerHTML=`
+    <div class="result"><div class="seal">✠</div>
+      <h3>灵程试炼 · 通关</h3>
+      <p>你走过了从伯利恒到空坟墓的十关圣迹，共得 <b>${total}</b> 分。<br>
+      四样属灵的功课里，<b>${ATTR[max].name}</b> 在你身上格外明亮——愿你成为<b>${titles[max]}</b>。</p>
+      <p style="font-size:13px;color:var(--ink3)">❤ 仁爱 ${scores.love}　✦ 权能 ${scores.power}　✝ 谦卑 ${scores.humble}　🕊 信德 ${scores.faith}</p>
+      <p style="font-style:italic;color:var(--emerald)">「我就常与你们同在，直到世界的末了。」（马太福音 28:20）</p>
+      <button class="mbtn" id="replay" style="margin-top:10px">↺ 再走一遍</button></div>`;
+  document.getElementById("replay").onclick=()=>{
+    Object.keys(scores).forEach(k=>scores[k]=0);gIdx=0;answered=false;renderGame();
+  };
+}
+
+/* ================= 圣卷人物 ================= */
+document.getElementById("castGrid").innerHTML=CAST.map((c,i)=>`
+  <div class="cast-card" data-i="${i}">
+    <div class="cast-top"><div class="cast-ico">${c.ico}</div>
+      <div><div class="cast-name">${c.name}</div><div class="cast-role">${c.role}</div></div></div>
+    <div class="cast-brief">${c.brief}</div>
+    <div class="cast-station">登场：${c.station}</div>
+    <div class="cast-detail">${c.detail}<div class="v">${c.v}</div></div>
+  </div>`).join("");
+document.querySelectorAll(".cast-card").forEach(el=>el.onclick=()=>el.classList.toggle("open"));
+
+/* ================= 音乐控制 & 栏目切换 ================= */
+document.getElementById("musicToggle").onclick=function(){
+  if(Music.on){Music.stop();this.textContent="♪ 开启圣咏配乐";this.classList.remove("on")}
+  else{Music.start();this.textContent="♫ 圣咏配乐已开";this.classList.add("on")}
+};
+document.getElementById("modeToggle").onclick=function(){this.textContent="调式："+Music.cycleMode()};
+document.getElementById("vol").oninput=function(){Music.setVol(+this.value/100)};
+document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>{
+  document.querySelectorAll(".tab").forEach(x=>x.classList.remove("active"));
+  document.querySelectorAll(".sec").forEach(x=>x.classList.remove("active"));
+  b.classList.add("active");
+  const name=b.dataset.sec;
+  document.getElementById("sec-"+name).classList.add("active");
+  if(name==="anime"&&!Anime.playing)Anime.start();
+  if(name==="game"&&gIdx===0&&!answered&&!document.getElementById("qCard").innerHTML.trim())renderGame();
+});
+
+/* ================= 初始化 ================= */
+buildScroll();selectEvent(0);renderGame();Anime.render();
+</script>
+</body>
+</html>

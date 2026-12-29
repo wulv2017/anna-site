@@ -961,12 +961,13 @@ const ANIME=[
      g.appendChild(txt(450,478,"「他不在那里，已经复活了，正如他所说的一样。」（马太福音 28:6）","#fff5e0",15,"middle"));
    }}
 ];
-function rect(x,y,w,h,f,s,sw,op){const e=document.createElementNS("http://www.w3.org/2000/svg","rect");Object.assign(e,{x,y,width:w,height:h,fill:f,stroke:s||"none","stroke-width":sw||0,opacity:op==null?1:op});return e}
-function circle(x,y,r,f,s,sw,op){const e=document.createElementNS("http://www.w3.org/2000/svg","circle");Object.assign(e,{cx:x,cy:y,r,fill:f,stroke:s||"none","stroke-width":sw||0,opacity:op==null?1:op});return e}
-function ellipse(x,y,rx,ry,f,s,sw,op){const e=document.createElementNS("http://www.w3.org/2000/svg","ellipse");Object.assign(e,{cx:x,cy:y,rx,ry,fill:f,stroke:s||"none","stroke-width":sw||0,opacity:op==null?1:op});return e}
-function line(x1,y1,x2,y2,s,sw,op){const e=document.createElementNS("http://www.w3.org/2000/svg","line");Object.assign(e,{x1,y1,x2,y2,stroke:s,"stroke-width":sw||1,opacity:op==null?1:op});return e}
-function path(d,f,s,sw,op){const e=document.createElementNS("http://www.w3.org/2000/svg","path");Object.assign(e,{d,fill:f,stroke:s||"none","stroke-width":sw||0,opacity:op==null?1:op});return e}
-function txt(x,y,t,f,size,anchor){const e=document.createElementNS("http://www.w3.org/2000/svg","text");Object.assign(e,{x,y,fill:f,"font-size":size||14,"text-anchor":anchor||"start","font-family":"STSong,serif"});e.textContent=t;return e}
+function sattr(e,a){for(const k in a){if(a[k]!=null)e.setAttribute(k,String(a[k]))}return e}
+function rect(x,y,w,h,f,s,sw,op){return sattr(document.createElementNS("http://www.w3.org/2000/svg","rect"),{x,y,width:w,height:h,fill:f,stroke:s||"none","stroke-width":sw||0,opacity:op==null?1:op})}
+function circle(x,y,r,f,s,sw,op){return sattr(document.createElementNS("http://www.w3.org/2000/svg","circle"),{cx:x,cy:y,r,fill:f,stroke:s||"none","stroke-width":sw||0,opacity:op==null?1:op})}
+function ellipse(x,y,rx,ry,f,s,sw,op){return sattr(document.createElementNS("http://www.w3.org/2000/svg","ellipse"),{cx:x,cy:y,rx,ry,fill:f,stroke:s||"none","stroke-width":sw||0,opacity:op==null?1:op})}
+function line(x1,y1,x2,y2,s,sw,op){return sattr(document.createElementNS("http://www.w3.org/2000/svg","line"),{x1,y1,x2,y2,stroke:s,"stroke-width":sw||1,opacity:op==null?1:op})}
+function path(d,f,s,sw,op){return sattr(document.createElementNS("http://www.w3.org/2000/svg","path"),{d,fill:f,stroke:s||"none","stroke-width":sw||0,opacity:op==null?1:op})}
+function txt(x,y,t,f,size,anchor){const e=sattr(document.createElementNS("http://www.w3.org/2000/svg","text"),{x,y,fill:f,"font-size":size||14,"text-anchor":anchor||"start","font-family":"STSong,serif"});e.textContent=t;return e}
 function star(g,x,y,r,f){g.appendChild(path(`M${x} ${y-r} L${x+r*.26} ${y-r*.26} L${x+r} ${y} L${x+r*.26} ${y+r*.26} L${x} ${y+r} L${x-r*.26} ${y+r*.26} L${x-r} ${y} L${x-r*.26} ${y-r*.26} Z`,f))}
 function fish(g,x,y,dir){
   g.appendChild(ellipse(x,y,26,13,"#e0b96e","#a47530",1.5));
@@ -1079,8 +1080,9 @@ function renderGame(){
     </div><div class="hint">提示：先点左边，再点右边；配对正确会变绿。</div>`;
   }else if(L.kind==="loaves"){
     loafStep=0;
+    const breadSvg='<svg width="52" height="40" viewBox="0 0 52 40" aria-label="饼"><ellipse cx="26" cy="22" rx="21" ry="14" fill="#e6c07a" stroke="#a47530" stroke-width="2"/><ellipse cx="26" cy="19" rx="17" ry="10" fill="#f2d79b" stroke="#c89648" stroke-width="1"/><path d="M14 19 q12 -7 24 0 M18 24 q8 -5 16 0" fill="none" stroke="#b98538" stroke-width="1.4" stroke-linecap="round"/><circle cx="20" cy="15" r="1.2" fill="#b98538"/><circle cx="31" cy="15" r="1.2" fill="#b98538"/><circle cx="26" cy="21" r="1.2" fill="#b98538"/></svg>';
     body=`<div class="loaves">
-      ${Array.from({length:5},(_,i)=>`<span class="loaf" data-t="b${i}">🫓</span>`).join("")}
+      ${Array.from({length:5},(_,i)=>`<span class="loaf" data-t="b${i}">${breadSvg}</span>`).join("")}
       ${Array.from({length:2},(_,i)=>`<span class="loaf" data-t="f${i}">🐟</span>`).join("")}
     </div>
     <div class="hint">先把五饼二鱼都点一遍收拢到主手中，再依次完成下面的步骤。</div>

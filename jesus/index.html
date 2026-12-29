@@ -221,10 +221,22 @@ body::before{
 .mitem.sel{background:var(--lapis);color:#fff5e0;border-color:var(--gold2)}
 .mitem.done{background:rgba(44,104,73,.14);border-color:var(--emerald);color:var(--emerald);cursor:default}
 .loaves{display:flex;gap:18px;justify-content:center;flex-wrap:wrap;margin:12px 0}
-.loaf{font-size:40px;cursor:pointer;padding:8px 12px;border:2px solid transparent;border-radius:8px;transition:.2s;filter:drop-shadow(0 3px 4px rgba(80,50,20,.2))}
+.loaf{font-size:40px;cursor:pointer;padding:8px 12px;border:2px solid transparent;border-radius:8px;transition:.25s;filter:drop-shadow(0 3px 4px rgba(80,50,20,.2))}
 .loaf:hover{transform:scale(1.12)}
-.loaf.used{opacity:.28;transform:scale(.8);cursor:default}
+.loaf.cracked{opacity:0;transform:scale(.55) rotate(-16deg);pointer-events:none}
 .loaf.glow{border-color:var(--gold2);background:rgba(242,223,160,.45)}
+.crumbs-tray{margin-top:14px;min-height:106px;border:1.5px dashed var(--gold2);border-radius:5px;padding:12px;background:rgba(184,137,42,.06);display:flex;flex-wrap:wrap;gap:9px;align-items:center;justify-content:center;position:relative}
+.tray-tip{font-size:12.5px;color:var(--ink3);text-align:center;width:100%;margin-bottom:2px}
+.crumb{cursor:default;display:inline-block;animation:crumbIn .44s cubic-bezier(.22,1.2,.36,1) both;filter:drop-shadow(0 2px 2px rgba(80,50,20,.25))}
+.crumb.pickable{cursor:pointer;transition:transform .16s}
+.crumb.pickable:hover{transform:scale(1.3) rotate(8deg)}
+.crumb.pickable:not(.gone){animation:crumbIn .44s cubic-bezier(.22,1.2,.36,1) both,crumbPulse 1.5s ease-in-out .5s infinite}
+.crumb.gone{animation:crumbOut .34s ease forwards;pointer-events:none}
+.crumb-count{font-size:12.5px;color:var(--lapis);margin-top:8px;text-align:center;font-weight:600}
+.crumb-count b{color:var(--vermilion)}
+@keyframes crumbIn{0%{opacity:0;transform:translate(var(--sx,0),var(--sy,-26px)) scale(1.7) rotate(var(--sr,-25deg))}100%{opacity:1;transform:translate(0,0) scale(1) rotate(var(--r,0deg))}}
+@keyframes crumbOut{0%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(.2) translateY(-28px) rotate(45deg)}}
+@keyframes crumbPulse{0%,100%{filter:drop-shadow(0 2px 2px rgba(80,50,20,.25))}50%{filter:drop-shadow(0 0 8px var(--gold2)) drop-shadow(0 2px 2px rgba(80,50,20,.25))}}
 .step-list{display:grid;gap:7px;margin-top:10px}
 .step{display:flex;align-items:center;gap:10px;font-size:13.5px;padding:8px 12px;border:1px dashed var(--gold2);border-radius:3px;color:var(--ink3)}
 .step.cur{border:1.5px solid var(--vermilion);color:var(--vermilion);background:rgba(164,48,36,.07);font-weight:600}
@@ -624,6 +636,59 @@ const Music={
     this.mode=(this.mode+1)%this.modes.length;
     if(this.on)this.startDrone();
     return this.modes[this.mode].name;
+  }
+};
+
+/* ================= 互动音效（掰饼脆响 / 掰鱼吧唧 / 拾碎渣） ================= */
+const Sfx={
+  ac(){
+    Music.init(); if(!Music.ctx)return null;
+    if(Music.ctx.state==="suspended")Music.ctx.resume();
+    this.ctx=Music.ctx; return this.ctx;
+  },
+  noiseBurst(t,dur,f1,f2,gain,type){
+    const c=this.ctx,len=Math.max(1,Math.floor(c.sampleRate*dur));
+    const buf=c.createBuffer(1,len,c.sampleRate),d=buf.getChannelData(0);
+    for(let i=0;i<len;i++)d[i]=Math.random()*2-1;
+    const src=c.createBufferSource();src.buffer=buf;
+    const f=c.createBiquadFilter();f.type=type||"bandpass";
+    f.frequency.setValueAtTime(f1,t);if(f2)f.frequency.exponentialRampToValueAtTime(f2,t+dur);
+    if(f.type==="bandpass")f.Q.value=1.4;
+    const g=c.createGain();g.gain.setValueAtTime(gain,t);g.gain.exponentialRampToValueAtTime(.0001,t+dur);
+    src.connect(f);f.connect(g);g.connect(c.destination);src.start(t);src.stop(t+dur+.01);
+  },
+  crunch(){ // 饼干掰断的清脆咔嚓
+    if(!this.ac())return;
+    const c=this.ctx,t=c.currentTime,v=Math.max(.12,Music.vol);
+    this.noiseBurst(t,.13,2200,6200,v*.5,"highpass");
+    [.028,.058,.092].forEach((d,i)=>this.noiseBurst(t+d,.045,2800+i*550,0,v*(.28-i*.055),"bandpass"));
+    const o=c.createOscillator(),g=c.createGain();
+    o.type="triangle";o.frequency.setValueAtTime(1500,t);o.frequency.exponentialRampToValueAtTime(430,t+.05);
+    g.gain.setValueAtTime(v*.22,t);g.gain.exponentialRampToValueAtTime(.0001,t+.055);
+    o.connect(g);g.connect(c.destination);o.start(t);o.stop(t+.06);
+  },
+  squelch(){ // 掰鱼的湿润吧唧声
+    if(!this.ac())return;
+    const c=this.ctx,t=c.currentTime,v=Math.max(.12,Music.vol);
+    const len=Math.floor(c.sampleRate*.22),buf=c.createBuffer(1,len,c.sampleRate),d=buf.getChannelData(0);
+    for(let i=0;i<len;i++)d[i]=Math.random()*2-1;
+    const src=c.createBufferSource();src.buffer=buf;
+    const bp=c.createBiquadFilter();bp.type="bandpass";
+    bp.frequency.setValueAtTime(950,t);bp.frequency.exponentialRampToValueAtTime(280,t+.2);bp.Q.value=3;
+    const g=c.createGain();g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(v*.55,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+.2);
+    src.connect(bp);bp.connect(g);g.connect(c.destination);src.start(t);src.stop(t+.22);
+    const o=c.createOscillator(),og=c.createGain();o.type="sine";
+    o.frequency.setValueAtTime(180,t);o.frequency.exponentialRampToValueAtTime(470,t+.045);o.frequency.exponentialRampToValueAtTime(115,t+.16);
+    og.gain.setValueAtTime(.0001,t);og.gain.linearRampToValueAtTime(v*.4,t+.02);og.gain.exponentialRampToValueAtTime(.0001,t+.17);
+    o.connect(og);og.connect(c.destination);o.start(t);o.stop(t+.18);
+  },
+  pick(){ // 拾起一块碎渣的轻响
+    if(!this.ac())return;
+    const c=this.ctx,t=c.currentTime,v=Math.max(.12,Music.vol);
+    const o=c.createOscillator(),g=c.createGain();o.type="sine";
+    o.frequency.setValueAtTime(660+Math.random()*200,t);o.frequency.exponentialRampToValueAtTime(1120,t+.06);
+    g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(v*.16,t+.01);g.gain.exponentialRampToValueAtTime(.0001,t+.09);
+    o.connect(g);g.connect(c.destination);o.start(t);o.stop(t+.1);
   }
 };
 
@@ -1081,18 +1146,19 @@ function renderGame(){
   }else if(L.kind==="loaves"){
     loafStep=0;
     const breadSvg='<svg width="52" height="40" viewBox="0 0 52 40" aria-label="饼"><ellipse cx="26" cy="22" rx="21" ry="14" fill="#e6c07a" stroke="#a47530" stroke-width="2"/><ellipse cx="26" cy="19" rx="17" ry="10" fill="#f2d79b" stroke="#c89648" stroke-width="1"/><path d="M14 19 q12 -7 24 0 M18 24 q8 -5 16 0" fill="none" stroke="#b98538" stroke-width="1.4" stroke-linecap="round"/><circle cx="20" cy="15" r="1.2" fill="#b98538"/><circle cx="31" cy="15" r="1.2" fill="#b98538"/><circle cx="26" cy="21" r="1.2" fill="#b98538"/></svg>';
-    body=`<div class="loaves">
+    body=`<div class="loaves" id="loafRow">
       ${Array.from({length:5},(_,i)=>`<span class="loaf" data-t="b${i}">${breadSvg}</span>`).join("")}
       ${Array.from({length:2},(_,i)=>`<span class="loaf" data-t="f${i}">🐟</span>`).join("")}
     </div>
-    <div class="hint">先把五饼二鱼都点一遍收拢到主手中，再依次完成下面的步骤。</div>
+    <div class="crumbs-tray" id="crumbsTray"><div class="tray-tip" id="trayTip">✦ 点一点上面的饼和鱼，把它们擘开</div></div>
+    <div class="crumb-count" id="crumbCount">已掰开 <b>0</b> / 7</div>
+    <div class="hint">先逐个掰开五饼二鱼（会碎成几块），再把盘里所有碎渣点进篮里，一块都不能剩。</div>
     <div class="step-list">
       <div class="step cur" data-s="0">① 拿起五饼二鱼，望天祝谢</div>
-      <div class="step" data-s="1">② 擘开，递给门徒</div>
-      <div class="step" data-s="2">③ 门徒分给众人，都吃饱了</div>
-      <div class="step" data-s="3">④ 收拾剩下的零碎，装满十二篮</div>
-    </div>
-    <div style="margin-top:14px;text-align:center"><button class="mbtn" id="loafAct">进行下一步 ✦</button></div>`;
+      <div class="step" data-s="1">② 擘开饼与鱼，碎块纷飞</div>
+      <div class="step" data-s="2">③ 分给众人，都吃饱了</div>
+      <div class="step" data-s="3">④ 收拾剩下的零碎，一颗不落，装满十二篮</div>
+    </div>`;
   }
   card.innerHTML=`<div class="q-kicker">${L.kicker}</div><h3 class="q-title">${L.title}</h3>
     <p class="q-desc">${L.desc}</p>${body}
@@ -1134,25 +1200,51 @@ function bindGame(L){
       }else{award(L.attr,false);fb(false,L.bad)}
     });
   }else if(L.kind==="loaves"){
-    let gathered=new Set();
+    const tray=document.getElementById("crumbsTray"),tip=document.getElementById("trayTip"),cnt=document.getElementById("crumbCount");
+    const steps=card.querySelectorAll(".step");
+    const breadCrumb='<svg width="22" height="18" viewBox="0 0 22 18"><path d="M2 12 L6 3 L15 2 L20 9 L16 16 L7 16 Z" fill="#e6c07a" stroke="#a47530" stroke-width="1.4" stroke-linejoin="round"/><path d="M6 3 L11 9 L20 9" fill="none" stroke="#c89648" stroke-width="1"/></svg>';
+    const fishCrumb='<svg width="24" height="16" viewBox="0 0 24 16"><path d="M2 8 Q9 1 16 7 L22 3 L20 13 L16 9 Q9 15 2 8 Z" fill="#d9b98c" stroke="#8a5a2b" stroke-width="1.4" stroke-linejoin="round"/><circle cx="7" cy="7" r="1.1" fill="#5a3a20"/></svg>';
+    let broken=0, totalCrumb=0, picked=0;
+    function setStep(k){steps.forEach((s,i)=>{s.classList.toggle("cur",i===k);s.classList.toggle("done",i<k)})}
+    function spawnCrumb(isFish){
+      const c=document.createElement("span");c.className="crumb";
+      c.innerHTML=isFish?fishCrumb:breadCrumb;
+      c.style.setProperty("--sx",((Math.random()-.5)*70).toFixed(0)+"px");
+      c.style.setProperty("--sy",(-24-Math.random()*34).toFixed(0)+"px");
+      c.style.setProperty("--sr",((Math.random()-.5)*70).toFixed(0)+"deg");
+      c.style.setProperty("--r",((Math.random()-.5)*24).toFixed(0)+"deg");
+      tray.appendChild(c);totalCrumb++;
+    }
     card.querySelectorAll(".loaf").forEach(el=>el.onclick=()=>{
-      if(el.classList.contains("used")||loafStep>0)return;
-      el.classList.add("used");gathered.add(el.dataset.t);
-      if(gathered.size===7){
-        loafStep=1;highlightStep();
-        card.querySelector(".hint").textContent="五饼二鱼已收拢到主手中。点「进行下一步」继续。";
+      if(el.classList.contains("cracked")||answered)return;
+      const isFish=el.dataset.t[0]==="f";
+      if(isFish)Sfx.squelch();else Sfx.crunch();
+      el.classList.add("cracked");broken++;
+      if(tip)tip.style.display="none";
+      const pieces=isFish?3:4; // 每个饼碎 4 块、每条鱼碎 3 块 → 共 26 块
+      for(let k=0;k<pieces;k++)spawnCrumb(isFish);
+      setStep(1);
+      if(broken===7){
+        setStep(2);
+        tray.querySelectorAll(".crumb").forEach(c=>c.classList.add("pickable"));
+        if(tip){tip.style.display="block";tip.textContent="🧺 现在把盘里所有碎渣一颗颗点进篮里，一块都不能剩！"}
+        cnt.innerHTML="五饼二鱼已掰开 · 共 <b>"+totalCrumb+"</b> 块碎渣，已拾 <b>0</b> 块";
+      }else{
+        cnt.innerHTML="已掰开 <b>"+broken+"</b> / 7 · 碎渣 <b>"+totalCrumb+"</b> 块";
       }
     });
-    document.getElementById("loafAct").onclick=()=>{
-      const steps=card.querySelectorAll(".step");
-      if(loafStep===0){fb(false,"先把五个饼、两条鱼都点一遍，交到主手里吧。");return}
-      if(loafStep>=1&&loafStep<=4){
-        steps[loafStep-1].classList.remove("cur");steps[loafStep-1].classList.add("done");
-        if(loafStep<4){loafStep++;highlightStep();document.getElementById("loafAct").textContent="进行下一步 ✦"}
-        else{answered=true;award(L.attr,true);fb(true,L.good);document.getElementById("loafAct").style.display="none"}
+    tray.addEventListener("click",e=>{
+      const c=e.target.closest(".crumb");
+      if(!c||!c.classList.contains("pickable")||c.classList.contains("gone"))return;
+      Sfx.pick();c.classList.remove("pickable");c.classList.add("gone");picked++;
+      if(picked===1)setStep(3);
+      if(picked===totalCrumb){
+        answered=true;award(L.attr,true);fb(true,L.good);
+        cnt.innerHTML="🧺 碎渣一颗不落，全部收齐，正好装满十二篮！";
+      }else{
+        cnt.innerHTML="已拾起 <b>"+picked+"</b> / <b>"+totalCrumb+"</b> 块碎渣，继续～";
       }
-    };
-    function highlightStep(){card.querySelectorAll(".step").forEach((s,i)=>s.classList.toggle("cur",i===loafStep-1))}
+    });
   }
   document.getElementById("nextQ").onclick=()=>{answered=false;gIdx++;renderGame()};
 }
